@@ -42,4 +42,4 @@ Thanks to the introduction of parcels, a host of new capabilities are now delive
 * * One CDH parcel being distributed
 * * One CDH parcel available for download
 
-![Parcel Management UI](Parcel-UI.png)
+![Parcel Management UI](images/Parcel-UI.png)
