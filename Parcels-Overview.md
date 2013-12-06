@@ -1,4 +1,6 @@
-# What are parcels?
+# Parcels Overview
+
+# What are Parcels?
 
 Parcels are an alternative binary distribution format, supported for the first time in Cloudera Manager 4.5, originally developed to provide improved lifecycle management for CDH. There are a few notable differences between parcels and traditional CDH rpm/deb packages:
 
