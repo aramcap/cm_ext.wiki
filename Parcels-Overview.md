@@ -26,3 +26,10 @@ Thanks to the introduction of parcels, a host of new capabilities are now delive
 * **End-to-end deployment life-cycle management:** Starting with 4.5, Cloudera Manager can now fully manage all the steps involved in a CDH version upgrade. (In contrast, with traditional packages, Cloudera Manager can only help with initial installation.)
 
 ![Parcel Lifecycle](images/Parcel-Lifecycle.png)
+
+* **Download:** Parcels are published to Cloudera’s repository. Cloudera Manager will then download the parcel to the CM Server machine.
+* **Distribution:** Once the Server has the parcel, Cloudera Manager can distribute the parcel out to all the hosts in the cluster. This process can be tuned in terms of how many hosts receive the parcel at the same time and the total aggregate bandwidth used for the process.
+* **Activation:** Once a parcel is distributed, you can activate it. Once activated, it will be used for any processes that are subsequently started or restarted.
+* **Deactivation:** Similarly, a parcel can be deactivated (and will automatically be deactivated if another one is activated).
+* **Removal:** This is the reverse of distribution. A parcel that has been deactivated and is not serving any current processes is eligible for removal from the hosts in the cluster.
+* **Deletion:** Finally, once removed from the cluster, the parcel can be deleted from the CM server, which completes the life-cycle of a parcel.
