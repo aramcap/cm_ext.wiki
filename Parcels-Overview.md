@@ -35,3 +35,11 @@ Thanks to the introduction of parcels, a host of new capabilities are now delive
 * **Deactivation:** Similarly, a parcel can be deactivated (and will automatically be deactivated if another one is activated).
 * **Removal:** This is the reverse of distribution. A parcel that has been deactivated and is not serving any current processes is eligible for removal from the hosts in the cluster.
 * **Deletion:** Finally, once removed from the cluster, the parcel can be deleted from the CM server, which completes the life-cycle of a parcel.
+
+* The following screenshot shows:
+* *  One active CDH and one active Impala parcel
+* * One CDH parcel being downloaded
+* * One CDH parcel being distributed
+* * One CDH parcel available for download
+
+![Parcel Management UI](Parcel-UI.png)
