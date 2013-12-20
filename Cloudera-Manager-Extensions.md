@@ -15,6 +15,7 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 ## Parcels: Deploying services
 
 * [An Overview of Parcels](Parcels Overview)
+* [The Parcel Format](The Parcel Format)
 * [Building a Parcel](Building a Parcel)
 
 ## CSD: Managing and monitoring services
