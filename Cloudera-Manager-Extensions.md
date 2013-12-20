@@ -11,3 +11,7 @@ At the highest level, CM concerns itself with managing the lifecycle of various 
 * Managing and monitoring the configuration and running of those services
 
 Accordingly, CM provides two extensibility mechanisms, addressing these two areas. Depending on your goals, you may extend CM using one or both mechanisms.
+
+## Parcels: Deploying services
+
+## CSD: Managing and monitoring services
