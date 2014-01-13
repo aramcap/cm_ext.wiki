@@ -19,6 +19,18 @@ The primary metadata file for a parcel is parcel.json. While all the other files
   },
 
   "packages": [
+    { "name"   : "hadoop",
+      "version": "2.2.0+cdh5.0.0+609-0.cdh5b2.p0.386~precise-cdh5.0.0"
+    },
+    { "name"   : "hadoop-client",
+      "version": "2.2.0+cdh5.0.0+609-0.cdh5b2.p0.386~precise-cdh5.0.0"
+    },
+    { "name"   : "hadoop-hdfs",
+      "version": "2.2.0+cdh5.0.0+609-0.cdh5b2.p0.386~precise-cdh5.0.0"
+    }
+  ],
+
+  "components": [
     { "name"       : "hadoop",
       "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
       "pkg_version": "2.2.0+cdh5.0.0+609"
@@ -27,9 +39,6 @@ The primary metadata file for a parcel is parcel.json. While all the other files
       "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
       "pkg_version": "2.2.0+cdh5.0.0+609"
     }
-  ],
-
-  "components": [
   ],
 
   "users": {
