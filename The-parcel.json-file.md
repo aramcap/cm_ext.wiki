@@ -65,3 +65,6 @@ The following example is a simplified version of the CDH parcel.json. It truncat
   ]
 }
 ```
+
+## Fields
+
