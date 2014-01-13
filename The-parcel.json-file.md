@@ -4,16 +4,20 @@ The primary metadata file for a parcel is parcel.json. While all the other files
 
 ## A parcel.json Example
 
+The following example is a simplified version of the CDH parcel.json. It truncates the long component/package/user lists, but illustrates all of the different parts of the file.
+
 ```json
 {
   "name": "CDH",
   "version": "5.0.0",
   "setActiveSymlink": true,
+
   "provides": [
     "cdh",
     "impala",
     "solr"
   ],
+
   "scripts": {
     "defines": "cdh_env.sh"
   },
