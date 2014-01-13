@@ -13,10 +13,10 @@ The primary metadata file for a parcel is parcel.json. While all the other files
     "cdh",
     "impala",
     "solr"
-  ]
+  ],
   "scripts": {
     "defines": "cdh_env.sh"
-  }
+  },
 
   "packages": {
     { "name"       : "hadoop",
@@ -27,10 +27,10 @@ The primary metadata file for a parcel is parcel.json. While all the other files
       "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
       "pkg_version": "2.2.0+cdh5.0.0+609"
     }
-  }
+  },
 
   "components": {
-  }
+  },
 
   "users": {
     "hdfs": {
@@ -45,7 +45,7 @@ The primary metadata file for a parcel is parcel.json. While all the other files
       "shell"       : "/bin/bash",
       "extra_groups": [ "hive", "hdfs" ]
     }
-  }
+  },
 
   "groups": [
     "hadoop"
