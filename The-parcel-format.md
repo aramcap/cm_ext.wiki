@@ -10,7 +10,7 @@ Strictly speaking, a tarball is just a tar archive that contains a bunch of file
 
 # The metadata
 
-* [parcel.json](parcel.json)
+* [The parcel.json file](parcel.json)
 * Environment Script
 * alternatives.json
 * permissions.json
