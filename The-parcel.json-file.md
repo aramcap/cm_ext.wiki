@@ -6,21 +6,49 @@ The primary metadata file for a parcel is parcel.json. While all the other files
 
 ```json
 {
-  "name": "foo",
-  "version": "1.0.0",
+  "name": "CDH",
+  "version": "5.0.0",
   "setActiveSymlink": true,
   "provides": [
+    "cdh",
+    "impala",
+    "solr"
   ]
   "scripts": {
-    "defines": "foo_env.sh"
+    "defines": "cdh_env.sh"
   }
+
   "packages": {
+    { "name"       : "hadoop",
+      "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
+      "pkg_version": "2.2.0+cdh5.0.0+609"
+    },
+    { "name"       : "hadoop-hdfs",
+      "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
+      "pkg_version": "2.2.0+cdh5.0.0+609"
+    }
   }
+
   "components": {
   }
+
   "users": {
+    "hdfs": {
+      "longname"    : "Hadoop HDFS",
+      "home"        : "/var/lib/hadoop-hdfs",
+      "shell"       : "/bin/bash",
+      "extra_groups": [ "hadoop" ]
+    },
+    "impala": {
+      "longname"    : "Impala",
+      "home"        : "/var/run/impala",
+      "shell"       : "/bin/bash",
+      "extra_groups": [ "hive", "hdfs" ]
+    }
   }
+
   "groups": [
+    "hadoop"
   ]
 }
 ```
