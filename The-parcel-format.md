@@ -10,6 +10,11 @@ Strictly speaking, a tarball is just a tar archive that contains a bunch of file
 
 # The metadata
 
+* [parcel.json](parcel.json)
+* Environment Script
+* alternatives.json
+* permissions.json
+
 # Compression
 
 The compression formats supported for parcels is dependent on the tool that is managing them. At a minimum, uncompressed and gzip compressed tarballs **MUST** be supported. Additional compression schemes just as bz2 or lzma **MAY** be supported. For maximum compatibility, stick to uncompressed or gzip compressed parcels.
