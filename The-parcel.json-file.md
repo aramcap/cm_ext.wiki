@@ -19,7 +19,8 @@ The following example is a simplified version of the CDH parcel.json. It truncat
   "provides": [
     "cdh",
     "impala",
-    "solr"
+    "solr",
+    "spark"
   ],
 
   "scripts": {
