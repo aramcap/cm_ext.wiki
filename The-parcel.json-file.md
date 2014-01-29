@@ -101,3 +101,5 @@ When Cloudera Manager starts a process as part of a managed service, that proces
 We do not use parcel names for this purpose as that requires the service handler to know about all possible relevant parcels ahead of time - which is impossible when trying to account for parcels that provide plugins or extensions - we also did not want to restrict the ability for files to be moved between parcels, or for parcels to be consolidated or split apart.
 
 The service handlers built into Cloudera Manager look for a specific set of tags, and third party service handlers provided through CSDs can look for those tags or any new ones they wish to define. Likewise, parcels can provide those new tags so that a third party service handler can connect with a third party parcel.
+
+See [here](Service/Parcel tags recognised by Cloudera Manager) for the list of tags recognised by the built-in service handlers
