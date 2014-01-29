@@ -12,6 +12,10 @@ The following example is a simplified version of the CDH parcel.json. It truncat
   "version": "5.0.0",
   "setActiveSymlink": true,
 
+  "depends": "",
+  "replaces": "IMPALA, SOLR, SPARK",
+  "conflicts": "",
+
   "provides": [
     "cdh",
     "impala",
