@@ -91,3 +91,13 @@ Compressed parcel files must similarly be named 'name-version-distro_suffix.parc
 * **conflicts**: List parcels that conflict with this parcel. Only one of the conflicting parcels can be active at a time.
 
 These rules follow the [the syntax used for Debian packages](http://www.debian.org/doc/debian-policy/ch-relationships.html)
+
+### Providing tags
+
+* **provides**: This field is a list of strings, where each string is a tag that indicates that interesting functionality the parcel provides for services being managed by Cloudera Manager
+
+When Cloudera Manager starts a process as part of a managed service, that process will require access to files from one or more parcels. Most obviously, the binary that's being run has to come from one parcel or another, but there may be plugins or extensions provided by other parcels. To avoid exposing every process to every parcel, we have a concept of tagging - where a parcel can publish tags and services can subscribe to them - in this way we can indicate what parcels should affect what processes.
+
+We do not use parcel names for this purpose as that requires the service handler to know about all possible relevant parcels ahead of time - which is impossible when trying to account for parcels that provide plugins or extensions - we also did not want to restrict the ability for files to be moved between parcels, or for parcels to be consolidated or split apart.
+
+The service handlers built into Cloudera Manager look for a specific set of tags, and third party service handlers provided through CSDs can look for those tags or any new ones they wish to define. Likewise, parcels can provide those new tags so that a third party service handler can connect with a third party parcel.
