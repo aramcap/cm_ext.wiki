@@ -83,3 +83,11 @@ The name and version fields are the fundamental fields that identify a parcel; o
 Parcel directories *must* be named 'name-version' to match these two fields. Cloudera Manager will flag any parcel where this is not true as invalid.
 
 Compressed parcel files must similarly be named 'name-version-distro_suffix.parcel' to be considered valid. See [here](Parcel Distro Suffixes) for details on distro suffixes.
+
+### Inter-parcel dependency information
+
+* **depends**: List parcels that must be present for this parcel to function. This parcel cannot be activated until the dependencies are present
+* **replaces**: List parcels that are replaced by this parcel. This parcel cannot be activated until the replaced parcels are removed
+* **conflicts**: List parcels that conflict with this parcel. Only one of the conflicting parcels can be active at a time.
+
+These rules follow the [the syntax used for Debian packages](http://www.debian.org/doc/debian-policy/ch-relationships.html)
