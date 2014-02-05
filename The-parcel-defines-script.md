@@ -6,7 +6,7 @@ The parcel defines script is the key component that allows a parcel to affect pr
 
 The essential principle is that the defines script should define and export environment variables which are then available to the process launch scripts when they source the defines script.
 
-### An Example: HBase
+## An Example: HBase
 
 In this example, we'll consider how CM runs HBase out of the CDH parcel. The following lines are present in the scripts, but most of the scripts have been elided for simplicity. 
 
@@ -27,7 +27,7 @@ HBASE_BIN="$HBASE_HOME/../../bin/hbase"
 
 CM happens to use this indirection with `$CDH_HBASE_HOME` to ensure there aren't any namespace collisions, and there's no requirement for third party parcels to do this. But it's clear to see how the system works: The parcel exports some environment variable expected by the launch script, which can use it to discover program binaries and/or set other variables that are relevant to the program being run.
 
-### An Example: LZO Plugin
+## An Example: LZO Plugin
 
 The other major form of parcel is one that provides a plugin for an existing program. The LZO plugin is a good example.
 
@@ -71,7 +71,7 @@ In this script, we are explicitly appending the LZO plugin to various environmen
 
 It is very important, in these cases, to respect any pre-existing values for these common variables - so that your parcel can co-operate with any other plugin parcels that are active in the system.
 
-### Special parcel variables
+## Special parcel variables
 
 When a parcel's environment script is sourced, two special variables are set by CM to allow the parcel to establish where it is located.
 
