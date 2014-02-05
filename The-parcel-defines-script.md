@@ -75,5 +75,5 @@ It is very important, in these cases, to respect any pre-existing values for the
 
 When a parcel's environment script is sourced, two special variables are set by CM to allow the parcel to establish where it is located.
 
-* `$PARCELS_ROOT`: This is the directory on the filesystem where all parcels are located. (Default: /opt/cloudera/parcels)
+* `$PARCELS_ROOT`: This is the directory on the filesystem where all parcels are located. (Default: `/opt/cloudera/parcels`)
 * `$PARCEL_DIRNAME`: This is the name of the parcel's directory under `$PARCELS_ROOT`. Consequently, the absolute path to the parcel's directory is: `$PARCELS_ROOT/$PARCEL_DIRNAME`.
