@@ -1,5 +1,3 @@
-# The parcel defines script
-
 The parcel defines script is the key component that allows a parcel to affect processes managed by Cloudera Manager. As parcels live in their own separate directories, nothing will automatically be aware of them, or look inside them for files. The defines script is what bridges this gap.
 
 ## Basic Principles
