@@ -1,5 +1,3 @@
-# The parcel.json file
-
 The primary metadata file for a parcel is parcel.json. While all the other files are optional, this one must exist for a parcel to be a parcel.
 
 ## A parcel.json Example
@@ -86,11 +84,11 @@ Compressed parcel files must similarly be named 'name-version-distro_suffix.parc
 
 ### Inter-parcel dependency information
 
-* **depends**: List parcels that must be present for this parcel to function. This parcel cannot be activated until the dependencies are present
-* **replaces**: List parcels that are replaced by this parcel. This parcel cannot be activated until the replaced parcels are removed
+* **depends**: List parcels that must be present for this parcel to function. This parcel cannot be activated until the dependencies are present.
+* **replaces**: List parcels that are replaced by this parcel. This parcel cannot be activated until the replaced parcels are removed.
 * **conflicts**: List parcels that conflict with this parcel. Only one of the conflicting parcels can be active at a time.
 
-These rules follow the [the syntax used for Debian packages](http://www.debian.org/doc/debian-policy/ch-relationships.html)
+These rules follow the [the syntax used for Debian packages](http://www.debian.org/doc/debian-policy/ch-relationships.html).
 
 ### Providing tags
 
@@ -112,4 +110,4 @@ Currently, there is only one script that can be specified and used by Cloudera M
 
 * **defines**: This script is sourced into the environment of each process that the parcel affects (based on the tags)
 
-The 'defines' script does the real work to make a parcel's contents accessible to processes. This is a substantial topic, discussed [here](The Parcel Defines Script)
+The 'defines' script does the real work to make a parcel's contents accessible to processes. This is a substantial topic, discussed [here](The Parcel Defines Script).
