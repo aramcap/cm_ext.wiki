@@ -1,5 +1,3 @@
-# Service parcel tags recognised by cloudera manager
-
 Each built-in service managed by Cloudera Manager generally has one required tag, indicating the program binaries need to run any processes, and one optional tag, indicating any plugins or extensions for that service.
 
 ## Required program tags
