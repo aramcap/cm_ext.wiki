@@ -1,5 +1,3 @@
-# The Parcel Format
-
 Put most simply, a parcel is a tarball (optionally compressed) that contains some defined metadata in addition to all the files required for the service being deployed in the parcel. If the metadata is ignored, then there is no functional difference between the parcel and an equivalent tarball.
 
 The metadata is what allows management tools, like Cloudera Manager, to manage the parcel.
