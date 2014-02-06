@@ -1,5 +1,3 @@
-# Parcels Overview
-
 # What are Parcels?
 
 Parcels are an alternative binary distribution format, supported for the first time in Cloudera Manager 4.5, originally developed to provide improved lifecycle management for CDH. There are a few notable differences between parcels and traditional CDH rpm/deb packages:
@@ -46,4 +44,4 @@ Thanks to the introduction of parcels, a host of new capabilities are now delive
 
 * **End-to-end capabilities are optional:** If there are specific reasons to use other tools for download and/or distribution, you can do so, and Cloudera Manager will work alongside your other tools. For example, you can handle distribution with something like Puppet. Or, if you want to download the parcel to CM Server manually (perhaps because your cluster has no Internet connectivity) and then have Cloudera Manager distribute the parcel to the cluster, you can do that too.
 * **Rolling upgrades:** These are only possible with parcels, thanks to their side-by-side nature. Traditional packages would require shutting down the old process, upgrading the package, and then starting the new process. This can be hard to recover from in the event of errors and requires extensive integration with the package management system to function seamlessly.
-* **Distributing additional components:** Parcels are not limited to CDH. Impala is available as a parcel too and we’ve just published an LZO parcel that provides the LZO plugins for both Hadoop and Impala. In a future blog post, we’ll discuss how you might build your own parcels to distribute other software.
+* **Distributing additional components:** Parcels are not limited to CDH. Impala is available as a parcel too and we’ve just published an LZO parcel that provides the LZO plugins for both Hadoop and Impala.
