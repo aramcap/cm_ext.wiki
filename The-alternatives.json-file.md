@@ -10,7 +10,7 @@ If the alternative being added is already a registered alternative (obviously wi
 
 ## An alternatives.json example
 
-````json
+```json
 {
     "avro-tools": {
       "destination": "/usr/bin/avro-tools",
@@ -49,4 +49,4 @@ If the alternative being added is already a registered alternative (obviously wi
       "isDirectory": true
     }
 }
-````
+```
