@@ -111,3 +111,25 @@ Currently, there is only one script that can be specified and used by Cloudera M
 * **defines**: This script is sourced into the environment of each process that the parcel affects (based on the tags)
 
 The 'defines' script does the real work to make a parcel's contents accessible to processes. This is a substantial topic, discussed [here](The Parcel Defines Script).
+
+### Packages
+
+The packages section is purely informative, and Cloudera Manager does not use any of the information provided here. This section is intended for situations where a parcel is equivalent to a set of packages (as is the case for CDH), and it allows for that set of packages to be documented.
+
+### Components
+
+The components section is similar to the packages section, but there are two important differences. Firstly, these entries correspond to the logical components inside the parcel - which may not map 1:1 to any packages, and secondly, the component entries are consumed by Cloudera Manager. They are used to populate the installed components table for Hosts in the CM UI and are compared for cross-host consistency by the CM host inspector.
+
+### Users
+
+This section describes any additional system users that are required by the programs contained in the parcel. Each user is described by an entry in this section
+
+* Map Key: The key string is the desired username. eg: "hdfs"
+* **longname**: The descriptive name of the user
+* **home**: The user's home directory
+* **shell**: The user's shell program
+* **extra_groups**: A list of additional groups to add the user to. If you are adding a user to another user's group, then that other user must be listed first in this section.
+
+### Groups
+
+This is a list of any extra groups that should be created beyond the per-user groups that are created for each of the users listed in the users section.
