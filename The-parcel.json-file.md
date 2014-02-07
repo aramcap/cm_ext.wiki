@@ -122,7 +122,7 @@ The components section is similar to the packages section, but there are two imp
 
 ### Users
 
-This section describes any additional system users that are required by the programs contained in the parcel. Each user is described by an entry in this section
+This section describes any additional system users that are required by the programs contained in the parcel. Each user is described by an entry in this section.
 
 * Map Key: The key string is the desired username. eg: "hdfs"
 * **longname**: The descriptive name of the user
@@ -130,6 +130,10 @@ This section describes any additional system users that are required by the prog
 * **shell**: The user's shell program
 * **extra_groups**: A list of additional groups to add the user to. If you are adding a user to another user's group, then that other user must be listed first in this section.
 
+_Note that CM can be configured to not add the specified users. A product user can decide to disable this if their IT policies or infrastructure do not allow local user creation._
+
 ### Groups
 
 This is a list of any extra groups that should be created beyond the per-user groups that are created for each of the users listed in the users section.
+
+_Note that CM can be configured to not add the specified groups. A product user can decide to disable this if their IT policies or infrastructure do not allow local group creation._
