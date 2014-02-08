@@ -6,6 +6,7 @@ The following example is a simplified version of the CDH parcel.json. It truncat
 
 ```json
 {
+  "schema_version": 1,
   "name": "CDH",
   "version": "5.0.0",
   "setActiveSymlink": true,
@@ -70,6 +71,10 @@ The following example is a simplified version of the CDH parcel.json. It truncat
 ```
 
 ## Fields
+
+### Schema Version
+
+* **schema_version**: For a parcel to conform to this documentation, and pass validation with our tool, it must declare its schema_version to be '1'. 
 
 ### Basic Identity information
 
