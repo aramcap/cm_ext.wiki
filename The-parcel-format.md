@@ -27,3 +27,13 @@ Cloudera Manager makes a set of assumptions about parcels which are not inherent
  * Cloudera Manager allows users to choose where, on the filesystem, parcels are deployed for use. If the service requires that it be run from a fixed absolute path, then it may not work at all, or may only work when CM is configured to use an exact location as the parcel deployment directory. As implied by immutability, relocatability cannot be achieved by editing files inside the parcel. The location of the parcel will be provided to the parcel environment script (see format above) so that it can be known at runtime.
 * The service should be able to read its configuration from a configurable external location
  * As is generally implied by the previous assumptions, the service configuration must be externally provided. A good example is Hadoop itself, where an environment variable or command line argument is used to specify the location of a directory containing all the config files.
+
+# Pre-Cloudera Manager 5 parcels (aka: schema_version == 0)
+
+Parcels were first introduced in Cloudera Manager 4.5, and it was theoretically possible for third parties to build parcels from day one. However, this was never formally documented, and without CSDs, the set of things you could use parcels for was quite limited.
+
+The documentation you are reading was written to cover parcels as they are defined and used in Cloudera Manager 5.0. There are some differences in the metadata format, primarily to remove unnecessary and confusing elements which were present in the "version 0" format. Consequently, parcels that conform to this documentation and the associated validation tool **will not** be usable by Cloudera Manager 4.x, although old parcels are usable by CM5.
+
+## Technical differences
+
+The majority of differences have to do with unused metadata fields that were removed to avoid confusion. The one significant functional difference was the introduction of the alternatives.json file as a replacement for an alternatives script. In the older format, alternatives were handled by a script in the parcel that CM would run. This required the parcel author to correctly use the update-alternatives command, and allowed non-alternatives related things to be done by the script, which could lead to problems down the line, especially if the user disables alternatives handling but the script did things a program required to run.
