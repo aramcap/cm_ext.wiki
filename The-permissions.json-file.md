@@ -30,3 +30,14 @@ Consequently, all files are unpacked to the current CM Agent user (usually root)
   }
 }
 ```
+
+## Fields
+
+* Map Key: The path within the parcel of the file or directory to set ownership and permissions for. Note that this _is not_ recursive. Adding an entry for a directory will only change permissions for the directory itself.
+* **user**: The user who should own the file
+* **group**: The group that should own the file
+* **permissions**: The permissions that should be assigned to the file, expressed in standard octal notation. If none of the special modes need to be set, the leading digit should be left as '0'.
+
+## Recommended usage
+
+Under normal circumstances, only specific files in a parcel should require specific ownership or permissions. The rest of the files should get default ownership from the CM Agent and use standard permissions that can be propagated through the parcel untar. This is the main reason why no recursive permission option is provided.
