@@ -17,5 +17,6 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 * [[Parcels Overview]]
 * [[The Parcel Format]]
 * [[Building a Parcel]]
+* [[The Parcel Repository Format]]
 
 ## CSD: Managing and monitoring services
