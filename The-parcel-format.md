@@ -1,6 +1,6 @@
 Put most simply, a parcel is a tarball (optionally compressed) that contains some defined metadata in addition to all the files required for the service being deployed in the parcel. If the metadata is ignored, then there is no functional difference between the parcel and an equivalent tarball.
 
-The metadata is what allows management tools, like Cloudera Manager, to manage the parcel.
+The metadata is what allows Cloudera Manager to manage the parcel.
 
 # What do we mean by "a parcel is a tarball"?
 
@@ -15,7 +15,7 @@ Strictly speaking, a tarball is just a tar archive that contains a bunch of file
 
 # Compression
 
-The compression formats supported for parcels is dependent on the tool that is managing them. At a minimum, uncompressed and gzip compressed tarballs **MUST** be supported. Additional compression schemes just as bz2 or lzma **MAY** be supported. For maximum compatibility, stick to uncompressed or gzip compressed parcels.
+As parcels are mechanically tarballs, there are a variety of potential compression formats available. However, Cloudera Manager only supports uncompressed and gzip compressed parcels.
 
 # Cloudera Manager Assumptions
 
