@@ -44,4 +44,10 @@ For a given parcel with a _name_ and a _version_, the top level directory **must
 
 ## Tar up your directory into an appropriately named parcel file
 
-Creating a parcel file from the directory is a simple exercise of running the tar command. As with directory naming, parcel filenames must follow a specific format: **[name]-[version]-[distro suffix].parcel**. The list of valid distro suffixes is available [here](Parcel distro suffixes)
+Creating a parcel file from the directory is a simple exercise of running the tar command. As with directory naming, parcel filenames must follow a specific format: **[name]-[version]-[distro suffix].parcel**. The list of valid distro suffixes is available [here](Parcel distro suffixes).
+
+To continue our GPLExtras example:
+
+````
+$ tar zcvf GPLEXTRAS-5.0.0-gplextras5b2.p0.32-el6.parcel GPLEXTRAS-5.0.0-gplextras5b2.p0.32/ --owner=root --group=root
+````
