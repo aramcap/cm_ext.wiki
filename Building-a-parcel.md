@@ -40,4 +40,4 @@ lib/impala/lib/libimpalalzo.so
 
 ## Place your files in an appropriately named directory
 
-For a given parcel with a _name_ and a _version_, the top level directory *must* be named _name-version_. So, for our GPLExtras example, the _name_ is 'GPLEXTRAS' and the _version_ is '5.0.0-gplextras5b2.p0.32'.
+For a given parcel with a _name_ and a _version_, the top level directory *must* be named _name-version_. So, for our GPLExtras example, the _name_ is *GPLEXTRAS* and the _version_ is *5.0.0-gplextras5b2.p0.32*, so the directory name must be *GPLEXTRAS-5.0.0-gplextras5b2.p0.32*. (Note that you don't have to use as complicated version strings as we do.)
