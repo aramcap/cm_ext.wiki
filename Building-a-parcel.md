@@ -2,7 +2,7 @@ Building a parcel is a relatively simple affair - put all your files and metadat
 
 ## Establish your parcel layout
 
-As discussed [elsewhere](The parcel format), the internal layout of a parcel is up to you, beyond the meta directory. As an example, here is how the LZO plugin parcel looks:
+As discussed [elsewhere](The parcel format), the internal layout of a parcel is up to you, beyond the meta directory. As an example, here is how the [http://mirror.infra.cloudera.com/archive/gplextras5/parcels/latest/](LZO plugin parcel) looks:
 
 ````
 meta/
