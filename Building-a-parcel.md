@@ -2,4 +2,4 @@ Building a parcel is a relatively simple affair - put all your files and metadat
 
 ## Establish your parcel layout
 
-As discussed [The parcel format](elsewhere)
+As discussed [elsewhere](The parcel format)
