@@ -18,3 +18,9 @@ Note that as we have one parcel for each supported distro, there is a separate e
 # Building a `manifest.json` file
 
 We recommend that you use the `make_manifest.py` tool, provided in this git repo, to build your `manifest.json` files. This automatically handles generating hashes and copying parcel metadata where appropriate.
+
+## Example
+
+````
+$ ./make_manifest.py /var/www/parcel-repo
+````
