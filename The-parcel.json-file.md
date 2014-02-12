@@ -42,12 +42,12 @@ The following example is a simplified version of the CDH parcel.json. It truncat
     { "name"       : "hadoop",
       "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
       "pkg_version": "2.2.0+cdh5.0.0+609",
-      "pkg_release": "0.cdh5.0.0.p0.481"
+      "pkg_release": "0.cdh5.0.0.p0.386"
     },
     { "name"       : "hadoop-hdfs",
       "version"    : "2.2.0-cdh5.0.0-SNAPSHOT",
       "pkg_version": "2.2.0+cdh5.0.0+609",
-      "pkg_release": "0.cdh5.0.0.p0.481"
+      "pkg_release": "0.cdh5.0.0.p0.386"
     }
   ],
 
