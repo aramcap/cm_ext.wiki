@@ -123,6 +123,9 @@ The 'defines' script does the real work to make a parcel's contents accessible t
 
 The packages section is purely informative, and Cloudera Manager does not use any of the information provided here. This section is intended for situations where a parcel is equivalent to a set of packages (as is the case for CDH), and it allows for that set of packages to be documented.
 
+* **name**: The name of the package
+* **version**: The version of the package
+
 ### Components
 
 The components section is similar to the packages section, but there are two important differences. Firstly, these entries correspond to the logical components inside the parcel - which may not map 1:1 to any packages, and secondly, the component entries are consumed by Cloudera Manager. They are used to populate the installed components table for Hosts in the CM UI and are compared for cross-host consistency by the CM host inspector.
