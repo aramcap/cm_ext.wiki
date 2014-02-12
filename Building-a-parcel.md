@@ -57,3 +57,33 @@ We **strongly** recommend that file ownership be normalised to root when buildin
 ## Validation
 
 To help make sure that the parcels you build are correct, you should run our validation tool, available in this git repo, against your parcels. The tool offers different granularities of operation - it can validate individual json files, a parcel directory, or a parcel file - so you can use it throughout the development process.
+
+### Validate a parcel.json file
+
+````
+$ ./validator -p parcel.json
+````
+
+### Validate an alternatives.json file
+
+````
+$ ./validator -a alternatives.json
+````
+
+### Validate an permissions.json file
+
+````
+$ ./validator -r permissions.json
+````
+
+### Validate a parcel directory
+
+````
+$ ./validator -d CDH-5.0.0-0.cdh5b2.p0.283/
+````
+
+### Validate a parcel file
+
+````
+$ ./validator -f CDH-5.0.0-0.cdh5b2.p0.283-el6.parcel
+````
