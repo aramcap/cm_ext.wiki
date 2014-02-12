@@ -87,3 +87,9 @@ $ ./validator -d CDH-5.0.0-0.cdh5b2.p0.283/
 ````
 $ ./validator -f CDH-5.0.0-0.cdh5b2.p0.283-el6.parcel
 ````
+
+## Relevant environment variables for plugin parcels
+
+As discussed in the section on the [environment script](The parcel defines script), connecting a plugin parcel to a service requires the plugin parcel's environment script to append to specific environment variables that allow the service to discover the plugin. The specific variables to use vary, depending on which server the plugin is for.
+
+[This table](Plugin Parcel Environment Variables) lists the relevant variables for the various CDH services.
