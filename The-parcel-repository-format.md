@@ -25,8 +25,6 @@ We recommend that you use the `make_manifest.py` tool, provided in this git repo
 $ ./make_manifest.py /var/www/parcel-repo
 ```
 
-Some text
-
 ## Example `manifest.json`
 
 ```json
