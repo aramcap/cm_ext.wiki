@@ -15,10 +15,19 @@ A parcel repository is very simple: It consists of a directory that contains a s
 
 Note that as we have one parcel for each supported distro, there is a separate entry in the manifest for each of them. CM takes care of only showing a single entry in its UI and auto-selecting the right parcel file based on the installed distro on each host in a cluster.
 
+# Building a `manifest.json` file
+
+We recommend that you use the `make_manifest.py` tool, provided in this git repo, to build your `manifest.json` files. This automatically handles generating hashes and copying parcel metadata where appropriate.
+
+## Making a manifest
+
+````
+$ ./make_manifest.py /var/www/parcel-repo
+````
+
 ## Example `manifest.json`
 
 ```json
-
 {
     "lastUpdated": 13920649160000,
     "parcels": [
@@ -735,13 +744,3 @@ Note that as we have one parcel for each supported distro, there is a separate e
     ]
 }
 ```
-
-# Building a `manifest.json` file
-
-We recommend that you use the `make_manifest.py` tool, provided in this git repo, to build your `manifest.json` files. This automatically handles generating hashes and copying parcel metadata where appropriate.
-
-## Example
-
-````
-$ ./make_manifest.py /var/www/parcel-repo
-````
