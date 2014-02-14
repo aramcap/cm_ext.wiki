@@ -48,9 +48,9 @@ Creating a parcel file from the directory is a simple exercise of running the ta
 
 To continue our GPLExtras example:
 
-````
+```bash
 $ tar zcvf GPLEXTRAS-5.0.0-gplextras5b2.p0.32-el6.parcel GPLEXTRAS-5.0.0-gplextras5b2.p0.32/ --owner=root --group=root
-````
+```
 
 We **strongly** recommend that file ownership be normalised to root when building the parcels. This ensures that no file is accidentally put in a situation where it could be modified or replaced by an unprivileged user on an end-user machine. CM attempts to normalise ownership when unpacking parcels, but it's generally good practice to do it at build time too.
 
@@ -60,33 +60,33 @@ To help make sure that the parcels you build are correct, you should run our val
 
 ### Validate a parcel.json file
 
-````
+```bash
 $ ./validator -p parcel.json
-````
+```
 
 ### Validate an alternatives.json file
 
-````
+```bash
 $ ./validator -a alternatives.json
-````
+```
 
 ### Validate an permissions.json file
 
-````
+```bash
 $ ./validator -r permissions.json
-````
+```
 
 ### Validate a parcel directory
 
-````
+```bash
 $ ./validator -d CDH-5.0.0-0.cdh5b2.p0.283/
-````
+```
 
 ### Validate a parcel file
 
-````
+```bash
 $ ./validator -f CDH-5.0.0-0.cdh5b2.p0.283-el6.parcel
-````
+```
 
 ## Relevant environment variables for plugin parcels
 
