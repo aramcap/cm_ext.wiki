@@ -20,133 +20,719 @@ Note that as we have one parcel for each supported distro, there is a separate e
 ```json
 
 {
-  "lastUpdated": 13876052920000,
-  "parcels": [
-    {
-      "parcelName": "HADOOP_LZO-0.4.15-1.gplextras.p0.39-sles11.parcel",
-      "components": [
-        { "name":    "hadoop-lzo-cdh4",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
+    "lastUpdated": 13920649160000,
+    "parcels": [
+        {
+            "parcelName": "CDH-5.0.0-0.cdh5b2.p0.27-wheezy.parcel",
+            "components": [
+                {
+                    "pkg_version": "0.7.0+cdh5.0.0+0",
+                    "name": "bigtop-tomcat",
+                    "version": "6.0.37-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0+cdh5.0.0+19",
+                    "name": "crunch",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.0+cdh5.0.0+90",
+                    "name": "flume-ng",
+                    "version": "1.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-0.20-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-hdfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-httpfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-yarn",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.96.1.1+cdh5.0.0+23",
+                    "name": "hbase",
+                    "version": "0.96.1.1-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.3+cdh5.0.0+39",
+                    "name": "hbase-solr",
+                    "version": "1.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive-hcatalog",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.5.0+cdh5.0.0+186",
+                    "name": "hue",
+                    "version": "3.5.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.3+cdh5.0.0+0",
+                    "name": "impala",
+                    "version": "1.2.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.10.0+cdh5.0.0+69",
+                    "name": "kite",
+                    "version": "0.10.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.0.0+cdh5.0.0+0",
+                    "name": "llama",
+                    "version": "1.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8+cdh5.0.0+28",
+                    "name": "mahout",
+                    "version": "0.8-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.0.0+cdh5.0.0+144",
+                    "name": "oozie",
+                    "version": "4.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.5+cdh5.0.0+29",
+                    "name": "parquet",
+                    "version": "1.2.5-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+20",
+                    "name": "pig",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.4.0+cdh5.0.0+163",
+                    "name": "solr",
+                    "version": "4.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0",
+                    "name": "spark",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.99.3+cdh5.0.0+19",
+                    "name": "sqoop2",
+                    "version": "1.99.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.4+cdh5.0.0+40",
+                    "name": "sqoop",
+                    "version": "1.4.4-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8.2+cdh5.0.0+20",
+                    "name": "whirr",
+                    "version": "0.8.2-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.4.5+cdh5.0.0+27",
+                    "name": "zookeeper",
+                    "version": "3.4.5-cdh5.0.0-beta-2"
+                }
+            ],
+            "replaces": "IMPALA, SOLR, SPARK",
+            "hash": "b56fc785e6930ab86e81acfa5bbe29dba86a4b8a"
+        },
+        {
+            "parcelName": "CDH-5.0.0-0.cdh5b2.p0.27-el6.parcel",
+            "components": [
+                {
+                    "pkg_version": "0.7.0+cdh5.0.0+0",
+                    "name": "bigtop-tomcat",
+                    "version": "6.0.37-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0+cdh5.0.0+19",
+                    "name": "crunch",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.0+cdh5.0.0+90",
+                    "name": "flume-ng",
+                    "version": "1.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-0.20-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-hdfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-httpfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-yarn",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.3+cdh5.0.0+39",
+                    "name": "hbase-solr",
+                    "version": "1.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.96.1.1+cdh5.0.0+23",
+                    "name": "hbase",
+                    "version": "0.96.1.1-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive-hcatalog",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.5.0+cdh5.0.0+186",
+                    "name": "hue",
+                    "version": "3.5.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.3+cdh5.0.0+0",
+                    "name": "impala",
+                    "version": "1.2.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.10.0+cdh5.0.0+69",
+                    "name": "kite",
+                    "version": "0.10.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.0.0+cdh5.0.0+0",
+                    "name": "llama",
+                    "version": "1.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8+cdh5.0.0+28",
+                    "name": "mahout",
+                    "version": "0.8-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.0.0+cdh5.0.0+144",
+                    "name": "oozie",
+                    "version": "4.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.5+cdh5.0.0+29",
+                    "name": "parquet",
+                    "version": "1.2.5-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+20",
+                    "name": "pig",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.4.0+cdh5.0.0+163",
+                    "name": "solr",
+                    "version": "4.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0",
+                    "name": "spark",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.4+cdh5.0.0+40",
+                    "name": "sqoop",
+                    "version": "1.4.4-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.99.3+cdh5.0.0+19",
+                    "name": "sqoop2",
+                    "version": "1.99.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8.2+cdh5.0.0+20",
+                    "name": "whirr",
+                    "version": "0.8.2-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.4.5+cdh5.0.0+27",
+                    "name": "zookeeper",
+                    "version": "3.4.5-cdh5.0.0-beta-2"
+                }
+            ],
+            "replaces": "IMPALA, SOLR, SPARK",
+            "hash": "20542176d9f52877235583d6b013c0e219f781aa"
+        },
+        {
+            "parcelName": "CDH-5.0.0-0.cdh5b2.p0.27-precise.parcel",
+            "components": [
+                {
+                    "pkg_version": "0.7.0+cdh5.0.0+0",
+                    "name": "bigtop-tomcat",
+                    "version": "6.0.37-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0+cdh5.0.0+19",
+                    "name": "crunch",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.0+cdh5.0.0+90",
+                    "name": "flume-ng",
+                    "version": "1.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-0.20-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-hdfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-httpfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-yarn",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.96.1.1+cdh5.0.0+23",
+                    "name": "hbase",
+                    "version": "0.96.1.1-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.3+cdh5.0.0+39",
+                    "name": "hbase-solr",
+                    "version": "1.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive-hcatalog",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.5.0+cdh5.0.0+186",
+                    "name": "hue",
+                    "version": "3.5.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.3+cdh5.0.0+0",
+                    "name": "impala",
+                    "version": "1.2.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.10.0+cdh5.0.0+69",
+                    "name": "kite",
+                    "version": "0.10.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.0.0+cdh5.0.0+0",
+                    "name": "llama",
+                    "version": "1.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8+cdh5.0.0+28",
+                    "name": "mahout",
+                    "version": "0.8-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.0.0+cdh5.0.0+144",
+                    "name": "oozie",
+                    "version": "4.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.5+cdh5.0.0+29",
+                    "name": "parquet",
+                    "version": "1.2.5-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+20",
+                    "name": "pig",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.4.0+cdh5.0.0+163",
+                    "name": "solr",
+                    "version": "4.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0",
+                    "name": "spark",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.99.3+cdh5.0.0+19",
+                    "name": "sqoop2",
+                    "version": "1.99.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.4+cdh5.0.0+40",
+                    "name": "sqoop",
+                    "version": "1.4.4-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8.2+cdh5.0.0+20",
+                    "name": "whirr",
+                    "version": "0.8.2-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.4.5+cdh5.0.0+27",
+                    "name": "zookeeper",
+                    "version": "3.4.5-cdh5.0.0-beta-2"
+                }
+            ],
+            "replaces": "IMPALA, SOLR, SPARK",
+            "hash": "a944f2e6f9665516d9c5059850e026ec4acf0e2d"
+        },
+        {
+            "parcelName": "CDH-5.0.0-0.cdh5b2.p0.27-sles11.parcel",
+            "components": [
+                {
+                    "pkg_version": "0.7.0+cdh5.0.0+0",
+                    "name": "bigtop-tomcat",
+                    "version": "6.0.37-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0+cdh5.0.0+19",
+                    "name": "crunch",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.0+cdh5.0.0+90",
+                    "name": "flume-ng",
+                    "version": "1.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-0.20-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-hdfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-httpfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-yarn",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.96.1.1+cdh5.0.0+23",
+                    "name": "hbase",
+                    "version": "0.96.1.1-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.3+cdh5.0.0+39",
+                    "name": "hbase-solr",
+                    "version": "1.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive-hcatalog",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.5.0+cdh5.0.0+186",
+                    "name": "hue",
+                    "version": "3.5.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.3+cdh5.0.0+0",
+                    "name": "impala",
+                    "version": "1.2.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.10.0+cdh5.0.0+69",
+                    "name": "kite",
+                    "version": "0.10.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.0.0+cdh5.0.0+0",
+                    "name": "llama",
+                    "version": "1.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8+cdh5.0.0+28",
+                    "name": "mahout",
+                    "version": "0.8-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.0.0+cdh5.0.0+144",
+                    "name": "oozie",
+                    "version": "4.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.5+cdh5.0.0+29",
+                    "name": "parquet",
+                    "version": "1.2.5-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+20",
+                    "name": "pig",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.4.0+cdh5.0.0+163",
+                    "name": "solr",
+                    "version": "4.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0",
+                    "name": "spark",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.99.3+cdh5.0.0+19",
+                    "name": "sqoop2",
+                    "version": "1.99.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.4+cdh5.0.0+40",
+                    "name": "sqoop",
+                    "version": "1.4.4-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8.2+cdh5.0.0+20",
+                    "name": "whirr",
+                    "version": "0.8.2-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.4.5+cdh5.0.0+27",
+                    "name": "zookeeper",
+                    "version": "3.4.5-cdh5.0.0-beta-2"
+                }
+            ],
+            "replaces": "IMPALA, SOLR, SPARK",
+            "hash": "0858a7f8fc0207c21a244c4445cd3a59a1711fac"
+        },
+        {
+            "parcelName": "CDH-5.0.0-0.cdh5b2.p0.27-el5.parcel",
+            "components": [
+                {
+                    "pkg_version": "0.7.0+cdh5.0.0+0",
+                    "name": "bigtop-tomcat",
+                    "version": "6.0.37-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0+cdh5.0.0+19",
+                    "name": "crunch",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.0+cdh5.0.0+90",
+                    "name": "flume-ng",
+                    "version": "1.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-0.20-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-hdfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-httpfs",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-mapreduce",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "2.2.0+cdh5.0.0+1610",
+                    "name": "hadoop-yarn",
+                    "version": "2.2.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.96.1.1+cdh5.0.0+23",
+                    "name": "hbase",
+                    "version": "0.96.1.1-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.3+cdh5.0.0+39",
+                    "name": "hbase-solr",
+                    "version": "1.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+265",
+                    "name": "hive-hcatalog",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.5.0+cdh5.0.0+186",
+                    "name": "hue",
+                    "version": "3.5.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.3+cdh5.0.0+0",
+                    "name": "impala",
+                    "version": "1.2.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.10.0+cdh5.0.0+69",
+                    "name": "kite",
+                    "version": "0.10.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.0.0+cdh5.0.0+0",
+                    "name": "llama",
+                    "version": "1.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8+cdh5.0.0+28",
+                    "name": "mahout",
+                    "version": "0.8-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.0.0+cdh5.0.0+144",
+                    "name": "oozie",
+                    "version": "4.0.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.2.5+cdh5.0.0+29",
+                    "name": "parquet",
+                    "version": "1.2.5-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.12.0+cdh5.0.0+20",
+                    "name": "pig",
+                    "version": "0.12.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "4.4.0+cdh5.0.0+163",
+                    "name": "solr",
+                    "version": "4.4.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.9.0",
+                    "name": "spark",
+                    "version": "0.9.0-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.99.3+cdh5.0.0+19",
+                    "name": "sqoop2",
+                    "version": "1.99.3-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "1.4.4+cdh5.0.0+40",
+                    "name": "sqoop",
+                    "version": "1.4.4-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "0.8.2+cdh5.0.0+20",
+                    "name": "whirr",
+                    "version": "0.8.2-cdh5.0.0-beta-2"
+                },
+                {
+                    "pkg_version": "3.4.5+cdh5.0.0+27",
+                    "name": "zookeeper",
+                    "version": "3.4.5-cdh5.0.0-beta-2"
+                }
+            ],
+            "replaces": "IMPALA, SOLR, SPARK",
+            "hash": "b97bc1f436962d4ee6919c606400b6cd21c0bd02"
         }
-        ,{ "name":    "hadoop-lzo-cdh4-mr1",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "impala-lzo",
-          "version": "1.2.3",
-          "pkg_version": "1.2.3"
-        }
-      ],
-      "hash": "872e6b60b2ba0483f5249f9f0a093e64a1ac636e"
-    },
-    {
-      "parcelName": "HADOOP_LZO-0.4.15-1.gplextras.p0.39-el5.parcel",
-      "components": [
-        { "name":    "hadoop-lzo-cdh4",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-debuginfo",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-mr1",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "impala-lzo",
-          "version": "1.2.3",
-          "pkg_version": "1.2.3"
-        }
-        ,{ "name":    "impala-lzo-debuginfo",
-          "version": "1.2.3",
-          "pkg_version": "1.2.3"
-        }
-      ],
-      "hash": "66789d91506335d1627810c2f857ae5818bbfeba"
-    },
-    {
-      "parcelName": "HADOOP_LZO-0.4.15-1.gplextras.p0.39-el6.parcel",
-      "components": [
-        { "name":    "hadoop-lzo-cdh4",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-debuginfo",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-mr1",
-          "version": "0.4.15",
-          "pkg_version": "0.4.15"
-        }
-        ,{ "name":    "impala-lzo",
-          "version": "1.2.3",
-          "pkg_version": "1.2.3"
-        }
-        ,{ "name":    "impala-lzo-debuginfo",
-          "version": "1.2.3",
-          "pkg_version": "1.2.3"
-        }
-      ],
-      "hash": "272d4c6a5dcba9c1d551b6bd08d330d1f0613f70"
-    },
-    {
-      "parcelName": "HADOOP_LZO-0.4.15-1.gplextras.p0.39-lucid.parcel",
-      "components": [
-        { "name":    "hadoop-lzo-cdh4",
-          "version": "0.4.15-1.gplextras.p0.152~lucid-gplextras4.3.0",
-          "pkg_version": "0.4.15-1.gplextras.p0.152~lucid-gplextras4.3.0"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-mr1",
-          "version": "0.4.15-1.gplextras.p0.152~lucid-gplextras4.3.0",
-          "pkg_version": "0.4.15-1.gplextras.p0.152~lucid-gplextras4.3.0"
-        }
-        ,{ "name":    "impala-lzo",
-          "version": "1.2.3-1.gplextras.p0.216~lucid-gplextras4.3.0",
-          "pkg_version": "1.2.3-1.gplextras.p0.216~lucid-gplextras4.3.0"
-        }
-      ],
-      "hash": "525376985d5b6ad1fa4281c84f72f70ace07b63b"
-    },
-    {
-      "parcelName": "HADOOP_LZO-0.4.15-1.gplextras.p0.39-squeeze.parcel",
-      "components": [
-        { "name":    "hadoop-lzo-cdh4",
-          "version": "0.4.15-1.gplextras.p0.152~squeeze-gplextras4.3.0",
-          "pkg_version": "0.4.15-1.gplextras.p0.152~squeeze-gplextras4.3.0"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-mr1",
-          "version": "0.4.15-1.gplextras.p0.152~squeeze-gplextras4.3.0",
-          "pkg_version": "0.4.15-1.gplextras.p0.152~squeeze-gplextras4.3.0"
-        }
-        ,{ "name":    "impala-lzo",
-          "version": "1.2.3-1.gplextras.p0.216~squeeze-gplextras4.3.0",
-          "pkg_version": "1.2.3-1.gplextras.p0.216~squeeze-gplextras4.3.0"
-        }
-      ],
-      "hash": "dca12af8e1a0e4b67ed3fd7583e75528478664fa"
-    },
-    {
-      "parcelName": "HADOOP_LZO-0.4.15-1.gplextras.p0.39-precise.parcel",
-      "components": [
-        { "name":    "hadoop-lzo-cdh4",
-          "version": "0.4.15-1.gplextras.p0.152~precise-gplextras4.3.0",
-          "pkg_version": "0.4.15-1.gplextras.p0.152~precise-gplextras4.3.0"
-        }
-        ,{ "name":    "hadoop-lzo-cdh4-mr1",
-          "version": "0.4.15-1.gplextras.p0.152~precise-gplextras4.3.0",
-          "pkg_version": "0.4.15-1.gplextras.p0.152~precise-gplextras4.3.0"
-        }
-        ,{ "name":    "impala-lzo",
-          "version": "1.2.3-1.gplextras.p0.216~precise-gplextras4.3.0",
-          "pkg_version": "1.2.3-1.gplextras.p0.216~precise-gplextras4.3.0"
-        }
-      ],
-      "hash": "f5514a1cfa355b4a6d354934416b871f37b697e7"
-    }
-  ]
+    ]
 }
 ```
 
