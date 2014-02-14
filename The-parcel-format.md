@@ -37,4 +37,15 @@ The documentation you are reading was written to cover parcels as they are defin
 
 ## Technical differences
 
-The majority of differences have to do with unused metadata fields that were removed to avoid confusion. The one significant functional difference was the introduction of the alternatives.json file as a replacement for an alternatives script. In the older format, alternatives were handled by a script in the parcel that CM would run. This required the parcel author to correctly use the update-alternatives command, and allowed non-alternatives related things to be done by the script, which could lead to problems down the line, especially if the user disables alternatives handling but the script did things a program required to run.
+### Removed fields
+
+* minPrevVersion
+* maxPrevVersion
+
+These two fields were never used in CM, but had to be present in parcel.json for a valid parcel. To reduce confusion, they have been removed from the schema.
+
+### Alternatives handling
+
+The one significant functional difference was the introduction of the alternatives.json file as a replacement for an alternatives script. In the older format, alternatives were handled by a script in the parcel that CM would run. This required the parcel author to correctly use the update-alternatives command, and allowed non-alternatives related things to be done by the script, which could lead to problems down the line, especially if the user disables alternatives handling but the script did things a program required to run.
+
+In contrast, the alternatives.json file simply contains entries that correspond to the arguments passed to the update-alternatives command. Migration should require nothing more than transferring your current update-alternatives calls to new entries in this file.
