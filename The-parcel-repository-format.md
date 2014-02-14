@@ -21,9 +21,11 @@ We recommend that you use the `make_manifest.py` tool, provided in this git repo
 
 ## Making a manifest
 
-````
+```bash
 $ ./make_manifest.py /var/www/parcel-repo
-````
+```
+
+Some text
 
 ## Example `manifest.json`
 
