@@ -4,7 +4,7 @@ Building a parcel is a relatively simple affair - put all your files and metadat
 
 As discussed [elsewhere](The parcel format), the internal layout of a parcel is up to you, beyond the meta directory. As an example, here is how the [GPLExtras (LZO) plugin parcel](http://archive.cloudera.com/gplextras5/parcels/latest/) looks:
 
-````
+```
 meta/
 meta/parcel.json
 meta/gplextras_env.sh
@@ -36,7 +36,7 @@ lib/impala/
 lib/impala/lib/
 lib/impala/lib/COPYING.impala-lzo
 lib/impala/lib/libimpalalzo.so
-````
+```
 
 ## Place your files in an appropriately named directory
 
