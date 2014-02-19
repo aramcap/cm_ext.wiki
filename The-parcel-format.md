@@ -11,11 +11,11 @@ Strictly speaking, a tarball is just a tar archive that contains a bunch of file
 As a parcel simply contains a set of files, and these are deliberately placed out of the way by Cloudera Manager; their mere presence should not have any effect on a running system, beyond taking up space. Parcels have an opportunity to interact with the system when they are activated, and there are two mechanisms for this.
 
 * Registering alternatives with the OS
-** When creating a parcel, you can provide a list of alternatives entries that should be created when the parcel is active. These entries can establish symlinks in system-wide or otherwise well known locations so that binaries or other files can easily be discovered.
-*** eg: Pig in the CDH parcel is exposed to end-users in this way
+ * When creating a parcel, you can provide a list of alternatives entries that should be created when the parcel is active. These entries can establish symlinks in system-wide or otherwise well known locations so that binaries or other files can easily be discovered.
+  * eg: Pig in the CDH parcel is exposed to end-users in this way
 * Setting and extending environment variables for CM managed processes
-** When CM starts a process that has been configured to consume a parcel, the CM Agent will source a shell script provided by the parcel. At this time, the script can set or modify environment variables that affect the process being started
-*** eg: The LZO parcel will extend `$HADOOP_CLASSPATH` so that MapReduce can find the codec
+ * When CM starts a process that has been configured to consume a parcel, the CM Agent will source a shell script provided by the parcel. At this time, the script can set or modify environment variables that affect the process being started
+  * eg: The LZO parcel will extend `$HADOOP_CLASSPATH` so that MapReduce can find the codec
 
 # The metadata
 
