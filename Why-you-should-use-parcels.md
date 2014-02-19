@@ -25,7 +25,3 @@ In the case of plugins and extensions, parcels are especially compelling, as the
 ## Parcels work well with CSDs
 
 This is probably not a surprising statement, but if you are already intending to provide a CSD to allow CM to manage a service, parcels are the best way to provide the binaries and other files that make up your service. The CSD can specify a parcel repository automatically, and once in place, users can trivially add your service to existing clusters and even create brand new ones with your service included from the get-go. Without parcels, the distribution exercise must take place outside of CM, and out-of-band.
-
-## Stuff
-
-A parcel simply contains a set of files, and these are deliberately placed out of the way, so that their mere presence should not have any effect on a running system, beyond taking up space. Parcels have an opportunity to interact with the system when they are activated, and there are two mechanisms for this.
