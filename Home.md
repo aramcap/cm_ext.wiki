@@ -14,7 +14,7 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 
 ## Parcels: Deploying services
 
-* [[Parcels Overview]]
+* [[Parcels: What and Why?]]
 * [[The Parcel Format]]
 * [[Building a Parcel]]
 * [[The Parcel Repository Format]]
