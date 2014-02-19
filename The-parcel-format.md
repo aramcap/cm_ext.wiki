@@ -15,7 +15,7 @@ As a parcel simply contains a set of files, and these are deliberately placed ou
 *** eg: Pig in the CDH parcel is exposed to end-users in this way
 * Setting and extending environment variables for CM managed processes
 ** When CM starts a process that has been configured to consume a parcel, the CM Agent will source a shell script provided by the parcel. At this time, the script can set or modify environment variables that affect the process being started
-*** eg: The LZO parcel will extend `$HADOOP_CLASSPATCH` so that MapReduce can find the codec
+*** eg: The LZO parcel will extend `$HADOOP_CLASSPATH` so that MapReduce can find the codec
 
 # The metadata
 
