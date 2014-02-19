@@ -12,7 +12,7 @@ Strictly speaking, a tarball is just a tar archive that contains a bunch of file
 * [Environment Script](The Parcel Defines Script)
 * [alternatives.json](The alternatives.json file)
 * [permissions.json](The permissions.json file)
-* [release-notes.txt](The Release Notes)
+* [release-notes.txt](The-Parcel-Release-Notes)
 
 # Compression
 
