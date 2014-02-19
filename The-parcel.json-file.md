@@ -87,7 +87,7 @@ The name and version fields are the fundamental fields that identify a parcel; o
 
 Parcel directories *must* be named 'name-version' to match these two fields. Cloudera Manager will flag any parcel where this is not true as invalid.
 
-Compressed parcel files must similarly be named 'name-version-distro_suffix.parcel' to be considered valid. See [here](Parcel Distro Suffixes) for details on distro suffixes.
+The parcel tarball (either compressed or not) files must similarly be named 'name-version-distro_suffix.parcel' to be considered valid. See [here](Parcel Distro Suffixes) for details on distro suffixes.
 
 ### Inter-parcel dependency information
 
