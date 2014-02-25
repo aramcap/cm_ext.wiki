@@ -84,7 +84,7 @@ This is the top level section that describes the service as a whole.
       "runMode" : "all"
     }
   ],
-  "parameters" : "...."
+  "parameters" : "..."
 }
 ```
 ### name
@@ -311,7 +311,7 @@ Set to true if this service should show up in the express wizard. Only services 
 }
 ```
 
-### rolesWithExternalLinks
+### <a name="rolesWithExternalLinks"/> rolesWithExternalLinks
 Specifies a list of roles that have external links that should be shown on the service main page.
 
 **Required?**: No
@@ -352,8 +352,8 @@ A common requirement of services is that directories exist in HDFS with specific
 | permission  | Permission for the directory  |   yes  |
 
 
-### commands
-A list of service commands. A command needs to execute on a host. Since a service is an abstract entity made up of roles it does not live on a specific host. The way service commands work is they point to a role command on a specific role type.  `runMode` can be used to specify how this command should be run. 
+### <a name="serviceCommands" /> commands
+A list of service commands. A command needs to execute on a host. Since a service is an abstract entity made up of roles it does not live on a specific host. The way service commands work is they point to a [role command](#roleCommands) on a specific role type.  `runMode` can be used to specify how this command should be run. 
 
 **Required?**: No
 
@@ -398,17 +398,17 @@ A list of parameters used to configure the service. See [Parameters](#parameters
 
 ```json
 {
-  "parameters" : "...."
+  "parameters" : "..."
 }
 ```
 
 ***
 
-### Roles
+## Roles
 
 A service can have list of role types. These role of a specific role type is associated with a process on a host. 
 
-#### Example
+### Example
 ```json
 {
  "roles" : [
@@ -459,25 +459,275 @@ A service can have list of role types. These role of a specific role type is ass
        }
       }
      ],
-     "configWriter" : {
-       "generators" : [
-           {
-             "filename" : "sample_xml_file.xml",
-             "configFormat" : "hadoop_xml",
-             "excludedParams" : ["service_var1", "role_var3"]
-           }
-         ],
-         "peerConfigGenerators" : [
-           {
-             "filename" : "sample_master_peer_file.properties",
-             "params" : ["master_server_var1"],
-             "roleName" : "ECHO_MASTER_SERVER"
-            }
-          ]
-       },
-       "parameters" : "...",
+     "configWriter" : "...."
+     "parameters" : "....",
     }
   ]
+}
+```
+
+### name
+This is the logical name of the role. In CM it is the role type. A current limitation is that the role type needs to be globally unique. Because of this it is suggested that the service type be prepended to the role type to make it scoped to this service. 
+
+**Required?**: Yes
+
+```json
+{
+  "name" : "ECHO_WEBSERVER",
+}
+```
+**Note: must be uppercase and only contain letters, numbers and underscores**
+
+### label
+The name that is user facing. Eg. in the "Add Service" wizard. 
+
+**Required?**: Yes
+
+```json
+{  
+  "label" : "Web Server"
+}
+```
+
+### pluralLabel
+The plural name that is user facing. Shows up in the home screen. 
+
+**Required?**: Yes
+
+```json
+{  
+  "pluralLabel" : "Web Servers"
+}
+```
+
+### <a name="roleStartRunner" /> startRunner
+The script to run to start this role.
+
+**Required?**: Yes
+
+```json
+{
+ "startRunner" : {
+   "program" : "scripts/control.sh",
+   "args" : [ "start" ],
+   "environmentVariables" : {
+     "WEBSERVER_PORT" : "${port_num}"
+   }
+ }
+}
+```
+The `startRunner` structure is of type [Script Runner](#script-runner) 
+
+### <a name="externalLink" />externalLink
+
+Specifies an external link that shows up in the status page of the role. This is often a Web UI for the role. If this role is present in the service [rolesWithExternalLinks](#rolesWithExternalLinks), it would be this external link that is used in the service status page.
+
+**Required?**: No
+
+```json
+{
+  "externalLink" : {
+    "name" : "webserver_web_ui",
+    "label" : "Web Server Web UI",
+    "url" : "http://${host}:${webserver_webui_port}"
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name    | The internal identifier for the link | yes |
+| label   |  The user facing name. Show up on the Status Page  |   yes  |
+| url     | The url to the status page.  This can have standard [substitutions](#substitutions)   | yes  |
+
+### additionalExternalLinks
+
+Specifies additional external links. These links will show up alongside the [externalLink](#externalLink) on the role process page. These links will not show up in the main status page of the role. Ideally, a [externalLink](#externalLink) should first be specified before specifying additional links.
+
+**Required?**: No
+
+```json
+{
+  "additionalExternalLinks" : [
+      {
+        "name" : "webserver_web_ui2",
+        "label" : "Web Server WebUI2",
+        "url" : "http://${host}:${webserver_webui_port}/ui2"
+       }
+    ]
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name    | The internal identifier for the link | yes |
+| label   |  The user facing name.  |   yes  |
+| url     | The url to the status page.  This can have standard [substitutions](#substitutions)   | yes | 
+
+### topology
+
+Provides restrictions on the number of instance of this role type should exist on the cluster. For example, a singleton type role like a master can have `minInstaces = 1` and `maxInstances = 1`. 
+
+**Required?**: No
+
+```json
+{
+  "topology" : {
+    "minInstances" : "2",
+    "maxInstances" : "10"
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| minInstances   | The minimum number of instances. Defaults to 1. | no |
+| maxInstances   | The maximum number of instances. Default is no limit  |   no  |
+
+### logging
+
+Instructs Cloudera Manager where the logging location of the role log file is. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
+
+**Required?**: No
+
+```json
+{
+  "logging" : {
+    "dir" : "/var/log/echo",
+    "filename" : "webserver.log",
+    "isModifiable" : true,
+    "configName" : "log.dir",
+    "loggingType" : "log4j"
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| dir   | The location on disk where the logs are written. This directory gets created automatically by the CM agent. | yes |
+| filename   | The log file name.  |  yes  |
+| isModifiable   | Whether the directory should be exposed in CM UI for modification. Default is false.   |  no  |
+| configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir"  |  no  |
+| loggingType   | Enum of "log4j" or "other". Defaults to "other". See [loggingType](#loggingType) |  no  |
+
+#### <a name="loggingType" /> loggingType
+
+**log4j**
+
+* Cloudera Manager auto-generates the following parameters for the role:
+ * Log Threshold
+ * Max file size
+ * Max backup index size
+ * Log4j safety valve
+* A log4j.properties file is generated and deployed to the process directory. 
+
+**other** 
+* Cloudera Manager doesn't do anything special for this logging type.
+
+### <a name="roleCommands" /> commands
+
+A list of commands that can be run on the role. A command as a few pieces of metadata but essentially it is a script that gets executed on the host of the role. The command script should return one of a predefined list of exit codes to be considered successful. This is the building block for a [service commands](#serviceCommands)
+
+**Required?**: No
+
+```json
+{
+  "commands" : [
+    {
+      "name" : "role_cmd1",
+      "label" : "Role Cmd1 Label",
+      "description" : "Role Cmd1 Help",
+      "expectedExitCodes" : [0, 1, 2],
+      "requiredRoleState" : "running",
+      "commandRunner" : {
+        "program" : "scripts/control.sh",
+        "args" : ["cmd1"]
+      }
+    }
+ ]
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name   | The internal name of the role command. | yes |
+| label   | The user facing name in the "Actions" dropdown list  |  yes  |
+| description   | The help text for the command.  |  yes  |
+| expectedExitCodes   | The exit codes from the command that are expected. If an exit code doesn't is found that is not in this list, the command will be flagged as failed.  |  yes  |
+| requiredRoleState   | The state the role needs to be in for the command to be available. Enum of "stopped" and "started". |  yes  |
+| commandRunner | The script to execute for this command. The structure is of type [Script Runner](#script-runner) | yes |
+
+
+### configWriter
+
+Specifies what configuration files should be written out to the process directory when commands get run for this role. This includes the [start command](#roleStartRunner) and additional [role commands](#roleCommands). 
+
+**Required?**: No
+
+```json
+{
+  "configWriter" : "..."
+}
+```
+The `configWriter` structure is of type [Configuration Writer](#config-writer) 
+
+### parameters
+A list of parameters used to configure the role. See [Parameters](#parameters). Roles inherit all the
+parameters that are specified in the service.
+
+**Required?**: No
+
+```json
+{
+  "parameters" : "..."
+}
+```
+
+***
+
+## Gateway
+
+The gateway structure is used to describe the client configuration of the service. 
+
+```json
+"gateway" : {
+  "alternatives" : {
+    "name" : "echo-conf",
+    "priority" : 50,
+    "linkRoot" : "/etc/echo"
+  },
+  "scriptRunner" : {
+    "program" : "scripts/cc.sh",
+     "args" : ["deploy"]
+    },
+    "parameters" : "....",
+    "configWriter" : "...."
+  }
+```
+
+
+
+### configWriter
+
+Specifies what configuration files should be written out to the process directory when the deploy client configuration command is run.
+
+**Required?**: No
+
+```json
+{
+  "configWriter" : "..."
+}
+```
+The `configWriter` structure is of type [Configuration Writer](#config-writer) 
+
+### parameters
+A list of parameters used to configure the client configuration. See [Parameters](#parameters). 
+
+**Required?**: No
+
+```json
+{
+  "parameters" : "..."
 }
 ```
 
