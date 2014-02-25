@@ -2,13 +2,11 @@ The Service Descriptor Language (SDL) is what is used in the `service.sdl` file 
 
 Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service are the same structure as the parameters under roles. Those structures will be described at the end. 
 
-All keys are required unless specified as optional.
-
-###Service
+##Service
 
 This is the top level section that describes the service as a whole.
 
-####Example
+###Example
 ```json
 {
   "name" : "ECHO",
@@ -34,8 +32,13 @@ This is the top level section that describes the service as a whole.
     "optionalTags" : [ "echo-plugin" ]
   },
   "serviceDependencies" : [
-    {"name" : "ZOOKEEPER"}, 
-    {"name" : "HDFS", "required" : "true"}
+    {
+     "name" : "ZOOKEEPER"
+    }, 
+    {
+      "name" : "HDFS", 
+      "required" : "true"
+    }
   ],
   "serviceInit" : {
     "preStartSteps" : [
@@ -84,8 +87,10 @@ This is the top level section that describes the service as a whole.
   "parameters" : "...."
 }
 ```
-#### name
+### name
 This is the logical name of the service. In CM it is the service type. Cloudera Manager validates that this name is globally unique.
+
+**Required?**: Yes
 
 ```json
 {
@@ -94,16 +99,22 @@ This is the logical name of the service. In CM it is the service type. Cloudera 
 ```
 **Note: must be uppercase and only contain letters, numbers and underscores**
 
-#### label
+### label
 The name that is user facing. Eg. in the "Add Service" wizard. 
+
+**Required?**: Yes
+
 ```json
 {  
   "label" : "Echo"
 }
 ```
 
-#### description
+### description
 The description of the service - shown in the wizards.
+
+**Required?**: Yes
+
 ```json
 {  
   "description" : "The echo service"
@@ -111,8 +122,10 @@ The description of the service - shown in the wizards.
 ```
 
 
-#### version
+### version
 The version of the CSD.
+
+**Required?**: Yes
 
 ```json
 {  
@@ -120,8 +133,10 @@ The version of the CSD.
 }
 ```
 
-#### runAs
+### runAs
 The default user and group to run all commands as. If the user/group does not exist, the script will fail to run. The user/group should have been created by Cloudera Manager, the system packages or parcels. The CSD system will not create users and groups. The runAs can be overridden by a CM administrator by going to Service-wide -> Advanced
+
+**Required?**: Yes
 
 ```json
 {  
@@ -132,10 +147,10 @@ The default user and group to run all commands as. If the user/group does not ex
 }
 ```
 
-#### maxInstances
+### maxInstances
 The number of service instances this service type can have. For example, CM only allows one instance of HDFS to exist per cluster.
 
-**optional**: Defaults to no limit
+**Required?**: No, defaults to no limit
 
 ```json
 {
@@ -144,10 +159,10 @@ The number of service instances this service type can have. For example, CM only
 ```
 
 
-#### icon
+### icon
 The path and file name to the icon that shows up beside the service.
 
-**optional**: a default service icon exists in Cloudera Manager
+**Required?**: No, a default service icon exists in Cloudera Manager
 
 ```json
 {
@@ -155,10 +170,10 @@ The path and file name to the icon that shows up beside the service.
 }
 ```
 
-#### compatibility
+### compatibility
 Describes compatibility requirements for this CSD. It is further discussed in detail [here](#compatibility)
 
-**optional**: by default no compatibility checks are enforced.
+**Required?**: No, by default no compatibility checks are enforced.
  
 ```json
 {
@@ -172,14 +187,16 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 }
 ```
 
-| Option        | Description     | Required? |
+| Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | generation    | An integer used communicate compatibility between different CSDs of the same name. CSD compatibility is independent of versions by design. | yes |
-| cdhVersion      | The range of CDH cluster versions compatible with this CSD   |   no (defaults to all) |
+| cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions.   |   no |
 
 
-#### parcel 
-**optional**
+### parcel 
+
+**Required?**: No
+
 ```json
 {
  "parcel" : {
@@ -190,29 +207,45 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 }
 ```
 
-| Option        | Description     | Required? |
+| Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | repoUrl    | Automatically adds the parcel repository url to the list in Cloudera Manager. This makes deploying the associated parcel easier since the user doesn't have to manually add a parcel url. | no |
 | requiredTags      | The tags that must exist in the active parcels on the cluster   |   no  |
 | optionalTags      | Any parcel that has this optional tag will get their environment scripts sourced when commands are run.   |   no  |
 
 
-#### serviceDependencies
+### serviceDependencies
 
-**optional**
+A list of service types that this CSD depends on. An instance of each of these services needs to exist on
+the cluster before a service of this CSD can be added. Declaring a dependency on a service, means that the client configs for all dependencies will also get deployed to the process directory.
+
+**Required?**: No
 
 ```json
 {
- "serviceDependencies" : [
-   {"name" : "ZOOKEEPER"}, 
-   {"name" : "HDFS", "required" : "true"}
- ]
+  "serviceDependencies" : [
+    {
+     "name" : "ZOOKEEPER"
+    }, 
+    {
+      "name" : "HDFS", 
+      "required" : "true"
+    }
+  ]
 }
 ```
-A list of structures containing a service type and if it is required. Validation is performed to make sure these services exist. Declaring a dependency on a service, means that the client configs for all dependencies will also get deployed to the process directory.
 
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name          | The service type | yes |
+| required      | Whether an error should surface if dependency is not met. Defaults to false   |   no  |
 
-#### serviceInit
+### serviceInit
+
+In the wizard, when the service is added, it might be necessary to run some service commands before starting the service and right after starting the service. For example, creating a directory in HDFS.
+
+**Required?**: No, only the start service commands are run.
+
 ```json
 {
  "serviceInit" : {
@@ -230,18 +263,20 @@ A list of structures containing a service type and if it is required. Validation
  }
 }
 ```
-In the wizard, when the service is added, it might be necessary to run some service commands before starting the service and right after starting the service. For example, creating a directory in HDFS.
 
-* preStartSteps (optional, default [])
- * an array of service commands to execute before the service starts
- * failureAllowed (optional, default false) is it okay for the command to fail
-* postStartSteps (optional, default [])
- * an array of service commands to execute after the service starts 
- * failureAllowed (optional, default false) is it okay for the command to fail
-* optional
-  * No commands run before and after the service is started.
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| preStartSteps    | A list of service commands to execute before the service starts | no |
+| postStartSteps   |  A list of service commands to execute after the service starts   |   no  |
+| failureAllowed      | For each service command in preStartSteps or postStartSteps, is it acceptable if the commands fail. Defaults to no   |   no  |
 
-#### stopRunner
+
+### stopRunner
+
+Defines a custom runner to gracefully bring down the service. After the runner completes, the remaining standing roles will be abruptly stopped.
+
+**Required?**: No, when the service is stopped, each role gets a SIGTERM
+
 ```json
 {
  "stopRunner" : {
@@ -255,42 +290,43 @@ In the wizard, when the service is added, it might be necessary to run some serv
  }
 } 
 ```
-Defines a custom runner to gracefully bring down the service. After the runner completes, the remaining standing roles will be abruptly stopped.
 
-* relevantRoleTypes
- * the types of roles to be stopped by the runner
-* masterRole (optional) 
- * the role type of the master daemon. If defined, the command will only expect the script to bring down one running master, among possibly multiple masters.
-* runner
- * the script to gracefully bring down the processes
- * See [Script Runner](#script-runner)
-* timeout
- * the timeout in milliseconds for the runner to complete
-* optional
- * When the service is stopped, each role gets a SIGTERM
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| relevantRoleTypes    |  The types of roles to be stopped by the runner. Used to know which roles to set as stopped after the command runs. If not specified, all roles are expected to be stopped. | no |
+| masterRole   |  The master role name. This is used to determine when the stop command is completed. When the one of the master roles is stopped then the command is considered done. If defined, the command will only expect the script to bring down one running master, among possibly multiple masters.  |  no  |
+| runner      | The script to gracefully bring down the roles. See [Script Runner](#script-runner)   |  yes  |
+| timeout      | The duration to wait for the shutdown program to complete. If the program does not complete by then, the program will be aborted and the processes will be exited abruptly. Default is no timeout  |   no  |
 
-#### inExpressWizard
+
+### inExpressWizard
+
+Set to true if this service should show up in the express wizard. Only services that can be fully configured from the wizard should be added to the express wizard. Otherwise the initial cluster setup will fail. 
+
+**Required?**: No, defaults to false
+
 ```json
 {
   "inExpressWizard" : true,
 }
 ```
-Set to true if this service should show up in the express wizard. Only services that can be fully configured from the wizard should be added to the express wizard. Otherwise the initial cluster setup will fail. 
 
-* optional
- * defaults to false
+### rolesWithExternalLinks
+Specifies a list of roles that have external links that should be shown on the service main page.
 
-#### rolesWithExternalLinks
+**Required?**: No
+
 ```json
 {
   "rolesWithExternalLinks" : ["ECHO_MASTER_SERVER"],
 }
 ```
-Specifies a list of roles that have external links that should be shown on the service main page.
 
-* optional
+### hdfsDirs
+A common requirement of services is that directories exist in HDFS with specific permissions. In order for these directories to exist the user running the command needs to have elevated HDFS privileges. To aid with this, Cloudera Manager can create the needed directories and set the proper permissions. 
 
-#### hdfsDirs
+**Required?**: No
+
 ```json
 {
   "hdfsDirs" : [ 
@@ -305,24 +341,22 @@ Specifies a list of roles that have external links that should be shown on the s
   ] 
 }
 ```
-A common requirement of services is that directories exist in HDFS with specific permissions. In order for these directories to exist the user running the command needs to have elevated HDFS privileges. To aid with this, Cloudera Manager can create the needed directories and set the proper permissions. 
 
-* name
- * the name of the command
-* label
- * the user facing name in the "Actions" dropdown list
-* description
- * help string for the command 
-* directoryDescription
- * description for this directory
-* path
- * the path in HDFS. 
- * This can have standard [substitutions](#substitutions)
-* permissions
- * Permission for the directory
-* optional
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name    | The name of the command | yes |
+| label   |  The user facing name in the "Actions" dropdown list   |   yes  |
+| description      | The help string for the command    |   yes  |
+| directoryDescription      | The description for this directory    |   yes  |
+| path      | The path in HDFS. This can have standard [substitutions](#substitutions)   |   yes  |
+| permission  | Permission for the directory  |   yes  |
 
-#### commands
+
+### commands
+A list of service commands. A command needs to execute on a host. Since a service is an abstract entity made up of roles it does not live on a specific host. The way service commands work is they point to a role command on a specific role type.  `runMode` can be used to specify how this command should be run. 
+
+**Required?**: No
+
 ```json
 {
  "commands" : [
@@ -330,28 +364,43 @@ A common requirement of services is that directories exist in HDFS with specific
    "name" : "service_cmd1",
    "label" : "Service Cmd1 Label",
    "description" : "Service Cmd1 Help",
-   "roleName" : "ECHO_WEBSERVER",
    "roleCommand" : "role_cmd1",
+   "roleName" : "ECHO_WEBSERVER",
    "runMode" : "all"
   }
  ]
 }
 ```
-A list of service commands. A command needs to execute on a host. Since a service is an abstract entity made up of roles it does not live on a specific host. The way service commands work is they point to a role command on a specific role type.  `runMode` can be used to specify how this command should be run. 
-* runMode of "all"
- * The service command will run on all the roles in the service with the required role state. The command will wait until all the roles have completed before completing this command. This is referred to a scatter-gather type of command where you want something to be executed on all the roles.
-* runMode of "single" 
- * The service command will pick a single random role to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
-* optional
 
-#### parameters
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name    | The name of the command | yes |
+| label   |  The user facing name in the "Actions" dropdown list   |   yes  |
+| description      | The help string for the command    |   yes  |
+| roleCommand      | The role command the service command will execute   |   yes  |
+| roleName      | The role type the role command lives on.    |   yes  |
+| runMode      | Enum of "all" or "single". See [runMode](#commandRunMode)   |   yes  |
+
+#### <a name="commandRunMode" /> runMode
+
+**all**
+* The service command will run on all the roles in the service with the required role state. The command will wait until all the roles have completed before completing this command. This is referred to a scatter-gather type of command where you want something to be executed on all the roles.
+
+**single** 
+
+* The service command will pick a single random role to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
+
+
+### parameters
+A list of parameters used to configure the service. See [Parameters](#parameters)
+
+**Required?**: No
+
 ```json
 {
   "parameters" : "...."
 }
 ```
-* an array of parameters used to configure the service. See [Parameters](#parameters)
-* optional
 
 ***
 
