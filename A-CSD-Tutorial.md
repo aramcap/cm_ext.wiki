@@ -87,9 +87,21 @@ jar -cvf ECHO-1.0.jar *
 
 ### Testing ECHO CSD in Cloudera Manager
 
-After the `ECHO-1.0.jar` CSD is built, it needs to be installed in Cloudera Manager. Follow the steps for installing the CSD [here](wiki/Management).
+After the `ECHO-1.0.jar` CSD is built, it needs to be installed in Cloudera Manager. Perform the following steps:
 
-Once Cloudera Manager and the Management Services are restarted, use the `Add Services` wizard to add the Echo Service. Once the service is started, on your browser go to `http://<yourhost>:8080/`. It should show all the files in the agent's process directory. 
+1. Copy the `ECHO-1.0.jar` to the CSD repository. The location is configurable but by default it is `/opt/cloudera/csd`
+```bash
+scp ECHO-1.0.jar myhost.com:/opt/cloudera/csd/.`
+```
+1. Restart Cloudera Manager
+```bash
+service cloudera-scm-service restart`
+```
+1. Restart all Management Services
+
+More detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html)
+
+Once Cloudera Manager and the Management Services are restarted, use the `Add Services` wizard to add the Echo Service. Detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_add_service.html). Once the service is started, on your browser go to `http://<yourhost>:8080/`. It should show all the files in the agent's process directory. 
 
 If you wish, you can go to the configuration page of the WebServer role and modify the port number. When the Echo Service is restarted, the python web server should listening on the new port.
 
