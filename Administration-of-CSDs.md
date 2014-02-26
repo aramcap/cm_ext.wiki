@@ -13,7 +13,7 @@ For the first release of the CSD framework, Cloudera Manager does not fully supp
 1. Restart Cloudera Manager
 1. Restart all Management Services.
 
-**Note:** Although there is a [developer shortcut](wiki/CSD-Developer-Tricks-and-Tools#partial-installation-development-mode-only) to installing/uninstalling CSDs, this is the only way that Cloudera recommends to our customers administer CSDs. Documentation can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html)
+**Note:** Although there is a [developer shortcut](CSD-Developer-Tricks-and-Tools#partial-installation-development-mode-only) to installing/uninstalling CSDs, this is the only way that Cloudera recommends to our customers administer CSDs. Documentation can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html)
 
 ## Placeholder Service Handlers
 
