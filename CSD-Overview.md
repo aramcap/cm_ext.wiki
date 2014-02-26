@@ -13,9 +13,9 @@ Cloudera Manager (CM) 4.5 introduced parcels - a mechanism to distribute softwar
 * Should work well with parcels but a CSD is not limited to only be used with parcels.
  * If a partner has their own way of installing their software, they can still use a CSD for configuration and process life-cycle management.
 
-## The Structure of a CSD
+## What exactly is a CSD?
 
-A CSD is packaged and distributed as a jar file and is linked to one service type in CM. The jar is self-contained and encases all the description and logic needed to manage the service type in CM. For example, the Spark CSD layout is shown below:
+A CSD is linked to one service type in Cloudera Manager and is packaged and distributed as a jar file. The jar is self-contained and encases all the description and logic needed to manage the service type in CM. For example, the Spark CSD layout is shown below:
 
 ```bash
 $ jar -tf SPARK-1.0.jar 
@@ -32,6 +32,8 @@ At the heart of the CSD is the service descriptor language (SDL) file, `descript
 * parameters for both the service and role types
 * additional commands
 * configuration file generators
+
+See the [[Service Descriptor Language Reference]] for more details.
 
 Alongside the `service.sdl` file is a scripts directory that contains executable scripts used for starting roles and running custom commands. The `service.sdl` file references scripts contained in the `scripts/` directory used for starting the roles or running commands. The scripts in this directory can be written in any language that can be executed on the cluster. In the above example `scripts/control.sh` is written in bash and is used to start the Spark master and worker roles. 
 
