@@ -1,12 +1,12 @@
 For the first release of the CSD framework, Cloudera Manager does not fully support a dynamic installation of CSDs. Because of this, it is advised that customers go though the full installation instructions to install a CSD. 
 
-## Installing a CSD
+## Installing
 
 1. Copy the CSD jar to the local repository location. This location is configurable but the default is: `/opt/cloudera/csd`
 1. Restart Cloudera Manager
 1. Restart all Management Services
 
-## Uninstalling a CSD
+## Uninstalling
 
 1. Make sure all services of the CSD service type are stopped and deleted.
 1. Remove the CSD jar from the local repository. 
