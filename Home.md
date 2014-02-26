@@ -23,6 +23,6 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 ## CSD: Managing and monitoring services
 
 * [Overview](wiki/CSD-Overview)
-* [[Management]]
-* [[A CSD Tutorial]]
+* [[CSD Primer]]
+* [Installing/Uninstalling](Management)
 * [[Service Descriptor Language Reference]]
