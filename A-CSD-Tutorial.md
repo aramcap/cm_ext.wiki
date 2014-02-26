@@ -99,7 +99,7 @@ Lets take a closer look at what exactly is going on with this simple CSD.
 
 ### The Service Descriptor
 
-The `service.sdl` file is the entry point that Cloudera Manager has to the CSD. It describes the service and associated roles along with configuration option, commands etc. In our example, ECHO uses a very basic `service.sdl`. 
+The `service.sdl` file is the entry point that Cloudera Manager has to the CSD. It describes the service and associated roles along with configuration option, commands etc. In our example, ECHO uses a very basic `service.sdl`. For a complete reference to the SDL look [here](Service-Descriptor-Language-Reference)
 
 ```json
 {
