@@ -1,5 +1,50 @@
-## Using a directory instead of a jar file
+Below are a few tools and tricks to help with developing a new Custom Service Descriptor (CSD).
 
+## <a name="using-directory" />Using a CSD directory
+
+During development, it is convenient to not need to rebuild a jar file every time you make a change to the `service.sdl` file or scripts. For this reason, along with reading CSDs from jar files, Cloudera Manager can also read CSDs directly from directories. The directory needs to be named in the same manner as the jar file. Here is an example with the `ECHO-1.0` CSD we created in the [primer](CSD-Primer). 
+
+```bash
+$ tree /opt/cloudera/csd/
+/opt/cloudera/csd/
+├── ECHO-1.0
+│   ├── descriptor
+│   │   └── service.sdl
+│   └── scripts
+│       └── control.sh
+└── ECHO-1.0.jar
+```
+
+When Cloudera Manager loads the CSDs from disk, directories take precedence over jar CSDs. In the above case, the ECHO-1.0 directory will win. This can also be seen by using the [list](#csd-list) API. The response will indicate that a CSD is "shadowed" and that the available CSD is the directory: 
+
+```json
+{
+    "message": "OK",
+    "data": {
+        "externalRootPath": "/opt/cloudera/csd",
+        "internalRootPath": "/usr/share/cmf/csd",
+        "availableCsds": [
+            {
+                "csdName": "ECHO",
+                "source": "/opt/cloudera/csd/ECHO-1.0",
+                "isInstalled": true,
+                "hasPlaceholder": false
+            }
+        ],
+        "shadowedCsds": [
+            {
+                "csdName": "ECHO",
+                "source": "/opt/cloudera/csd/ECHO-1.0.jar",
+                "isInstalled": true,
+                "hasPlaceholder": false
+            }
+        ],
+        "placeholderHandlers": [],
+        "invalidCsds": {},
+        "repoEnabled": true
+    }
+}
+```
 
 ## Partial Installation (Development Mode Only)
 
@@ -7,7 +52,7 @@
 
 During development, it is helpful to have a dynamic way of reinstalling your CSD so that you can see your changes without having to restart Cloudera Manager. In Cloudera Manager 5 there are a few management APIs to help developers while they write their CSD. 
 
-##List 
+## <a name="csd-list" /> List 
 
 Reveals the internal state of the CSD repository since the last refresh (or restart).
 
@@ -32,9 +77,9 @@ GET /cmf/csd/list
                 "hasPlaceholder": false
             },
             {
-                "csdName": "TESTCSD",
-                "source": "/opt/cloudera/csd/TESTCSD-1.0.jar",
-                "isInstalled": false,
+                "csdName": "ECHO",
+                "source": "/opt/cloudera/csd/ECHO-1.0.jar",
+                "isInstalled": true,
                 "hasPlaceholder": false
             }
         ],
@@ -45,6 +90,17 @@ GET /cmf/csd/list
     }
 }
 ```
+
+| Key           | Description     |
+| ------------- |-----------------|
+| externalRootPath    | The csd repository location for third party CSDs |
+| internalRootPath    | Cloudera Manager has an internal repository for CSDs that come bundled by default. This is the path to that repository. This repository is internal and should not modified. |
+| availableCsds    | The list of valid CSDs that were loaded into the internal repository. Additional information is specified for each CSD such as: the name, where it is located, if it is installed, or has a placeholder. |
+| shadowedCsds    | If any CSDs are being shadowed by others. This can happen if a directory is being used - see [Using a directory](#using-directory). Or if an external CSD is conflicting with an internal CSD. |
+| placeholderHandlers    | If there are placeholders being used. See [Placeholders](Administration-of-CSDs#placeholder-service-handlers) |
+| invalidCsds    | Lists all the invalid CSDs and their validation errors.  |
+| repoEnabled    | True if the repo is enabled. |
+
 
 ##Refresh
 
