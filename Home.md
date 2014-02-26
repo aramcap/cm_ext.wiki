@@ -24,5 +24,5 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 
 * [Overview](wiki/CSD-Overview)
 * [[CSD Primer]]
-* [Installing/Uninstalling](Management)
+* [Installing/Uninstalling](wiki/Management)
 * [[Service Descriptor Language Reference]]
