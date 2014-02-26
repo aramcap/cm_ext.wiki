@@ -24,6 +24,6 @@ Since built-in service handlers, like HDFS, are part of the Cloudera Manager bin
 A placeholder service handler is added to Cloudera Manager if, on startup, it detects there are services in its database without a corresponding CSD. A placeholder service handler provides very limited functionality to the service. A user can only stop the service and delete it. The service type is no longer available in the wizards to be added. Other situations that CM can create placeholders are:
 * the CSD has a validation error and cannot be loaded
 * the CSD is missing
-* an incompatible CSD is added ([generation change](wiki/Service-Descriptor-Language-Reference#generations))  
+* an incompatible CSD is added ([generation change](Service-Descriptor-Language-Reference#generations))  
 
 In these cases, the correct CSD needs to be re-added for the service to be fully functional again. 
