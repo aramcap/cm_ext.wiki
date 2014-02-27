@@ -1,5 +1,33 @@
 Below are a few tools and tricks to help with developing a new Custom Service Descriptor (CSD).
 
+## Validating the CSD
+
+Cloudera Manager uses a validator to check if the CSD is valid before loading it into its repository. In CM, validation issues are exposed in two places: 
+1. The server log - `/var/log/cloudera-scm-server/cloudera-scm-server.log`
+1. In the [list](#csd-list) REST API. For example:
+```json
+{         
+ "invalidCsds": {
+   "/opt/cloudera/csd/ECHO-1.0.jar": [
+     "service.label must be present and not blank",
+     "service.description must be present and not blank"
+   ]
+}
+```
+
+During development, it is also convenient to run the same validator from the command line. The validator can be invoked by the following steps:
+
+1. `cd validator`
+1. `mvn clean install`
+1. `java -jar target/validator.jar -s <path_to_sdl>`
+```bash
+$ java -jar target/validator.jar -s ECHO/src/descriptor/service.sdl 
+Validating: ECHO/src/descriptor/service.sdl
+==> service.label must be present and not blank
+==> service.description must be present and not blank
+```
+
+
 ## <a name="using-directory" />Using a CSD directory
 
 During development, it is convenient to not need to rebuild a jar file every time you make a change to the `service.sdl` file or scripts. For this reason, along with reading CSDs from jar files, Cloudera Manager can also read CSDs directly from directories. The directory needs to be named in the same manner as the jar file. Here is an example with the `ECHO-1.0` CSD we created in the [primer](CSD-Primer). 
@@ -15,7 +43,7 @@ $ tree /opt/cloudera/csd/
 └── ECHO-1.0.jar
 ```
 
-When Cloudera Manager loads the CSDs from disk, directories take precedence over jar CSDs. In the above case, the ECHO-1.0 directory will win. This can also be seen by using the [list](#csd-list) API. The response will indicate that a CSD is "shadowed" and that the available CSD is the directory: 
+When Cloudera Manager loads the CSDs from disk, directories take precedence over jar CSDs. In the above case, the ECHO-1.0 directory will win. This can also be seen by using the [list](#csd-list) REST API. The response will indicate that a CSD is "shadowed" and that the available CSD is the directory: 
 
 ```json
 {
@@ -190,9 +218,9 @@ The reinstall command will do all of these operations on the installed CSDs. If 
 
 ## Limitations
 
-Partial Installation of CSDs is *not* recommended for customers. There may be some unpredictable behavior when partially installing CSDs. Known issues/limitations include:
+Partial Installation of CSDs is *not* recommended for customers as there can be some unpredictable behavior. Known issues/limitations include:
 
-1. Monitoring does not work on a partially installed CSDs
+1. Monitoring does not work on a partially installed CSD
 1. Graphs might show errors because of unknown entity types.
 
  
