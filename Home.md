@@ -25,5 +25,6 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 * [Overview](wiki/CSD-Overview)
 * [[CSD Primer]]
 * [Administration](wiki/Administration-of-CSDs)
+* [[The Structure of a CSD]]
 * [[Service Descriptor Language Reference]]
 * [Developer Tricks and Tools](wiki/CSD-Developer-Tricks-and-Tools)
