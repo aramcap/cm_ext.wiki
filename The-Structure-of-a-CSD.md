@@ -24,7 +24,7 @@ The `service.sdl` file must be located in the `descriptor` directory. See the [[
 
 This directory contains all the executable scripts that are used to control the underlining service. These scripts are referenced by The `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. Often bash is used since it is ubiquitous on linux distributions. The entire contents of this directory are sent down to the agent's process directory.
 
-See [[Writing a Control Script]] for further details.
+See [[Control Scripts]] for more details.
 
 ### aux
 
