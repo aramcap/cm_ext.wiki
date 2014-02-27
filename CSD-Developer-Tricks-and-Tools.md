@@ -121,7 +121,7 @@ GET /cmf/csd/list
 
 | Key           | Description     |
 | ------------- |-----------------|
-| externalRootPath    | The csd repository location for third party CSDs |
+| externalRootPath    | The CSD repository location for third party CSDs |
 | internalRootPath    | Cloudera Manager has an internal repository for CSDs that come bundled by default. This is the path to that repository. This repository is internal and should not modified. |
 | availableCsds    | The list of valid CSDs that were loaded into the internal repository. Additional information is specified for each CSD such as: the name, where it is located, if it is installed, or has a placeholder. |
 | shadowedCsds    | If any CSDs are being shadowed by others. This can happen if a directory is being used - see [Using a directory](#using-directory). Or if an external CSD is conflicting with an internal CSD. |
