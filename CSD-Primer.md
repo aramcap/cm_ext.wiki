@@ -70,7 +70,7 @@ esac
 
 ### Validation
 
-The `service.sdl` file can be validated with the provided validator. To run a validation run:
+The `service.sdl` file can be validated with the provided validator. To run a validation, run:
 
 ```bash
 java -jar validator.jar -s <ECHO-1.0/descriptor/service.sdl>
@@ -78,7 +78,7 @@ java -jar validator.jar -s <ECHO-1.0/descriptor/service.sdl>
 
 ### Building
 
-A CSD is packaged inside a jar file. To build a CSD the following command can be run inside the CSD directory: 
+A CSD is packaged inside a jar file. To build a CSD, the following command can be run inside the CSD directory: 
 
 ```bash
 cd ECHO-1.0
@@ -103,7 +103,7 @@ More detailed instructions can be found [here](http://cloudera.com/content/cloud
 
 Once Cloudera Manager and the Management Services are restarted, use the `Add Services` wizard to add the Echo Service. Detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_add_service.html). Once the service is started, on your browser go to `http://<yourhost>:8080/`. It should show all the files in the agent's process directory. 
 
-If you wish, you can go to the configuration page of the WebServer role and modify the port number. When the Echo Service is restarted, the python web server should listening on the new port.
+If you wish, you can go to the configuration page of the WebServer role and modify the port number. When the Echo Service is restarted, the python web server should be listening on the new port.
 
 ## A Closer Look into the ECHO CSD
 
@@ -120,7 +120,7 @@ The `service.sdl` file is the entry point that Cloudera Manager has to the CSD. 
   "description" : "The echo service",
 }
 ```
-This is identifying information about the service. The `name` is the service type this CSD is exposing and must be capitalized and only contain letters, numbers or underscores. This needs to match the name of the jar file.  The `label` is what string appears to the customer in Cloudera Manager. 
+This is identifying information about the service. The `name` is the service type this CSD is exposing and must be capitalized and only contain letters, numbers, or underscores. This needs to match the name of the jar file.  The `label` is what string appears to the customer in Cloudera Manager. 
 
 ```json
 {
@@ -145,7 +145,7 @@ This is the default user/group that is used to run the start script or any other
    "pluralLabel" : "Web Servers",
  }
 ```
-Declares what the role type are that are associated with this service. In our example we only have one role type: `ECHO_WEBSERVER`. A current limitation is that the role type needs to be globally unique. Because of this it is suggested that the service type be prepended to the role type to make it scoped to this service. Just like the service type, the role type must be capitalized and only contain letter, numbers and underscores. The `label` and `pluralLabel` are what appear to the customer in Cloudera Manager. 
+Declares what the role type are that are associated with this service. In our example we only have one role type: `ECHO_WEBSERVER`. A current limitation is that the role type needs to be globally unique. Because of this it is suggested that the service type be prepended to the role type to make it scoped to this service. Just like the service type, the role type must be capitalized and only contain letters, numbers, and underscores. The `label` and `pluralLabel` are what appear to the customer in Cloudera Manager. 
 
 ```json
 "parameters" : [
@@ -180,7 +180,7 @@ WEBSERVER_PORT=8080 scripts/control.sh start
 
 ### The Control Script
 
-The control script can be written in whatever language the author wishes as long as it is executable on the cluster. For ECHO, we have decided to use bash since it is ubiquitous on most linux installation. In ECHO, the `control.sh` script is used to start the python webserver on the port specified by the "port_num" parameter. The port number is passed into the script with an environment variable. 
+The control script can be written in whatever language the author wishes as long as it is executable on the cluster. For ECHO, we have decided to use bash since it is ubiquitous on most linux installations. In ECHO, the `control.sh` script is used to start the python webserver on the port specified by the "port_num" parameter. The port number is passed into the script with an environment variable. 
 
 ```bash
 #!/bin/bash
@@ -201,11 +201,11 @@ case $CMD in
 esac
 ```
 If the command is "start" we exec the python web server on the specified port. Notice that the "$WEBSERVER_PORT" is the same name that is specified in the `service.sdl`.  The most important line is:
-`exec python -m SimpleHTTPServer $WEBSERVER_PORT`. This is what starts the python server. The script **MUST** exec the program as the last thing it does. This is to ensure that the service executable is rooted under the supervisord process and not the `control.sh` script.
+`exec python -m SimpleHTTPServer $WEBSERVER_PORT`. This is what starts the python server. The script **MUST** exec the program as the last thing it does. This is to ensure that the service executable is rooted under the supervisory process and not the `control.sh` script.
 
 ## Operational Diagnostics
 
-As described in the [Cloudera Manager concepts](http://blog.cloudera.com/blog/2013/07/how-does-cloudera-manager-work/) the agent maintains a separate directory under `/var/run/cloudera-scm-agent/process` for each role command. An example of one of the `ECHO_WEBSERVER` roles looks like:
+As described in the [Cloudera Manager concepts](http://blog.cloudera.com/blog/2013/07/how-does-cloudera-manager-work/), the agent maintains a separate directory under `/var/run/cloudera-scm-agent/process` for each role command. An example of one of the `ECHO_WEBSERVER` roles looks like:
 
 ```bash
 $ tree -a /var/run/cloudera-scm-agent/process/121-echo-ECHO_WEBSERVER/
