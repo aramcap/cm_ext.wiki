@@ -6,7 +6,7 @@ The control scripts provide the glue between the CSD and the underlining service
 
 ## Executing a control script
 
-All control scripts are executed when a command is issued (the above are just examples). When a command is issued, in Cloudera Manager the configuration data is zipped and sent down to the agent as part of the heartbeat. The agent will then create a new process directory under: `/var/run/cloudera-scm-agent/process/` for that command. Inside this directory, the agent will unpack the configuration data it received via the heartbeat. 
+All control scripts are executed when a command is issued (the above are just examples). When a command is issued in Cloudera Manager, the configuration data is zipped and sent down to the agent as part of the heartbeat. The agent will then create a new process directory under: `/var/run/cloudera-scm-agent/process/` for that command. Inside this directory, the agent will unpack the configuration data it received via the heartbeat. 
 
 The configuration data will contain:
 
