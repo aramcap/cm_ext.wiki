@@ -10,7 +10,7 @@ When there is a breaking change to a new CSD, the developer needs to increment t
 
 ###Non-breaking Changes
 
-Changes to the following fields/structure are non-breaking but might require some intervention from the administrator. A restart of the related services will still be required.
+Changes to the following fields/structures are non-breaking but might require some intervention from the administrator. A restart of the related services will still be required.
 
 | Change | Procedure in Cloudera Manager |
 |--------|-------------------------------|
@@ -39,10 +39,11 @@ Changes to the following fields/structure are non-breaking but might require som
 | Role `maxInstances` or `minInstances` | After the change, if minInstances < # running instances < maxInstances, user will not be prompted. Otherwise, role assignments will be shown and user would need to pick roles to add/remove. |
 | External links in roles | When role restarts, new links will appear |
 | `logging` | When role restarts, new log directory will be created |
+| control scripts | These get redeployed when the service restarts |
 
 ## <a name="breaking" /> Breaking Changes
 
-All the changes that do not fall in the [non breaking changes](#non-breaking) list are considered breaking. The CSD author needs to be aware of this and increment the CSD [generation](Service-Descriptor-Language-Reference#generations). This will require the user to [hard upgrade](#hard-upgrade). Common breaking changes are anytime an entity identifier changes. This includes renaming:
+All the changes that do not fall in the [non breaking changes](#non-breaking) list are considered breaking. The CSD author needs to be aware of this and increment the CSD [generation](Service-Descriptor-Language-Reference#generations). This will require the user to [hard upgrade](#hard-upgrade). Common breaking changes occur anytime an entity identifier changes in the SDL. This includes renaming:
 
 * the CSD service name. 
  * CM will see the CSD as a new serviceType.
@@ -59,7 +60,7 @@ A hard CSD upgrade is required when the new CSD is of a new generation. The admi
 1. Remove the services from Cloudera Manager
  1. **This will remove all the service configuration**
 1. Update the CSD jar file on disk
-1. Re-add the service. 
+1. Re-add the service and any custom configuration it had before.
 
 Additional documentation from the CSD developer might be required for this type of upgrade. 
 
