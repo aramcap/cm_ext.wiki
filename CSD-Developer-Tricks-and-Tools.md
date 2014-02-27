@@ -4,7 +4,7 @@ Below are a few tools and tricks to help with developing a new Custom Service De
 
 Cloudera Manager uses a validator to check if the CSD is valid before loading it into its repository. In CM, validation issues are exposed in two places: 
 1. The server log - `/var/log/cloudera-scm-server/cloudera-scm-server.log`
-1. In the [list](#csd-list) REST API. For example:
+2. In the [list](#csd-list) REST API. For example:
 ```json
 {         
  "invalidCsds": {
