@@ -1,6 +1,6 @@
 The Service Descriptor Language (SDL) is what is used in the `service.sdl` file to describe the CSD service to Cloudera Manager. It is worth first looking at [the CSD tutorial](wiki/A-CSD-Tutorial) to get an idea of how all the CSD components fit together. 
 
-Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service are the same structure as the parameters under roles. Those structures will be described at the end. 
+Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service is the same structure as the parameters under roles. Those structures will be described at the end. 
 
 ##Service
 
@@ -100,7 +100,7 @@ This is the logical name of the service. In CM it is the service type. Cloudera 
 **Note: must be uppercase and only contain letters, numbers and underscores**
 
 ### label
-The name that is user facing. e.g. in the "Add Service" wizard. 
+The text that is user facing. e.g. in the "Add Service" wizard. 
 
 **Required?**: Yes
 
@@ -174,7 +174,7 @@ The icon must be a 16x16 PNG image.
 ### compatibility
 Describes compatibility requirements for this CSD. It is further discussed in detail [here](#compatibility)
 
-**Required?**: No, by default no compatibility checks are enforced.
+**Required?**: No, by default compatibility checks are not enforced.
  
 ```json
 {
@@ -190,11 +190,13 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| generation    | An integer used communicate compatibility between different CSDs of the same name. CSD compatibility is independent of versions by design. | yes |
+| generation    | An integer used to communicate compatibility between different CSDs of the same name. CSD compatibility is independent of versions by design. | yes |
 | cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions.   |   no |
 
 
 ### parcel 
+
+A structure that describes the interaction of the CSD with parcels.
 
 **Required?**: No
 
@@ -211,10 +213,10 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | repoUrl    | Automatically adds the parcel repository url to the list in Cloudera Manager. This makes deploying the associated parcel easier since the user doesn't have to manually add a parcel url. | no |
-| requiredTags      | The tags that must exist in the active parcels on the cluster   |   no  |
+| requiredTags      | The tags that must exist in the active parcels on the cluster.   |   no  |
 | optionalTags      | Any parcel that has this optional tag will get their environment scripts sourced when commands are run.   |   no  |
 
-For more info see [The Parcel provides tags](The%20parcel.json%20file#providing-tags).
+For more info see [The Parcel provides tags](The%20parcel.json%20file#providing-tags) and [interaction with Parcels](Control-Scripts#interaction-with-parcels).
 
 ### serviceDependencies
 
@@ -270,12 +272,13 @@ In the wizard, when the service is added, it might be necessary to run some serv
 | ------------- |-----------------| ----------|
 | preStartSteps    | A list of service commands to execute before the service starts | no |
 | postStartSteps   |  A list of service commands to execute after the service starts   |   no  |
-| failureAllowed      | For each service command in preStartSteps or postStartSteps, is it acceptable if the commands fail. Defaults to no   |   no  |
+| failureAllowed      | For each service command in preStartSteps or postStartSteps, indicates if it is ok if the commands fail. Defaults to no   |   no  |
 
 
 ### stopRunner
 
-Defines a custom runner to gracefully bring down the service. After the runner completes, the remaining standing roles will be abruptly stopped.
+Defines a custom runner to gracefully bring down the service. After the runner completes, the remaining standing roles will be abruptly stopped. We use something similar for Hbase and Accumulo that notifies the
+master to shutdown the service - ensuring that the worker roles shutdown cleanly. 
 
 **Required?**: No, when the service is stopped, each role gets a SIGTERM
 
@@ -295,8 +298,8 @@ Defines a custom runner to gracefully bring down the service. After the runner c
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| relevantRoleTypes    |  The types of roles to be stopped by the runner. Used to know which roles to set as stopped after the command runs. If not specified, all roles are expected to be stopped. | no |
-| masterRole   |  The master role name. This is used to determine when the stop command is completed. When the one of the master roles is stopped then the command is considered done. If defined, the command will only expect the script to bring down one running master, among possibly multiple masters.  |  no  |
+| relevantRoleTypes    |  The types of roles to be stopped by the runner. These roles are set as stopped after the command runs. If not specified, all roles are expected to be stopped. | no |
+| masterRole   |  The master role name. This is used to determine when the stop command is completed. When one of the master roles is stopped then the command is considered done. If defined, the command will only expect the script to bring down one running master, among possibly multiple masters.  |  no  |
 | runner      | The script to gracefully bring down the roles. See [Script Runner](#script-runner)   |  yes  |
 | timeout      | The duration to wait for the shutdown program to complete. If the program does not complete by then, the program will be aborted and the processes will be exited abruptly. Default is no timeout  |   no  |
 
@@ -325,7 +328,7 @@ Specifies a list of roles that have external links that should be shown on the s
 ```
 
 ### hdfsDirs
-A common requirement of services is that directories exist in HDFS with specific permissions. In order for these directories to exist the user running the command needs to have elevated HDFS privileges. To aid with this, Cloudera Manager can create the needed directories and set the proper permissions. 
+A common requirement of services is that directories exist in HDFS with specific permissions. In order for these directories to exist, the user running the command needs to have elevated HDFS privileges. To aid with this, Cloudera Manager can create the needed directories and set the proper permissions. 
 
 **Required?**: No
 
@@ -386,11 +389,11 @@ A list of service commands. A command needs to execute on a host. Since a servic
 #### <a name="commandRunMode" /> runMode
 
 **all**
-* The service command will run on all the roles in the service with the required role state. The command will wait until all the roles have completed before completing this command. This is referred to a scatter-gather type of command where you want something to be executed on all the roles.
+* The service command will run on all the roles in the service with the required role state. The command will wait until all the roles have completed before completing the service command. This is referred to a scatter-gather type of command where you want something to be executed on all the roles.
 
 **single** 
 
-* The service command will pick a single random role to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
+* The service command will pick a single random role that is in the required state to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
 
 
 ### parameters
@@ -588,7 +591,7 @@ Provides restrictions on the number of instance of this role type should exist o
 
 ### logging
 
-Instructs Cloudera Manager where the logging location of the role log file is. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
+Instructs Cloudera Manager where to look for the role log file. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
 
 **Required?**: No
 
