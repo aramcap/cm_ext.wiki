@@ -19,7 +19,7 @@ The agent at this point will execute the script and capture the stderr and stdou
 
 **It is very important that the last line of the control script be a call to _exec_**. 
 
-This is needed because the agent uses `supervisord` to control its processes and the service binary needs to be rooted under it.
+This is needed because the agent uses [supervisord](http://supervisord.org/) to control its processes and the service binary needs to be rooted under it.
 
 ### An Example: Echo Webserver
 
