@@ -31,3 +31,4 @@ Accordingly, CM provides two extensibility mechanisms, addressing these two area
 * [[Monitoring Support for CSDs]]
 * [[CSD Upgrade Process]]
 * [Developer Tricks and Tools](wiki/CSD-Developer-Tricks-and-Tools)
+* [More CSD Examples](https://github.com/cloudera/cm_csds)
