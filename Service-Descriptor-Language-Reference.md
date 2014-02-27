@@ -160,7 +160,8 @@ The number of service instances this service type can have. For example, CM only
 
 
 ### icon
-The path and file name to the icon that shows up beside the service.
+The path and file name to the icon that shows up beside the service. 
+The icon must be a 16x16 PNG image.
 
 **Required?**: No, a default service icon exists in Cloudera Manager
 
