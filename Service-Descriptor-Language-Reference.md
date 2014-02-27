@@ -100,7 +100,7 @@ This is the logical name of the service. In CM it is the service type. Cloudera 
 **Note: must be uppercase and only contain letters, numbers and underscores**
 
 ### label
-The name that is user facing. Eg. in the "Add Service" wizard. 
+The name that is user facing. e.g. in the "Add Service" wizard. 
 
 **Required?**: Yes
 
@@ -469,7 +469,7 @@ A service can have list of role types. These role of a specific role type is ass
 ```
 
 ### name
-This is the logical name of the role. In CM it is the role type. A current limitation is that the role type needs to be globally unique. Because of this it is suggested that the service type be prepended to the role type to make it scoped to this service. 
+This is the logical name of the role. In CM it is the role type. A current limitation is that the role type needs to be globally unique. Because of this, it is suggested that the service type be prepended to the role type to make it scoped to this service. 
 
 **Required?**: Yes
 
@@ -481,7 +481,7 @@ This is the logical name of the role. In CM it is the role type. A current limit
 **Note: must be uppercase and only contain letters, numbers and underscores**
 
 ### label
-The name that is user facing. Eg. in the "Add Service" wizard. 
+The name that is user facing. e.g. in the "Add Service" wizard. 
 
 **Required?**: Yes
 
@@ -831,7 +831,7 @@ A generator allows the CSD author to write out all or a subset of the parameters
 
 #### <a name="configWriterFormat" /> configFormat
 
-Below are examples of the format.  If a service needs to do some complex munging of configuration variables or need a different configuration formate, that work can be done in the command script. 
+Below are examples of the format.  If a service needs to do some complex munging of configuration variables or need a different configuration format, that work can be done in the command script. 
 
 **hadoop_xml**
 ```xml
@@ -912,7 +912,7 @@ The script runner structure provides all the information needed to run a script.
 
 ### <a name="scripts-vs-binaries"/> Scripts vs. Binaries
 
-The scripts that will be packaged with the CSD are just glue between the agent and the real program binaries/scripts that ship part of the standard program deliverable - whether it's packages, parcels, or tarballs. Although the `service.sdl` runner can just call the shipped binary/script directory using arguments and environment variables, most likely some adapting is necessary. It is the responsibility of the script bundled with the CSD to do this work before the real service binary can run. 
+The scripts that will be packaged with the CSD are just glue between the agent and the real program binaries/scripts that ship part of the standard program deliverable - whether it's packages, parcels, or tar balls. Although the `service.sdl` runner can just call the shipped binary/script directory using arguments and environment variables, most likely some adapting is necessary. It is the responsibility of the script bundled with the CSD to do this work before the real service binary can run. 
 
 ***
 
@@ -1058,7 +1058,7 @@ The units can be one of:
 
 ## <a name="substitutions"/> Substitutions
 
-For some strings in the `service.sdl` it is necessary to add substitutions. For example, script runner arguments and environment variables are more useful if instead of passing hardcoded values we can pass in the materialized values of parameters or the host the role is running on. To facilitate this, we the SDL supports ant style placeholders: `${<variable_name>}`. Possible variable names are:
+For some strings in the `service.sdl` it is necessary to add substitutions. For example, script runner arguments and environment variables are more useful if instead of passing hardcoded values we can pass in the materialized values of parameters or the host the role is running on. To facilitate this, the SDL supports ant style placeholders: `${<variable_name>}`. Possible variable names are:
 
 * any parameter available - role parameters and inherited service parameters. This is used in the form: `${<parameter_name>}` where the parameter_name is the name (not the configName) of the parameter.
 * the user - `${user}`
