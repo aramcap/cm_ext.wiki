@@ -10,7 +10,7 @@ The following files and directories are treated specially when read by the CSD f
 
 ### descriptor/service.sdl
 
-At the heart of the CSD is the service descriptor language (SDL) file, `descriptor/service.sdl`. This is a json file that describes to Cloudera Manager how to manage a service type with the same name as the CSD. This includes:
+At the heart of the CSD is the service descriptor language (SDL) file: `descriptor/service.sdl`. This is a json file that describes how to manage a service type with the same name as the CSD. This file includes:
 
 * the service types and associated role types
 * how to start the service/roles
@@ -22,7 +22,7 @@ The `service.sdl` file must be located in the `descriptor` directory. See the [[
 
 ### scripts
 
-This directory contains all the executable scripts that are used to control the underlining service. These scripts are referenced by The `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. Often bash is used since it is ubiquitous on linux distributions. The entire contents of this directory are sent down to the agent's process directory.
+This directory contains all the executable scripts that are used to control the underlining service. These scripts are referenced by The `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. Bash is often used since it is ubiquitous on linux distributions. The entire contents of this directory are sent down to the agent's process directory.
 
 See [[Control Scripts]] for more details.
 
@@ -32,9 +32,7 @@ A CSD can optionally have an `aux` directory. Auxiliary files can exist in this 
 
 ## Naming
 
-The name of the CSD jar file has the following format: `<name>-<csd-version>-<extra>.jar`. For example, a release build of version 1.0 of the Spark CSD would be: `SPARK-1.0.jar`. The `<extra>` section of the file name is reserved for snapshot builds of the CSD when building with maven. So for example, a snapshot build of the Spark CSD would be: `SPARK-1.0-SNAPSHOT.jar`. The `SNAPSHOT` is ignored by Cloudera Manager. 
+The name of the CSD jar must conform to the following format: `<name>-<csd-version>-<extra>.jar`. For example, a release build of version 1.0 of the Spark CSD is: `SPARK-1.0.jar`. The `<extra>` section of the file name is reserved for snapshot builds of the CSD when building with maven. So for example, a snapshot build of the Spark CSD would be: `SPARK-1.0-SNAPSHOT.jar`. The `<extra>` is ignored by Cloudera Manager. 
 
 **Note:** when we say version here we mean the CSD version, NOT the underlining service version. For example, version 1.0 of the Spark CSD, SPARK-1.0.jar might control Spark 0.9.
-
- 
  
