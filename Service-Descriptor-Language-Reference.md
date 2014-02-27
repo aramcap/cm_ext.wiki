@@ -214,6 +214,7 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 | requiredTags      | The tags that must exist in the active parcels on the cluster   |   no  |
 | optionalTags      | Any parcel that has this optional tag will get their environment scripts sourced when commands are run.   |   no  |
 
+For more info see [The Parcel provides tags](The%20parcel.json%20file#providing-tags).
 
 ### serviceDependencies
 
@@ -1097,4 +1098,3 @@ When the previous and current generation numbers don't match, the CSD author is 
 ### cdhVersion
 
 `cdhVersion` is used to restrict the installation of a CSD to a specific version of CDH. When the CSD is installed, the cluster CDH version is checked and if does not fall within the CSD's compatibility range the service type is not available for the cluster. 
-
