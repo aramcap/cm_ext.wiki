@@ -210,7 +210,7 @@ GET /cmf/csd/reinstall
 During normal development when you make a change to a CSD, you will need to do the following things:
 
 1. Refresh the repo: `GET <hostname:port>/cmf/csd/refresh`
-1. Check your CSD doesn't have any validation errors
+1. Check that your CSD doesn't have any validation errors
 1. Uninstall your CSD, probably with a force `GET <hostname:port>/cmf/csd/uninstall?csdName=<csd_name>&force=true`
 1. Install your CSD `GET <hostname:port>/cmf/csd/install?csdName=<csd_name>`
 
