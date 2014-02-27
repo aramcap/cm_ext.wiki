@@ -35,16 +35,16 @@ At the heart of the CSD is the service descriptor language (SDL) file, `descript
 
 See the [[Service Descriptor Language Reference]] for more details.
 
-Alongside the `service.sdl` file is a scripts directory that contains executable scripts used for starting roles and running custom commands. The `service.sdl` file references scripts contained in the `scripts/` directory used for starting the roles or running commands. The scripts in this directory can be written in any language that can be executed on the cluster. In the above example `scripts/control.sh` is written in bash and is used to start the Spark master and worker roles. 
+Alongside the `service.sdl` file is a scripts directory that contains executable scripts used for starting roles and running custom commands. These scripts are referenced by The `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. In the above example `scripts/control.sh` is written in bash and is used to start the Spark master and worker roles. 
 
-In addition to the SDL file and scripts directory, the CSD may also contain:
+In addition, a CSD may also contain:
 
-* service icon
+* an icon
 * static configuration files.
 
 ### Naming
 
-The name of the CSD jar file has the following format: <name>-<csd-version>-<extra>.jar. For example, a release build of version 1.0 of the Spark CSD would be: `SPARK-1.0.jar`. The `<extra>` section of the file name is reserved for snapshot builds of the CSD when building with maven. So for example, a snapshot build of the Spark CSD would be: `SPARK-1.0-SNAPSHOT.jar`. The `SNAPSHOT` is ignored by Cloudera Manager. 
+The name of the CSD jar file has the following format: `<name>-<csd-version>-<extra>.jar`. For example, a release build of version 1.0 of the Spark CSD would be: `SPARK-1.0.jar`. The `<extra>` section of the file name is reserved for snapshot builds of the CSD when building with maven. So for example, a snapshot build of the Spark CSD would be: `SPARK-1.0-SNAPSHOT.jar`. The `SNAPSHOT` is ignored by Cloudera Manager. 
 
 **Note:** when we say version here we mean the CSD version, NOT the underlining service version. For example, version 1.0 of the Spark CSD, SPARK-1.0.jar might control Spark 0.9.
 
