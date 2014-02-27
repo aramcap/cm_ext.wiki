@@ -2,7 +2,7 @@ Currently the only type of monitoring that is available to CSD services is what 
 
 ## Baseline Monitoring
 
-Every service in Cloudera Manager, including ones created with CSDs, have baseline monitoring for "free". Baseline monitoring is the standard generic monitoring we perform on processes. This does not require any additional configuration in the `service.sdl` file. Baseline monitoring includes:
+Every service in Cloudera Manager, including ones created with CSDs, get baseline monitoring for "free". Baseline monitoring is the standard generic monitoring we perform on processes. This does not require any additional configuration in the `service.sdl` file. This includes:
 
 * process metrics
  * For example, number of open file handles, cpu and memory usage
@@ -11,7 +11,7 @@ Every service in Cloudera Manager, including ones created with CSDs, have baseli
 
 ## Charts
 
-The charting framework in Cloudera Manager works for CSDs just like it does for every other service. A user can:
+The charting framework in Cloudera Manager works with CSDs just like it does for every other service. A user can:
 
 * plot metrics for roles and hosts
 * create a dashboard and save it as the default for role pages. 
