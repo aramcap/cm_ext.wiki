@@ -11,7 +11,7 @@ Cloudera Manager (CM) 4.5 introduced parcels - a mechanism to distribute softwar
 * In Cloudera Manager, a service backed by a CSD should look and feel like a first-party service. e.g. HDFS.
  * A baseline of functionality is provided to a CSDs for free. e.g. process level monitoring.
 * CSDs should work well with parcels but not require them.
- * If a partner has their own way of laying down bits, they can still use a CSD for configuration and process life-cycle management.
+ * If you have your own way of laying down bits, you can still use a CSD for configuration and process life-cycle management.
 
 ## What exactly is a CSD?
 
@@ -34,4 +34,4 @@ Both CSDs and parcels are tools for extending Cloudera Manager but in different 
 CSDs pick up where parcels leave off. Once the bits are distributed to the cluster, Cloudera Manager uses the CSD to know how to manage the deployed software - start/stop, configuration, resource management etc. A CSD is what provides the ability for a partner to have a service show up in the wizard and status pages.
 
 The most turnkey solution for integrating with Cloudera Manager is to use a parcel to distribute 
-the software and a CSD for management. There are cases where a partner would like to use an out of band software deployment system to lay down the bits on the cluster. In this case, a CSD can still be used in the absence of a parcel for management of the software.
+the software and a CSD for management. There are cases where you might like to use an out of band software deployment system to lay down the bits on the cluster. In this case, a CSD can still be used in the absence of a parcel for management of the software.
