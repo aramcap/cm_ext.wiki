@@ -25,28 +25,7 @@ images/icon.png
 ```
 *More examples including the Spark CSD are available in our [git repo](https://github.com/cloudera/cm_csds).*
 
-At the heart of the CSD is the service descriptor language (SDL) file, `descriptor/service.sdl`. This is a json file containing instructions for CM on how to manage the service. Some instructions include:
-
-* the service types and associated role types
-* how to start the service/roles
-* parameters for both the service and role types
-* additional commands
-* configuration file generators
-
-See the [[Service Descriptor Language Reference]] for more details.
-
-Alongside the `service.sdl` file is a scripts directory that contains executable scripts used for starting roles and running custom commands. These scripts are referenced by The `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. In the above example `scripts/control.sh` is written in bash and is used to start the Spark master and worker roles. 
-
-In addition, a CSD may also contain:
-
-* an icon
-* static configuration files.
-
-### Naming
-
-The name of the CSD jar file has the following format: `<name>-<csd-version>-<extra>.jar`. For example, a release build of version 1.0 of the Spark CSD would be: `SPARK-1.0.jar`. The `<extra>` section of the file name is reserved for snapshot builds of the CSD when building with maven. So for example, a snapshot build of the Spark CSD would be: `SPARK-1.0-SNAPSHOT.jar`. The `SNAPSHOT` is ignored by Cloudera Manager. 
-
-**Note:** when we say version here we mean the CSD version, NOT the underlining service version. For example, version 1.0 of the Spark CSD, SPARK-1.0.jar might control Spark 0.9.
+The `descriptor/service.sdl` is a json file that declaratively describes the service type in Cloudera Manager. CSDs have a `scripts/` directory that contains binaries which control how the service is started. See [[The Structure of a CSD]] for more details.
 
 ## CSDs vs. Parcels
 
