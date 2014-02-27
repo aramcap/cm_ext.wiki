@@ -201,7 +201,7 @@ case $CMD in
 esac
 ```
 If the command is "start" we exec the python web server on the specified port. Notice that the "$WEBSERVER_PORT" is the same name that is specified in the `service.sdl`.  The most important line is:
-`exec python -m SimpleHTTPServer $WEBSERVER_PORT`. This is what starts the python server. The script **MUST** exec the program as the last thing it does. This is to ensure that the service executable is rooted under the supervisory process and not the `control.sh` script.
+`exec python -m SimpleHTTPServer $WEBSERVER_PORT`. This is what starts the python server. The script **MUST** exec the program as the last thing it does. This is to ensure that the service executable is rooted under the supervisord process and not the `control.sh` script.
 
 ## Operational Diagnostics
 
