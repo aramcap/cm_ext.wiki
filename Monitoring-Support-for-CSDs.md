@@ -13,6 +13,6 @@ Every service in Cloudera Manager, including ones created with CSDs, get baselin
 
 The charting framework in Cloudera Manager works with CSDs just like it does for every other service. A user can:
 
-* plot metrics for roles and hosts
-* create a dashboard and save it as the default for role pages. 
+* Plot metrics for roles and hosts
+* Create a dashboard and save it as the default for role pages
 
