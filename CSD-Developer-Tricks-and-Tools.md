@@ -2,9 +2,10 @@ Below are a few tools and tricks to help with developing a new Custom Service De
 
 ## Validating the CSD
 
-Cloudera Manager uses a validator to check if the CSD is valid before loading it into its repository. In CM, validation issues are exposed in two places: 
+Cloudera Manager uses a validator to check if the CSD is valid before loading it into its repository. In CM, validation issues are exposed in two places:
+
 1. The server log - `/var/log/cloudera-scm-server/cloudera-scm-server.log`
-2. In the [list](#csd-list) REST API. For example:
+1. In the [list](#csd-list) REST API. For example:
 ```json
 {         
  "invalidCsds": {
@@ -30,7 +31,7 @@ Validating: ECHO/src/descriptor/service.sdl
 
 ## <a name="using-directory" />Using a CSD directory
 
-During development, it is convenient to not need to rebuild a jar file every time you make a change to the `service.sdl` file or scripts. For this reason, along with reading CSDs from jar files, Cloudera Manager can also read CSDs directly from directories. The directory needs to be named in the same manner as the jar file. Here is an example with the `ECHO-1.0` CSD we created in the [primer](CSD-Primer). 
+During development, it is convenient to avoid rebuilding a jar file every time you make a change to the `service.sdl` file or scripts. For this reason, along with reading CSDs from jar files, Cloudera Manager can also read CSDs directly from directories. The directory needs to be named in the same manner as the jar file. Here is an example with the ECHO-1.0 CSD we created in the [primer](CSD-Primer). 
 
 ```bash
 $ tree /opt/cloudera/csd/
@@ -121,11 +122,11 @@ GET /cmf/csd/list
 
 | Key           | Description     |
 | ------------- |-----------------|
-| externalRootPath    | The CSD repository location for third party CSDs |
+| externalRootPath    | The CSD repository location for third party CSDs. |
 | internalRootPath    | Cloudera Manager has an internal repository for CSDs that come bundled by default. This is the path to that repository. This repository is internal and should not modified. |
-| availableCsds    | The list of valid CSDs that were loaded into the internal repository. Additional information is specified for each CSD such as: the name, where it is located, if it is installed, or has a placeholder. |
-| shadowedCsds    | If any CSDs are being shadowed by others. This can happen if a directory is being used - see [Using a directory](#using-directory). Or if an external CSD is conflicting with an internal CSD. |
-| placeholderHandlers    | If there are placeholders being used. See [Placeholders](Administration-of-CSDs#placeholder-service-handlers) |
+| availableCsds    | The list of valid and loaded CSDs. Additional information is specified for each CSD such as: the name, where it is located, if it is installed, or has a placeholder. |
+| shadowedCsds    | If any CSDs are being shadowed by others. This can happen if a directory is being used - see [Using a directory](#using-directory). Or if an external CSD conflicts with an internal CSD. |
+| placeholderHandlers    | If there are placeholders being used. See [Placeholders](Administration-of-CSDs#placeholder-service-handlers). |
 | invalidCsds    | Lists all the invalid CSDs and their validation errors.  |
 | repoEnabled    | True if the repo is enabled. |
 
@@ -146,7 +147,7 @@ Same as **List**.
 
 ##Install
 
-Once the CSD is listed in the repository without any errors, it can be installed. Installing a CSD registers the CSD service type with Cloudera Manager and then is available in the "Add Services" wizard.
+Once the CSD is listed in the repository without any errors, it can be installed. Installing a CSD registers the CSD service type with Cloudera Manager and makes it available in various wizards.
 
 **Request:**
 
@@ -188,7 +189,7 @@ If a service of this service type exists on the cluster, this command will fail 
 ```
 To uninstall the CSD, the services will first need to be removed from the cluster. Only then can the CSD be uninstalled.
 
-There is an option to force the uninstallation of the CSD. You can pass `force=true` and the CSD will be uninstalled and a placeholder service type handler will be added for any services of that type that exist on the cluster. This operation is only recommended if the CSD will be added again.
+There is an option to force the uninstallation of the CSD. You can pass `force=true` and the CSD will be uninstalled and a placeholder service handler will be added for any services of that type that exist on the cluster. This operation is only recommended if the CSD will be added again.
 
 ##Reinstall
 
@@ -209,10 +210,10 @@ GET /cmf/csd/reinstall
 
 During normal development when you make a change to a CSD, you will need to do the following things:
 
-1. Refresh the repo: `GET <hostname:port>/cmf/csd/refresh`
-1. Check that your CSD doesn't have any validation errors
-1. Uninstall your CSD, probably with a force `GET <hostname:port>/cmf/csd/uninstall?csdName=<csd_name>&force=true`
-1. Install your CSD `GET <hostname:port>/cmf/csd/install?csdName=<csd_name>`
+1. Refresh the repo: `GET <hostname:port>/cmf/csd/refresh`.
+1. Check that your CSD doesn't have any validation errors.
+1. Uninstall your CSD, probably with `force=true`: `GET <hostname:port>/cmf/csd/uninstall?csdName=<csd_name>&force=true`.
+1. Install your CSD `GET <hostname:port>/cmf/csd/install?csdName=<csd_name>`.
 
 The reinstall command will do all of these operations on the installed CSDs. If there is a validation error on any of the installed CSDs after refresh, the operation will not proceed. This allows the developer to fix any validation error that surface before proceeding again.
 
