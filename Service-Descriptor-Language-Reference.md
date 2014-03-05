@@ -1,6 +1,6 @@
-The Service Descriptor Language (SDL) is what is used in the `service.sdl` file to describe the CSD service to Cloudera Manager. It is worth first looking at [the CSD tutorial](wiki/A-CSD-Tutorial) to get an idea of how all the CSD components fit together. 
+The Service Descriptor Language (SDL) is used in the `service.sdl` file to describe the CSD service to Cloudera Manager. It is worth first looking at [the CSD tutorial](wiki/A-CSD-Tutorial) to get an idea of how all the CSD components fit together. 
 
-Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service is the same structure as the parameters under roles. Those structures will be described at the end. 
+Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service are the same structures as the parameters under roles. Those structures will be described at the end. 
 
 ##Service
 
@@ -94,7 +94,7 @@ This is the logical name of the service. In CM it is the service type. Cloudera 
 
 ```json
 {
-  "name" : "ECHO",
+  "name" : "ECHO"
 }
 ```
 **Note: must be uppercase and only contain letters, numbers and underscores**
@@ -134,7 +134,7 @@ The version of the CSD.
 ```
 
 ### runAs
-The default user and group to run all commands as. If the user/group does not exist, the script will fail to run. The user/group should have been created by Cloudera Manager, the system packages or parcels. The CSD system will not create users and groups. The runAs can be overridden by a CM administrator by going to Service-wide -> Advanced
+The default user and group to run all commands as. If the user/group does not exist, the script will fail to run. The user/group should have been created by Cloudera Manager, the system packages or parcels. The CSD system will not create users and groups. The runAs can be overridden by a CM administrator in the configuration page.
 
 **Required?**: Yes
 
@@ -172,7 +172,7 @@ The icon must be a 16x16 PNG image.
 ```
 
 ### compatibility
-Describes compatibility requirements for this CSD. It is further discussed in detail [here](#compatibility)
+Describes compatibility requirements for this CSD. It is further discussed in detail [here](#compatibility).
 
 **Required?**: No, by default compatibility checks are not enforced.
  
@@ -190,7 +190,7 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| generation    | An integer used to communicate compatibility between different CSDs of the same name. CSD compatibility is independent of versions by design. | yes |
+| generation    | An integer used to communicate compatibility between different CSDs of the same name. Compatibility is intentionally independent of CSD versions. | yes |
 | cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions.   |   no |
 
 
@@ -241,14 +241,14 @@ the cluster before a service of this CSD can be added. Declaring a dependency on
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name          | The service type | yes |
-| required      | Whether an error should surface if dependency is not met. Defaults to false   |   no  |
+| name          | The service type. | yes |
+| required      | Whether an error should surface if dependency is not met. Defaults to false.   |   no  |
 
 ### serviceInit
 
 In the wizard, when the service is added, it might be necessary to run some service commands before starting the service and right after starting the service. For example, creating a directory in HDFS.
 
-**Required?**: No, only the start service commands are run.
+**Required?**: No, only the start service commands are run
 
 ```json
 {
@@ -270,9 +270,9 @@ In the wizard, when the service is added, it might be necessary to run some serv
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| preStartSteps    | A list of service commands to execute before the service starts | no |
-| postStartSteps   |  A list of service commands to execute after the service starts   |   no  |
-| failureAllowed      | For each service command in preStartSteps or postStartSteps, indicates if it is ok if the commands fail. Defaults to no   |   no  |
+| preStartSteps    | A list of service commands to execute before the service starts. | no |
+| postStartSteps   |  A list of service commands to execute after the service starts.   |   no  |
+| failureAllowed      | For each service command in preStartSteps or postStartSteps, indicates if it is ok if the commands fail. Defaults to no.   |   no  |
 
 
 ### stopRunner
@@ -298,21 +298,21 @@ master to shutdown the service - ensuring that the worker roles shutdown cleanly
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| relevantRoleTypes    |  The types of roles to be stopped by the runner. These roles are set as stopped after the command runs. If not specified, all roles are expected to be stopped. | no |
-| masterRole   |  The master role name. This is used to determine when the stop command is completed. When one of the master roles is stopped then the command is considered done. If defined, the command will only expect the script to bring down one running master, among possibly multiple masters.  |  no  |
-| runner      | The script to gracefully bring down the roles. See [Script Runner](#script-runner)   |  yes  |
-| timeout      | The duration to wait for the shutdown program to complete. If the program does not complete by then, the program will be aborted and the processes will be exited abruptly. Default is no timeout  |   no  |
+| relevantRoleTypes    |  The types of roles to be stopped by the runner. These roles are set as stopped after the runner runs. If not specified, all roles are expected to be stopped. | no |
+| masterRole   |  The master role name. This is used to determine when the stop runner is completed. When one of the master roles is stopped then the runner is considered done. If defined, the runner will only expect the script to bring down one running master, among possibly multiple masters.  |  no  |
+| runner      | The script to gracefully bring down the roles. See [Script Runner](#script-runner).   |  yes  |
+| timeout      | The duration to wait for the runner to complete. If the runner does not complete by then, the runner will be aborted and the processes will be exited abruptly. Default is no timeout.  |   no  |
 
 
 ### inExpressWizard
 
-Set to true if this service should show up in the express wizard. Only services that can be fully configured from the wizard should be added to the express wizard. Otherwise the initial cluster setup will fail. 
+Set to true if this service should show up in the Express and Add Cluster wizards. Only services that can be fully configured from inside the wizards should be added. Otherwise the initial cluster setup will fail. 
 
 **Required?**: No, defaults to false
 
 ```json
 {
-  "inExpressWizard" : true,
+  "inExpressWizard" : true
 }
 ```
 
@@ -349,12 +349,12 @@ A common requirement of services is that directories exist in HDFS with specific
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name    | The name of the command | yes |
-| label   |  The user facing name in the "Actions" dropdown list   |   yes  |
-| description      | The help string for the command    |   yes  |
-| directoryDescription      | The description for this directory    |   yes  |
-| path      | The path in HDFS. This can have standard [substitutions](#substitutions)   |   yes  |
-| permission  | Permission for the directory  |   yes  |
+| name    | The name of the command. | yes |
+| label   |  The user facing name in the "Actions" dropdown list.   |   yes  |
+| description      | The help string for the command.    |   yes  |
+| directoryDescription      | The description for this directory.    |   yes  |
+| path      | The path in HDFS. This can have standard [substitutions](#substitutions).   |   yes  |
+| permission  | Permission for the directory.  |   yes  |
 
 
 ### <a name="serviceCommands" /> commands
@@ -379,25 +379,25 @@ A list of service commands. A command needs to execute on a host. Since a servic
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name    | The name of the command | yes |
-| label   |  The user facing name in the "Actions" dropdown list   |   yes  |
-| description      | The help string for the command    |   yes  |
-| roleCommand      | The role command the service command will execute   |   yes  |
+| name    | The name of the command. | yes |
+| label   |  The user facing name in the "Actions" dropdown list.   |   yes  |
+| description      | The help string for the command.    |   yes  |
+| roleCommand      | The role command the service command will execute.   |   yes  |
 | roleName      | The role type the role command lives on.    |   yes  |
-| runMode      | Enum of "all" or "single". See [runMode](#commandRunMode)   |   yes  |
+| runMode      | Enum of "all" or "single". See [runMode](#commandRunMode).   |   yes  |
 
 #### <a name="commandRunMode" /> runMode
 
 **all**
-* The service command will run on all the roles in the service with the required role state. The command will wait until all the roles have completed before completing the service command. This is referred to a scatter-gather type of command where you want something to be executed on all the roles.
+* The service command will run on all the roles in the service with the required role state (specified in the role command description). The command will wait until all the roles have completed before completing the service command.
 
 **single** 
 
-* The service command will pick a single random role that is in the required state to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
+* The service command will pick a single random role that is in the required role state (specified in the role command description) to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
 
 
 ### parameters
-A list of parameters used to configure the service. See [Parameters](#parameters)
+A list of parameters used to configure the service. See [Parameters](#parameters).
 
 **Required?**: No
 
@@ -478,7 +478,7 @@ This is the logical name of the role. In CM it is the role type. A current limit
 
 ```json
 {
-  "name" : "ECHO_WEBSERVER",
+  "name" : "ECHO_WEBSERVER"
 }
 ```
 **Note: must be uppercase and only contain letters, numbers and underscores**
@@ -506,7 +506,7 @@ The plural name that is user facing. Shows up in the home screen.
 ```
 
 ### <a name="roleStartRunner" /> startRunner
-The script to run to start this role.
+The script to run that starts this role.
 
 **Required?**: Yes
 
@@ -541,9 +541,9 @@ Specifies an external link that shows up in the status page of the role. This is
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name    | The internal identifier for the link | yes |
-| label   |  The user facing name. Show up on the Status Page  |   yes  |
-| url     | The url to the status page.  This can have standard [substitutions](#substitutions)   | yes  |
+| name    | The internal identifier for the link. | yes |
+| label   |  The user facing name. Show up on the Status Page.  |   yes  |
+| url     | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes  |
 
 ### additionalExternalLinks
 
@@ -565,9 +565,9 @@ Specifies additional external links. These links will show up alongside the [ext
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name    | The internal identifier for the link | yes |
+| name    | The internal identifier for the link. | yes |
 | label   |  The user facing name.  |   yes  |
-| url     | The url to the status page.  This can have standard [substitutions](#substitutions)   | yes | 
+| url     | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes | 
 
 ### topology
 
@@ -587,7 +587,7 @@ Provides restrictions on the number of instance of this role type should exist o
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | minInstances   | The minimum number of instances. Defaults to 1. | no |
-| maxInstances   | The maximum number of instances. Default is no limit  |   no  |
+| maxInstances   | The maximum number of instances. Default is no limit.  |   no  |
 
 ### logging
 
@@ -610,10 +610,10 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | dir   | The location on disk where the logs are written. This directory gets created automatically by the CM agent. | yes |
-| filename   | The log file name. This can have standard [substitutions](#substitutions) |  yes  |
-| isModifiable   | Whether the directory should be exposed in CM UI for modification. Default is false.   |  no  |
-| configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir"  |  no  |
-| loggingType   | Enum of "log4j" or "other". Defaults to "other". See [loggingType](#loggingType) |  no  |
+| filename   | The log file name. This can have standard [substitutions](#substitutions). |  yes  |
+| isModifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
+| configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
+| loggingType   | Enum of "log4j" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
 
 #### <a name="loggingType" /> loggingType
 
@@ -631,7 +631,7 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
 
 ### <a name="roleCommands" /> commands
 
-A list of commands that can be run on the role. A command as a few pieces of metadata but essentially it is a script that gets executed on the host of the role. The command script should return one of a predefined list of exit codes to be considered successful. This is the building block for a [service commands](#serviceCommands)
+A list of commands that can be run on the role. A command has a few pieces of metadata but essentially it is a script that gets executed on the host of the role. The command script should return one of a predefined list of exit codes to be considered successful. This is the building block for a [service commands](#serviceCommands).
 
 **Required?**: No
 
@@ -656,11 +656,11 @@ A list of commands that can be run on the role. A command as a few pieces of met
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | name   | The internal name of the role command. | yes |
-| label   | The user facing name in the "Actions" dropdown list  |  yes  |
+| label   | The user facing name in the "Actions" dropdown list.  |  yes  |
 | description   | The help text for the command.  |  yes  |
 | expectedExitCodes   | The exit codes from the command that are expected. If an exit code doesn't is found that is not in this list, the command will be flagged as failed.  |  yes  |
 | requiredRoleState   | The state the role needs to be in for the command to be available. Enum of "stopped" and "started". |  yes  |
-| commandRunner | The script to execute for this command. The structure is of type [Script Runner](#script-runner) | yes |
+| commandRunner | The script to execute for this command. The structure is of type [Script Runner](#script-runner). | yes |
 
 
 ### configWriter
@@ -692,11 +692,11 @@ parameters that are specified in the service.
 
 ## Gateway
 
-The gateway structure is used to describe the client configuration of the service. Client configuration can be deployed from the service "Action" menu. Once "Deploy Client Configuration" command is run, the following steps occur:
+The gateway structure is used to describe the client configuration of the service. Client configuration can be deployed from the service "Action" menu. Once the "Deploy Client Configuration" command is run, the following steps occur:
 
-1. Cloudera Manager sends to each gateway role host the configuration files specified in the [gateway config writer](#gatewayConfigWriter)
+1. Cloudera Manager sends the configuration files specified in the [gateway config writer](#gatewayConfigWriter) to each gateway role host.
 1. The configuration files are written to a subdirectory of the process directory with the same name as the alternatives name. For example: `/var/run/cloudera-scm-agent/process/111-deploy-client-config/echo-conf`.  
-1. If a `scriptRunner` exists, it is executed at this point. This gives the CSD a hook to modify the client configuration before it gets deployed.
+1. If a `scriptRunner` exists, it is executed. This gives the CSD a hook to modify the client configuration before it is deployed.
 1. After the script is run, the client config directory is copied to the alternatives linkRoot and the alternative is setup.
 
 ```json
@@ -734,13 +734,13 @@ Describes how to install the deployed files into alternatives for the client con
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name   | The logical name for the link group in alternatives. It will also serve as the sub directory name within the process directory for all the generated configuration files | yes |
-| linkRoot   |The symbolic link to be used by clients that internally points to the alternatives managed locations. The files will be deployed to a subdirectory called "conf". For example, if link root is "/etc/service", the complete link would be "/etc/service/conf". |  yes  |
-| priority   | Default priority when installed into alternatives. The value can be later managed via UI. Default is 0.  |  no  |
+| name   | The logical name for the link group in alternatives. It will also serve as the subdirectory name within the process directory for all the generated configuration files. | yes |
+| linkRoot   |The symbolic link to be used by clients that internally points to the alternatives managed locations. The files will be deployed to a subdirectory called `conf`. For example, if link root is `/etc/service`, the complete link would be `/etc/service/conf`. |  yes  |
+| priority   | Default priority when installed into alternatives. The value can be changed later via the CM configuration UI. Default is 0.  |  no  |
 
 
 ### scriptRunner
-A script to be run under the agent's process directory alongside the files generated by "configWriter". The generated files can be expected to be in the current working directory. The environment variable $CONF will be available for the root directory of the deploy process. If you define environment variables for the script, it is highly recommended that you namespace it with a unique prefix to avoid conflict with other variables CM makes available. 
+A script to run under the agent's process directory alongside the files generated by `configWriter`. The generated files will be in the script's current working directory. The environment variable $CONF will be available for the root directory of the deploy process. If environment variables are defined for the script, it is highly recommended that they be namespaced with a unique prefix to avoid conflict with the other environment variables that CM injects.
 
 **Required?**: No
 
@@ -752,12 +752,12 @@ A script to be run under the agent's process directory alongside the files gener
   }
 }
 ```
-The `startRunner` structure is of type [Script Runner](#script-runner) 
+The `startRunner` structure is of type [Script Runner](#script-runner).
 
 
 ### <a name="gatewayConfigWriter" /> configWriter
 
-Specifies what configuration files should be written out to the process directory when the deploy client configuration command is run. These files are deployed to a subdirectory of the process directory with the same name as the alternative name. 
+Specifies what configuration files should be written out to the process directory when the "Deploy Client Configuration" command is run. These files are deployed to a subdirectory of the process directory with the same name as the alternative name. 
 
 **Required?**: yes
 
@@ -766,7 +766,7 @@ Specifies what configuration files should be written out to the process director
   "configWriter" : "..."
 }
 ```
-The `configWriter` structure is of type [Configuration Writer](#config-writer) 
+The `configWriter` structure is of type [Configuration Writer](#config-writer).
 
 ### parameters
 A list of parameters used to configure the client configuration. See [Parameters](#parameters). 
@@ -810,7 +810,7 @@ There are two types of `configWriters`: generators and peerConfigGenerators.
 
 ### Generators
 
-A generator allows the CSD author to write out all or a subset of the parameters in a file automatically. The advantage is that when a new parameter is added to the service descriptor, it will automatically be written out in the format specified. The disadvantage is that there is a limited number of formats that we output to: hadoop_xml and java properties format. Generated configuration might also be useful for passing a large number of parameters to the command scripts. In addition, every generator will have a safety valve that shows up in configuration UI.
+A generator allows the CSD author to write out all or a subset of the parameters in a file automatically. The advantage is that when a new parameter is added to the service descriptor, it will automatically be written out in the format specified. The disadvantage is that there is a limited number of supported formats: hadoop_xml and java properties format. Generated configuration might also be useful for passing a large number of parameters to the command scripts. In addition, every generator will have a safety valve that shows up in the CM configuration UI.
 
 ```json
 {
@@ -827,14 +827,14 @@ A generator allows the CSD author to write out all or a subset of the parameters
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| filename   | The configuration filename | yes |
-| configFormat | The format of the configuration file. Enum of "hadoop_xml" or "properties". See [configFormat](#configWriterFormat) | yes |
+| filename   | The configuration filename. | yes |
+| configFormat | The format of the configuration file. Enum of "hadoop_xml" or "properties". See [configFormat](#configWriterFormat). | yes |
 | includedParams | A list of all the parameters, by name, to include in the configuration file. By default all parameters are included. | no |
-| excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded | no |
+| excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
 
 #### <a name="configWriterFormat" /> configFormat
 
-Below are examples of the format.  If a service needs to do some complex munging of configuration variables or need a different configuration format, that work can be done in the command script. 
+Below are examples of the format.  If a service needs to do some complex munging of configuration variables or needs a different configuration format, that work can be done in the command script. 
 
 **hadoop_xml**
 ```xml
@@ -876,9 +876,9 @@ generated is a java properties file of the following format: `<hostname>:<parame
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| filename   | The configuration filename | yes |
+| filename   | The configuration filename. | yes |
 | params | A list of parameters to include for each hostname. | yes |
-| roleName | If specified, instead of using current role type, it uses the role type specified by roleName. This allows for example, a datanode to get parameters from a namenode. Only role types defined within the service can be used here. For example, the HDFS service cannot reference the regionmaster role type. By default, the current role is used | no |
+| roleName | If specified, instead of using current role type, it uses the role type specified by roleName. This allows for example, a Datanode to get parameters from a Namenode. Only role types defined within the service can be used here. For example, the HDFS service cannot reference the Regionserver role type. By default, the current role is used. | no |
 
 Example of `hostlist.properties`
 ```properties
@@ -894,7 +894,7 @@ hostname2.mycompany.com:webPortAddress=6060
 
 The script runner structure provides all the information needed to run a script. When a command is run, Cloudera Manager deploys the entire `scripts` directory present in the CSD to the agent process directory. 
 
-**Note** CSDs won't install third-party dependencies for scripts. If a script requires a third-party dependency (for example a python module), the CSD author needs to verify the dependency is included as part of the system package or parcel.
+**Note**: CSDs won't install third-party dependencies for scripts. If a script requires a third-party dependency (for example a python module), the CSD author needs to  verify that the dependency is included as part of the system package or parcel.
 
 ```json
 {
@@ -910,8 +910,8 @@ The script runner structure provides all the information needed to run a script.
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | program   | The path to the script to run relevant to the process directory home. | yes |
-| args | A list of arguments to pass to the agent. These can have standard [substitutions](#substitutions) | no |
-| roleName | A map of environment variables set before the script is run. These can have standard [substitutions](#substitutions) | no |
+| args | A list of arguments to pass to the agent. These can have standard [substitutions](#substitutions). | no |
+| roleName | A map of environment variables set before the script is run. These can have standard [substitutions](#substitutions). | no |
 
 ### <a name="scripts-vs-binaries"/> Scripts vs. Binaries
 
@@ -943,10 +943,10 @@ Both the service and roles have parameters defined. These parameters show up in 
 | label | The user friendly name. | yes |
 | description | The description shown in the "Configuration" page. | yes |
 | configName | The name of the key that will be outputted to a config file. By default the name of the parameter is used. | no |
-| required | True if this parameter is required to be set. By default it false. | no |
+| required | True if this parameter is required to be set. By default is false. | no |
 | default | The default value of the parameter. | no |
-| configurableInWizard | True the configuration option shows up in the wizard before the service is started. This should be used sparingly and only for parameters what cannot be known apriori. By default this is false. | no |
-| type | The type of the parameter. See [parameter types](#parameterTypes) | yes |
+| configurableInWizard | True if the configuration option should be configurable in the wizard before the service is started. This should be used sparingly: only for parameters whose values cannot be known a priori and are very difficult to change after the fact. By default is false. | no |
+| type | The type of the parameter. See [parameter types](#parameterTypes). | yes |
 
 ### <a name="parameterTypes" /> type
 
@@ -960,7 +960,7 @@ Some types may require additional keys in the parameter structure.
 | ------------- |-----------------| ------------------|
 | minValue      | Minimum double value. By default there is no minimum. | no |
 | maxValue      | Maximum double value. By default there is no maximum. | no |
-| unit          | Unit of the value. See [units](#parameterUnits) | no |
+| unit          | Unit of the value. See [units](#parameterUnits). | no |
 
 **long**
 
@@ -968,7 +968,7 @@ Some types may require additional keys in the parameter structure.
 | ------------- |-----------------| ------------------|
 | minValue      | Minimum long value. By default there is no minimum. | no |
 | maxValue      | Maximum long value. By default there is no maximum. | no |
-| unit          | Unit of the value. See [units](#parameterUnits) | no |
+| unit          | Unit of the value. See [units](#parameterUnits). | no |
 
 **port**
 
@@ -976,9 +976,9 @@ Some types may require additional keys in the parameter structure.
 | ------------- |-----------------| ------------------|
 | minValue      | Minimum long value. By default there is no minimum. | no |
 | maxValue      | Maximum long value. By default there is no maximum. | no |
-| outbound      | True if the port is outbound. By default is false  | no |
-| zeroAllowed      | True if 0 can be specified. By default is false  | no |
-| negativeOneAllowed      | True if -1 can be specified. By default is false  | no |
+| outbound      | True if the port is outbound. By default is false.  | no |
+| zeroAllowed      | True if 0 can be specified. By default is false.  | no |
+| negativeOneAllowed      | True if -1 can be specified. By default is false.  | no |
 
 **string_enum**
 
@@ -1025,7 +1025,7 @@ Some types may require additional keys in the parameter structure.
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the uri needs to conform to. By default, all uris are valid.  | no |
-| opaque | True if the uri is opaque or not. By default it is false | no |
+| opaque | True if the uri is opaque or not. By default it is false. | no |
 | allowedSchemas | A list of allowed schemas for this uri. By default all schemas are allowed. | no |
 
 **uri_array**
@@ -1086,11 +1086,11 @@ It is important to separate the concept of a CSD's version and its compatibility
   }
 }
 ```
-When we refer to a CSD's version, it is a string that lives in both the service descriptor as version 1.23 and in the filename SPARK-1.23.jar. Besides requiring the version to match the CSD file name, the infrastructure does not derive any more semantics from the string. The `compatibility` structure, on the other hand, is used by the CSD infrastructure to verify preconditions before installing the CSD.
+When we refer to a CSD's version, it is a string that lives in both the service descriptor as version 1.23 and in the filename SPARK-1.23.jar. Apart from requiring the version to match the CSD file name, the infrastructure does not derive any more semantics from the string. The `compatibility` structure, on the other hand, is used by the CSD infrastructure to verify preconditions before installing the CSD.
 
 ### Generations
 
-The compatibility section has a generation number used to communicate compatibility between different CSD versions. The generation is scoped to the CSD names and should monotonically increase when there is a breaking change between service descriptors. When Cloudera Manager installs a CSD it looks at the generation number and has three situations to consider:
+The compatibility section has a generation number used to communicate compatibility between different CSD versions. The generation is scoped to the CSD names and should increase monotonically when there is a breaking change between service descriptors. When Cloudera Manager installs a CSD it looks at the generation number and has three situations to consider:
 
 * The previous and current generation numbers match: CM can safely upgrade the installed CSD.
 * There is no previous generation number: CM can install the CSD since this is the first time it has seen this CSD type.
