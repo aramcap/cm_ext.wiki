@@ -10,7 +10,7 @@ mkdir ECHO-1.0
 
 ### The Service Descriptor
 
-Add `ECHO-1.0\descriptor\service.sdl`
+Add `ECHO-1.0/descriptor/service.sdl`.
 
 ```json
 {
@@ -51,7 +51,7 @@ Add `ECHO-1.0\descriptor\service.sdl`
 
 ### The Control Script
 
-Add `ECHO-1.0\scripts\control.sh`
+Add `ECHO-1.0/scripts/control.sh`.
 
 ```bash
 #!/bin/bash
@@ -89,19 +89,19 @@ jar -cvf ECHO-1.0.jar *
 
 Next install the `ECHO-1.0.jar` CSD in Cloudera Manager: 
 
-1. Copy the `ECHO-1.0.jar` to the CSD repository. The location is configurable but by default it is `/opt/cloudera/csd`
+1. Copy the `ECHO-1.0.jar` to the CSD repository. The location is configurable but by default it is `/opt/cloudera/csd`.
 ```bash
 scp ECHO-1.0.jar myhost.com:/opt/cloudera/csd/.`
 ```
-1. Restart Cloudera Manager
+1. Restart Cloudera Manager.
 ```bash
 service cloudera-scm-service restart`
 ```
 1. Restart all Management Services
 
-More detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html)
+More detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html).
 
-Once Cloudera Manager and the Management Services are restarted, use the `Add Services` wizard to add the Echo Service. Detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_add_service.html). Once the service is started, on your browser go to `http://<yourhost>:8080/`. It should show all the files in the agent's process directory. 
+Once Cloudera Manager and the Management Services are restarted, use the `Add Service` wizard to add the Echo Service. Detailed instructions can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_add_service.html). Once the service is started, on your browser go to `http://<yourhost>:8080/`. It should show all the files in the agent's process directory. 
 
 If you wish, you can go to the configuration page of the WebServer role and modify the port number. When the Echo Service is restarted, the python web server should be listening on the new port.
 
@@ -111,7 +111,7 @@ Lets take a closer look at what exactly is going on with this simple CSD.
 
 ### The Service Descriptor
 
-The `service.sdl` file is the entry point that Cloudera Manager has to the CSD. It describes the service and associated roles along with configuration options, commands etc. In our example, ECHO uses a very basic `service.sdl`. For a complete reference to the SDL look [here](Service-Descriptor-Language-Reference)
+The `service.sdl` file is the entry point that Cloudera Manager has to the CSD. It describes the service and associated roles along with configuration options, commands etc. In our example, ECHO uses a very basic `service.sdl`. For a complete reference to the SDL look [here](Service-Descriptor-Language-Reference).
 
 ```json
 {
@@ -120,7 +120,7 @@ The `service.sdl` file is the entry point that Cloudera Manager has to the CSD. 
   "description" : "The echo service",
 }
 ```
-This is the identifying information about the service. The `name` is the service type this CSD is exposing and must be capitalized and only contain letters, numbers, or underscores. This needs to match the name of the jar file.  The `label` is what string appears to the customer in Cloudera Manager. 
+This is the identifying information about the service. The `name` is the service type this CSD is exposing and must be capitalized and only contain letters, numbers, or underscores. This needs to match the name of the jar file.  The `label` is the string that appears to the user in the Cloudera Manager UI. 
 
 ```json
 {
@@ -135,7 +135,7 @@ The version of the CSD. This version is independent of the version of the softwa
     "user" : "root",
     "group" : "root"
    }
-}  
+}
 ```
 This is the default user/group that is used to run the start script or any other commands specified in the `service.sdl`. The CM administrator can change this user if they like after the service is added.
 
@@ -147,9 +147,10 @@ This is the default user/group that is used to run the start script or any other
     "label" : "Web Server",
     "pluralLabel" : "Web Servers",
   }
+ ]
 }
 ```
-Declares role types associated with this service. In our example we only have one role type: `ECHO_WEBSERVER`. A current limitation is that the role type needs to be globally unique. Because of this it is suggested that the service type be prepended to the role type to scope it to the service. Just like the service type, the role type must be capitalized and only contain letters, numbers, and underscores. The `label` and `pluralLabel` are what appear to the customer in Cloudera Manager. 
+Declares role types associated with this service. In our example we only have one role type: `ECHO_WEBSERVER`. A current limitation is that the role type needs to be globally unique. Because of this it is suggested that the service type be prepended to the role type to scope it to the service. Just like the service type, the role type must be capitalized and only contain letters, numbers, and underscores. The `label` and `pluralLabel` are what appear to the user in Cloudera Manager. 
 
 ```json
 {
@@ -167,7 +168,7 @@ Declares role types associated with this service. In our example we only have on
 ```
 Parameters are used to describe configuration values consumed by the service binary. Parameters can also exist at the service level and get inherited by all the role types. A parameter has a `name` that should remain stable between different versions of the CSD. It is convention that the parameter names are lower case and separated by an underscore.
 
-Parameters also have types. In this example, the type of the parameter is "port" and it defaults to 8080. This configuration can be modified by the user on a per instance or host level. 
+Parameters also have types. In this example, the type of the parameter is "port" and it defaults to 8080. This configuration can be modified by the user across all instances or on a per-instance basis.
 
 ```json
 {
@@ -180,7 +181,7 @@ Parameters also have types. In this example, the type of the parameter is "port"
  }
 }
 ```
-The `startRunner` is a structure that describes to Cloudera Manager how to start the `ECHO_WEBSERVER` role. The program refers to the path of the script to execute relative to the root of the CSD. In addition to the program path, arguments and environment variables can be set. Both the argument and environment variables can be hardcoded as the case with "start" or have placeholders that point to parameters as in the case with "${port_num}". If the user does not change the default of "port_num" when a user starts the `ECHO_WEBSERVER` role, the agent effectively will execute:
+The `startRunner` is a structure that describes to Cloudera Manager how to start the `ECHO_WEBSERVER` role. The `program` refers to the path of the script to execute relative to the root of the CSD. In addition to the program path, arguments and environment variables can be set. Both the argument and environment variables can be hardcoded as the case with "start" or have placeholders that point to parameters as in the case with "${port_num}". If the user does not change the default of "port_num", when a user starts the `ECHO_WEBSERVER` role, the agent effectively will execute:
 
 ```bash
 WEBSERVER_PORT=8080 scripts/control.sh start
@@ -210,12 +211,12 @@ esac
 ```
 If the command is "start" we exec the python web server on the specified port. Notice that the "$WEBSERVER_PORT" is the same name that is specified in the `service.sdl`.  
 
-The most important line what starts the python server: 
+The most important line is what starts the python server: 
 ```bash
 exec python -m SimpleHTTPServer $WEBSERVER_PORT
 ```
 
-The script **MUST** exec the program as the last thing it does. This is to ensure that the service executable is rooted under the supervisord process and not the `control.sh` script.
+The script **MUST** execute the program via the shell primitive `exec`. This is to ensure that the service executable is rooted under the supervisord process tree and not the `control.sh` script.
 
 ## Operational Diagnostics
 
