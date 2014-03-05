@@ -44,14 +44,15 @@ Changes to the following fields/structures are non-breaking but might require so
 
 All the changes that do not fall in the [non-breaking changes](#non-breaking) list are considered breaking. The CSD author needs to be aware of this and increment the CSD [generation](Service-Descriptor-Language-Reference#generations). This will require the user to [hard upgrade](#hard-upgrade). Common breaking changes occur anytime an entity identifier changes in the SDL. This includes renaming:
 
-* service `name`.
+* service `name`
  * CM will see the CSD as a new serviceType.
-* role `name`.
+* role `name`
  * CM will see it as one role being removed and a new role existing. If the service has a role of this type instantiated, the CM will be in an erroneous state after the upgrade.
-* `parameters`.
+* `parameters`
  * Since the name is used as the identifier, when the new CSD is installed, it will look like a removal and an addition of the parameter.
-* `compatibility`.
+* `compatibility`
  * All compatibility changes are breaking by definition.
+
 ## <a name="hard-upgrade" />Hard Upgrade
 
 A hard CSD upgrade is required when the new CSD is of a new generation. The administrator will need to perform the following steps:
