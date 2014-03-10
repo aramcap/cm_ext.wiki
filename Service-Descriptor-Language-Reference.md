@@ -659,7 +659,7 @@ A list of commands that can be run on the role. A command has a few pieces of me
 | label   | The user facing name in the "Actions" dropdown list.  |  yes  |
 | description   | The help text for the command.  |  yes  |
 | expectedExitCodes   | The exit codes from the command that are expected. If an exit code doesn't is found that is not in this list, the command will be flagged as failed.  |  yes  |
-| requiredRoleState   | The state the role needs to be in for the command to be available. Enum of "stopped" and "started". |  yes  |
+| requiredRoleState   | The state the role needs to be in for the command to be available. Enum of "stopped" and "running". |  yes  |
 | commandRunner | The script to execute for this command. The structure is of type [Script Runner](#script-runner). | yes |
 
 
