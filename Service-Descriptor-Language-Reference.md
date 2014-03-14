@@ -464,7 +464,7 @@ A service can have list of role types. These role of a specific role type is ass
        }
       }
      ],
-     "configWriter" : "...."
+     "configWriter" : "....",
      "parameters" : "....",
     }
   ]
