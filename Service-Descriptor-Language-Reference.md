@@ -466,6 +466,7 @@ A service can have list of role types. These role of a specific role type is ass
      ],
      "configWriter" : "....",
      "parameters" : "....",
+     "cgroup" : "...."
     }
   ]
 }
@@ -687,6 +688,43 @@ parameters that are specified in the service.
   "parameters" : "..."
 }
 ```
+
+### cgroup
+Describes if and how cgroup parameters belonging to roles of this type should be automatically configured during static service pool configuration. In general, this section is only relevant to roles that:
+
+1. Are present in large numbers across many hosts in the cluster, and
+1. Consume a non-trivial amount of resources.
+
+For example, the Datanode is the only role within HDFS with automatic configuration for cgroups, because it's the only resource-consuming, multi-instance role.
+
+More information about Linux cgroups, how they're used to implement static service pools, and how Cloudera Manager configures them can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html).
+
+**Required?**: No
+
+```json
+{
+  "cgroup" : {
+    "cpu" : {
+      "autoConfigured" : true
+    },
+    "memory" : {
+      "autoConfigured" : true,
+      "autoConfiguredMin" : 1073741824
+    },
+    "blkio" : {
+      "autoConfigured" : true
+    }
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| cpu   | The cpu cgroup subsystem. Includes the `cpu.shares` resource control. | no |
+| memory   | The memory cgroup subsystem. Includes the `memory.limit_in_bytes` resource control. |  no  |
+| blkio   | The blkio cgroup subsystem. Includes the `blkio.weight` resource control. |  no  |
+| autoConfigured   | Whether the resource controls of this cgroup subsystem should be automatically configured by CM when setting up static service pools. If false, these controls will be left at their defaults. |  yes  |
+| autoConfiguredMin   | For `memory.limit_in_bytes`, the absolute minimum memory amount (in bytes) that a role can be given. If unset, defaults to 0. |  no  |
 
 ***
 
