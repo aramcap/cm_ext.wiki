@@ -1,4 +1,4 @@
-The Service Descriptor Language (SDL) is used in the `service.sdl` file to describe the CSD service to Cloudera Manager. It is worth first looking at [the CSD tutorial](wiki/A-CSD-Tutorial) to get an idea of how all the CSD components fit together. 
+The Service Descriptor Language (SDL) is used in the `service.sdl` file to describe the CSD service to Cloudera Manager. It is worth first looking at [the CSD primer](CSD-Primer) to get an idea of how all the CSD components fit together. 
 
 Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service are the same structures as the parameters under roles. Those structures will be described at the end. 
 
