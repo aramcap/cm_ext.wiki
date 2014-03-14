@@ -1012,6 +1012,18 @@ Some types may require additional keys in the parameter structure.
 | max      | Absolute maximum long value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
 
+**memory** (did not exist in CM 5 beta 2)
+
+| Type          | Description     | Required? |
+| ------------- |-----------------| ------------------|
+| softMin     | Recommended minimum memory value. By default there is no recommended minimum. | no |
+| softMax     | Recommended maximum memory value. By default there is no recommended maximum. | no |
+| min         | Absolute minimum long value. By default there is no minimum. | no |
+| max         | Absolute maximum long value. By default there is no maximum. | no |
+| unit        | Unit of the value. See [units](#parameterUnits). Must be a byte quantity. | yes |
+| scaleFactor | Factor used in memory consumption calculation to account for any inherent overhead in the memory quantity. Defaults to 1.0. <p>See [[resource management|Resource management support for csds]] for more details. | no |
+| autoConfigShare | Dictates the percentage of the role's overall memory allotment that should be set aside for this memory quantity during autoconfiguration for resource management. If unset, parameter is not autoconfigured for RM. <p>See [[resource management|Resource management support for csds]] for more details. | no |
+
 **port**
 
 | Type          | Description     | Required? |
