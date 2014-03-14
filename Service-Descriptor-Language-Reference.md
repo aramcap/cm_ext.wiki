@@ -996,24 +996,30 @@ Some types may require additional keys in the parameter structure.
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
-| min      | Minimum double value (was "minValue" in CM 5 beta 2). By default there is no minimum. | no |
-| max      | Maximum double value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
+| softMin  | Recommended minimum double value (did not exist in CM 5 beta 2). By default there is no recommended minimum. | no |
+| softMax  | Recommended maximum double value (did not exist in CM 5 beta 2). By default there is no recommended maximum. | no |
+| min      | Absolute minimum double value (was "minValue" in CM 5 beta 2). By default there is no minimum. | no |
+| max      | Absolute maximum double value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
 
 **long**
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
-| min      | Minimum long value (was "minValue" in CM 5 beta 2). By default there is no minimum. | no |
-| max      | Maximum long value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
+| softMin  | Recommended minimum long value (did not exist in CM 5 beta 2). By default there is no recommended minimum. | no |
+| softMax  | Recommended maximum long value (did not exist in CM 5 beta 2). By default there is no recommended maximum. | no |
+| min      | Absolute minimum long value (was "minValue" in CM 5 beta 2). By default there is no minimum. | no |
+| max      | Absolute maximum long value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
 
 **port**
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
-| min      | Minimum port value (was "minValue" in CM 5 beta 2). By default there is no minimum. | no |
-| max      | Maximum port value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
+| softMin  | Recommended minimum port value (did not exist in CM 5 beta 2). By default there is no recommended minimum. | no |
+| softMax  | Recommended maximum port value (did not exist in CM 5 beta 2). By default there is no recommended maximum. | no |
+| min      | Absolute minimum port value (was "minValue" in CM 5 beta 2). By default there is no minimum. | no |
+| max      | Absolute maximum port value (was "maxValue" in CM 5 beta 2). By default there is no maximum. | no |
 | outbound      | True if the port is outbound. By default is false.  | no |
 | zeroAllowed      | True if 0 can be specified. By default is false.  | no |
 | negativeOneAllowed      | True if -1 can be specified. By default is false.  | no |
