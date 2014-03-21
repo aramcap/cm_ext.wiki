@@ -2,7 +2,7 @@ To make parcels easily accessible to Cloudera Manager, we have a concept of a pa
 
 # Structure of a parcel repository
 
-A parcel repository is very simple: It consists of a directory that contains a set of parcel files and a `manifest.json` file that describes them. This simple structure allows a repository to be constructed simply by publishing the directory through an http server
+A parcel repository is very simple: It consists of a directory that contains a set of parcel files and a `manifest.json` file that describes them. This simple structure allows a repository to be constructed simply by publishing the directory through an http server.
 
 ## Example repository layout
 
@@ -14,6 +14,20 @@ A parcel repository is very simple: It consists of a directory that contains a s
 * CDH-5.0.0-0.cdh5b2.p0.27-wheezy.parcel
 
 Note that as we have one parcel for each supported distro, there is a separate entry in the manifest for each of them. CM takes care of only showing a single entry in its UI and auto-selecting the right parcel file based on the installed distro on each host in a cluster.
+
+## Password Protected Parcel Repositories
+
+Since Cloudera Manager 5.0, it is possible to password protect a repository using [http basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication). When specifying the repository url in CM settings, the credentials can be specified in the standard way.
+
+For example:
+
+```
+http://username:password@server.com/repository
+```
+
+## Using SSL/TLS for Parcel Repositories
+
+SSL/TLS encryption can be used for a parcel repository, through the use of `https` when specifying the parcel repository in CM, but it is important to remember that no certificate checking will be done.
 
 # Building a `manifest.json` file
 
