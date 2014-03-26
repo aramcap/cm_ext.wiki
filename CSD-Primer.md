@@ -95,7 +95,7 @@ scp ECHO-1.0.jar myhost.com:/opt/cloudera/csd/.`
 ```
 1. Restart Cloudera Manager.
 ```bash
-service cloudera-scm-service restart`
+service cloudera-scm-server restart`
 ```
 1. Restart all Management Services
 
