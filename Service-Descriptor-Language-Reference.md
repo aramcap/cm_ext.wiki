@@ -733,9 +733,9 @@ More information about Linux cgroups, how they're used to implement static servi
 The gateway structure is used to describe the client configuration of the service. Client configuration can be deployed from the service "Action" menu. Once the "Deploy Client Configuration" command is run, the following steps occur:
 
 1. Cloudera Manager sends the configuration files specified in the [gateway config writer](#gatewayConfigWriter) to each gateway role host.
-1. The configuration files are written to a subdirectory of the process directory with the same name as the alternatives name. For example: `/var/run/cloudera-scm-agent/process/111-deploy-client-config/echo-conf`.  
 1. If a `scriptRunner` exists, it is executed. This gives the CSD a hook to modify the client configuration before it is deployed.
-1. After the script is run, the client config directory is copied to the alternatives linkRoot and the alternative is setup.
+1. The agent expects client configurations to exist in a subdirectory of the process directory with the same name as the alternatives name.  For example: `/var/run/cloudera-scm-agent/process/111-deploy-client-config/echo-conf`.
+1. After the `scriptRunner` is run (or not if there isn't one), the agent will copy the client config subdirectory to the alternatives `linkRoot` and create the system alternatives. 
 
 ```json
 {
@@ -795,7 +795,7 @@ The `startRunner` structure is of type [Script Runner](#script-runner).
 
 ### <a name="gatewayConfigWriter" /> configWriter
 
-Specifies what configuration files should be written out to the process directory when the "Deploy Client Configuration" command is run. These files are deployed to a subdirectory of the process directory with the same name as the alternative name. 
+Specifies what configuration files should be written out to the process directory when the "Deploy Client Configuration" command is run.
 
 **Required?**: yes
 
@@ -838,7 +838,7 @@ Configuration writers provide a way to create custom configuration files for pro
        {
          "filename" : "sample_role_peer_file.properties",
          "params" : ["service_var1", "role_var3"],
-          "roleName" : "ECHO_MASTER_SERVER"
+         "roleName" : "ECHO_MASTER_SERVER"
         }
      ]
   }
