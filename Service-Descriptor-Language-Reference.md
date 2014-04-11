@@ -840,11 +840,17 @@ Configuration writers provide a way to create custom configuration files for pro
          "params" : ["service_var1", "role_var3"],
          "roleName" : "ECHO_MASTER_SERVER"
         }
+     ],
+     "auxConfigGenerators" : [
+       {
+         "filename" : "sample_aux_file.properties",
+         "sourceFilename" : "aux/some_aux_file.properties"
+       }
      ]
   }
 }
 ```
-There are two types of `configWriters`: generators and peerConfigGenerators.
+There are three types of `configWriters`: generators, peerConfigGenerators, auxConfigGenerators.
 
 ### Generators
 
@@ -926,6 +932,31 @@ hostname2.mycompany.com:dfs.datanode.data.dir=/foo/bar/foo
 hostname2.mycompany.com:webPortAddress=6060
 ```
 
+### Aux Config Generators
+
+An aux config generator allows the CSD author to copy a static configuration file to a different location in the process directory. In addition, a safety valve will be created for it in Cloudera Manager. This generator is useful if the service has a config file that is in a format not natively supported by the configGenerators - for example, a `config.yml` YAML config file or a `service_env.sh` environment script. One possible way to deal with this is:
+
+1. Add the `config.yml` file template to the aux/directory. When the service starts all of the contents of the aux directory are copied to the agent process directory. 
+2. Create a `auxConfigGenerators` structure for the `config.yml` and specify where the file should be copied in the process directory.
+3. The start script can perform the necessary variable substitutions before starting the service.
+
+The benefit, is that a safety valve will show up in Cloudera Manager for the `config.yml` file. An administrator can use this safety valve to add additional configuration that may not have been modeled in the `service.sdl`. This behavior exists for all of the first party services in Cloudera Manager. The contents, if any, of the safety valve will simply be appended to the empty configuration file.
+
+```json
+{
+  "auxConfigGenerators" : [
+    {
+      "filename" : "sample_aux_file.properties",
+      "sourceFilename" : "aux/some_aux_file.properties"
+    }
+  ]
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| filename   | The configuration filename. | yes |
+| sourceFilename | The configuration file to copy over to `filename`. By default, if there is no sourceFilename specified, an empty file is created. The contents of the safety valves will be appended to the configuration file. | no |
 ***
 
 ## <a name="script-runner"/> Script Runner
