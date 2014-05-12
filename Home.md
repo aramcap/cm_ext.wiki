@@ -10,7 +10,7 @@ At the highest level, Cloudera Manager concerns itself with managing the lifecyc
 * Managing the deployment of the program/data files required for a service to run
 * Managing and monitoring the configuration and running of those services
 
-Accordingly, Cloudera Manager provides two extensibility mechanisms, addressing these two areas. Depending on your goals, you may extend Cloudera Manager using one or both mechanisms.
+Accordingly, Cloudera Manager provides two extensibility mechanisms, addressing these two areas. Depending on your goals, you can extend Cloudera Manager using one or both mechanisms.
 
 ## Parcels: Deploying services
 
