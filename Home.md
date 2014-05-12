@@ -1,16 +1,16 @@
 # Cloudera Manager Extensions
 
-Cloudera Manager (CM) is a powerful tool for managing CDH services and the clusters they run on. Through the use of CM's extensibility mechanisms, it becomes possible to use it to manage non-Cloudera provided services alongside CDH services, and deploy plugins/extensions for any such managed services.
+Cloudera Manager is a powerful tool for managing CDH services and the clusters they run on. Through the use of Cloudera Manager extensibility mechanisms, it is possible to use Cloudera Manager to manage non-Cloudera provided services alongside CDH services, and deploy plugins and extensions for any such managed services.
 
-Before reading about CM extensibility, or developing your own extensions, you should be familiar with the [basic operating principles of Cloudera Manager](http://blog.cloudera.com/blog/2013/07/how-does-cloudera-manager-work/).
+Before reading about Cloudera Manager extensibility, or developing your own extensions, you should be familiar with the [basic operating principles of Cloudera Manager](http://blog.cloudera.com/blog/2013/07/how-does-cloudera-manager-work/).
 
 # What is extensible about Cloudera Manager?
 
-At the highest level, CM concerns itself with managing the lifecycle of various services running on a cluster. This can be broken down into two primary areas:
+At the highest level, Cloudera Manager concerns itself with managing the lifecycle of various services running on a cluster. This can be broken down into two primary areas:
 * Managing the deployment of the program/data files required for a service to run
 * Managing and monitoring the configuration and running of those services
 
-Accordingly, CM provides two extensibility mechanisms, addressing these two areas. Depending on your goals, you may extend CM using one or both mechanisms.
+Accordingly, Cloudera Manager provides two extensibility mechanisms, addressing these two areas. Depending on your goals, you may extend Cloudera Manager using one or both mechanisms.
 
 ## Parcels: Deploying services
 
