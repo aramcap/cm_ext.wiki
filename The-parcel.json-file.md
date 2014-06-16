@@ -89,6 +89,8 @@ Parcel directories *must* be named 'name-version' to match these two fields. Clo
 
 The parcel tarball (either compressed or not) files must similarly be named 'name-version-distro_suffix.parcel' to be considered valid. See [here](Parcel Distro Suffixes) for details on distro suffixes.
 
+Additionally, the name cannot contain a dash character '-'. This is reserved for separating the name and version fields.
+
 ### Inter-parcel dependency information
 
 * **depends**: List parcels that must be present for this parcel to function. This parcel cannot be activated until the dependencies are present.
