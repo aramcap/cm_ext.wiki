@@ -1093,7 +1093,7 @@ Some types may require additional keys in the parameter structure.
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the path needs to conform to. By default, all paths are valid.  | no |
-| pathType  | An Enum of "localDataDir", "localDataFile" or "serviceSpecific". Both "localDataDir" and "localDataFile" CM will create for you with the mode specified. For "serviceSpecific" the path will not be created. | yes |
+| pathType  | An Enum of "localDataDir", "localDataFile" or "serviceSpecific". For "localDataDir", CM will create for you with the mode specified. For "serviceSpecific" and "localDataFile" the path will not be created. | yes |
 | mode | The mode of the path. By default it is 0755. | yes |
 
 **path_array**
