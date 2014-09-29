@@ -408,7 +408,7 @@ A list of parameters used to configure the service. See [Parameters](#parameters
 ```
 
 ### providesKms
-HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms
+HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms.
 
 **Required?**: No
 
@@ -428,11 +428,11 @@ HDFS Encryption needs to talk to a Key Management Server. If your CSD is impleme
 | roleName | Name of the role that provides the KMS interface. | Usually. Can omit if your CSD always configures a load balancer. |
 | insecureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer. |
 | secureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer, or if it never supports SSL. |
-| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see topology), then this must be present. |
+| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see [topology](#topology)), then this must be present. |
 
 In addition, if roleName is provided and the matching role defines a configGenerator for “core-site.xml”, then core-site.xml will automatically get everything in the core-site.xml from HDFS client configuration. If parameters registered with this configGenerator have keys that conflict with contents in HDFS core-site.xml, the values from HDFS will be overridden.
 
-Note that SSL enablement is determined by sslServer for the relevant role.
+Note that SSL enablement is determined by [sslServer](#sslServer) for the relevant role.
 
 The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS that HDFS can use for encryption.
 
@@ -575,7 +575,7 @@ Specifies an external link that shows up in the status page of the role. This is
 | name      | The internal identifier for the link. | yes |
 | label     |  The user facing name. Show up on the Status Page.  |   yes  |
 | url       | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes  |
-| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by sslServer in the same role. | no |
+| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by [sslServer](#sslServer) in the same role. | no |
 
 ### additionalExternalLinks
 
@@ -601,9 +601,9 @@ Specifies additional external links. These links will show up alongside the [ext
 | name      | The internal identifier for the link. | yes |
 | label     |  The user facing name.  |   yes  |
 | url       | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes | 
-| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by sslServer in the same role. | no |
+| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by [sslServer](#sslServer) in the same role. | no |
 
-### topology
+### <a name="topology" /> topology
 
 Provides restrictions on the number of instance of this role type should exist on the cluster. For example, a singleton type role like a master can have `minInstaces = 1` and `maxInstances = 1`. 
 
@@ -636,7 +636,13 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
     "filename" : "webserver.log",
     "isModifiable" : true,
     "configName" : "log.dir",
-    "loggingType" : "log4j"
+    "loggingType" : "log4j",
+    "additionalConfigs" : [
+      {
+        "key" : "additional.log.key",
+        "value" : "additional.log.value"
+      }
+    ]
   }
 }
 ```
@@ -648,6 +654,7 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
 | isModifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
 | configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
 | loggingType   | Enum of "log4j" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
+| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
 
 #### <a name="loggingType" /> loggingType
 
@@ -722,7 +729,7 @@ parameters that are specified in the service.
 }
 ```
 
-### sslServer
+### <a name="sslServer" /> sslServer
 If this role acts as an SSL Server, use sslServer.
 
 **Required?**: No
@@ -819,7 +826,6 @@ Describes how to install the deployed files into alternatives for the client con
 | linkRoot   |The symbolic link to be used by clients that internally points to the alternatives managed locations. The files will be deployed to a subdirectory called `conf`. For example, if link root is `/etc/service`, the complete link would be `/etc/service/conf`. |  yes  |
 | priority   | Default priority when installed into alternatives. The value can be changed later via the CM configuration UI. Default is 0.  |  no  |
 
-
 ### scriptRunner
 A script to run under the agent's process directory alongside the files generated by `configWriter`. The generated files will be in the script's current working directory. The environment variable $CONF will be available for the root directory of the deploy process. If environment variables are defined for the script, it is highly recommended that they be namespaced with a unique prefix to avoid conflict with the other environment variables that CM injects.
 
@@ -906,7 +912,13 @@ A generator allows the CSD author to write out all or a subset of the parameters
       "filename" : "sample_xml_file.xml",
       "configFormat" : "hadoop_xml",
       "excludedParams" : ["service_var1", "role_var3"],
-      "includedParams" : ["service_var1", "role_var3"]
+      "includedParams" : ["service_var1", "role_var3"],
+      "additionalConfigs" : [
+        {
+          "key" : "additional.config.key",
+          "value" : "additional.config.value"
+        }
+      ]
     }
   ]
 }
@@ -918,6 +930,7 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | configFormat | The format of the configuration file. Enum of "hadoop_xml" or "properties". See [configFormat](#configWriterFormat). | yes |
 | includedParams | A list of all the parameters, by name, to include in the configuration file. By default all parameters are included. | no |
 | excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
+| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
 
 #### <a name="configWriterFormat" /> configFormat
 
@@ -1001,6 +1014,16 @@ The benefit, is that a safety valve will show up in Cloudera Manager for the `co
 | filename   | The configuration filename. | yes |
 | sourceFilename | The configuration file to copy over to `filename`. By default, if there is no sourceFilename specified, an empty file is created. The contents of the safety valves will be appended to the configuration file. | no |
 ***
+
+## <a name="configEntry" /> ConfigEntry
+A ConfigEntry describes custom entries in a config file. Both key and value support standard [substitutions](#substitutions).
+
+```json
+{
+  "key" : "additional.config.key",
+  "value" : "additional.config.value"
+}
+```
 
 ## <a name="script-runner"/> Script Runner
 
