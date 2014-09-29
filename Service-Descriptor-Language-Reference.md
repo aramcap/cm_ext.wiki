@@ -730,14 +730,52 @@ parameters that are specified in the service.
 ```
 
 ### <a name="sslServer" /> sslServer
-If this role acts as an SSL Server, use sslServer.
+Use when this role acts as an SSL Server. This will automatically generate relevant role parameters and help CM know when SSL is relevant, such as when it should use regular or secure urls. Currently only the JKS format is supported.
 
 **Required?**: No
+
+```json
+{
+ "sslServer" : {
+   "keyIdentifier" : "echo_master",
+   "keyPasswordOptionality" : "required"
+ }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| keyIdentifier | The alias / identifier for this key in the keystore | yes |
+| keyPasswordOptionality | Whether to expose the ssl_server_keystore_keypassword parameter, and whether it is required or optional. When not specified, no parameter is emitted for ssl_server_keystore_keypassword. See [Parameter Optionality](#parameterOptionality) |  no  |
+
+Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables.
+
+| Parameter name | Type | Description |
+| -------------- | ---- |-------------|
+| ssl_enabled | boolean | Enable SSL Requests to this role. |
+| ssl_server_keystore_location | path | Path to the keystore file containing the server certificate and private key used for SSL. Used when this role is acting as an SSL server. Keystore must be in JKS format. |
+| ssl_server_keystore_password | password | Password for the JKS keystore used when this role is acting as an SSL server. | 
+| ssl_server_keystore_keypassword | password | Password that protects the private key contained in the JKS keystore used when this role is acting as an SSL server. |
 
 ### sslClient
-If this role acts as an SSL Client of some SSL Server, use sslClient
+If this role acts as an SSL Client of some SSL Server, use sslClient. This will automatically generate role parameters related to SSL client configuration. Currently only the JKS format is supported.
 
 **Required?**: No
+```json
+
+{
+  "sslClient" : {}
+}
+```
+
+sslClient currently has no attributes.
+
+Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables.
+
+| Parameter name | Type | Description |
+| -------------- | ---- |-------------|
+| ssl_client_truststore_location | path | Path to the client truststore file used for SSL. Used when this role is acting as an SSL client. Truststore must be in JKS format. |
+| ssl_client_truststore_password | password | Password for the JKS truststore file used when {0} is acting as an SSL client. |
 
 ### cgroup
 Describes if and how cgroup parameters belonging to roles of this type should be automatically configured during static service pool configuration. In general, this section is only relevant to roles that:
@@ -1024,6 +1062,12 @@ A ConfigEntry describes custom entries in a config file. Both key and value supp
   "value" : "additional.config.value"
 }
 ```
+
+## <a name="parameterOptionality" /> Parameter Optionality
+Determines whether a particular parameter should be exposed and / or required
+* NOT_EXPOSED - do not expose this parameter
+* OPTIONAL - expose this parameter as an optional parameter
+* REQUIRED - expose this parameter as a required parameter
 
 ## <a name="script-runner"/> Script Runner
 
