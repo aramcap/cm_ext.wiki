@@ -428,11 +428,11 @@ HDFS Encryption needs to talk to a Key Management Server. If your CSD is impleme
 | roleName | Name of the role that provides the KMS interface. | Usually. Can omit if your CSD always configures a load balancer. |
 | insecureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer. |
 | secureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer, or if it never supports SSL. |
-| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see [topology](#topology)), then this must be present. |
+| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see topology), then this must be present. |
 
 In addition, if roleName is provided and the matching role defines a configGenerator for “core-site.xml”, then core-site.xml will automatically get everything in the core-site.xml from HDFS client configuration. If parameters registered with this configGenerator have keys that conflict with contents in HDFS core-site.xml, the values from HDFS will be overridden.
 
-Note that SSL enablement is determined by [sslServer](#sslServer) for the relevant role.
+Note that SSL enablement is determined by sslServer for the relevant role.
 
 The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS that HDFS can use for encryption.
 
@@ -575,7 +575,7 @@ Specifies an external link that shows up in the status page of the role. This is
 | name      | The internal identifier for the link. | yes |
 | label     |  The user facing name. Show up on the Status Page.  |   yes  |
 | url       | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes  |
-| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by [sslServer](sslServer). | no |
+| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by sslServer in the same role. | no |
 
 ### additionalExternalLinks
 
@@ -601,7 +601,8 @@ Specifies additional external links. These links will show up alongside the [ext
 | name      | The internal identifier for the link. | yes |
 | label     |  The user facing name.  |   yes  |
 | url       | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes | 
-| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by [sslServer](sslServer). | no |
+| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by sslServer in the same role. | no |
+
 ### topology
 
 Provides restrictions on the number of instance of this role type should exist on the cluster. For example, a singleton type role like a master can have `minInstaces = 1` and `maxInstances = 1`. 
