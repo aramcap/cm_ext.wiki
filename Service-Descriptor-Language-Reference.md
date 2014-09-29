@@ -407,6 +407,35 @@ A list of parameters used to configure the service. See [Parameters](#parameters
 }
 ```
 
+### providesKms
+HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms
+
+**Required?**: No
+
+```json
+{
+  "providesKms" : {
+    "roleName" : "MY_KMS_ROLE",
+    "insecureUrl" : "http://${host}:${kms_port}/kms",
+    "secureUrl" : "https://${host}:${kms_ssl_port}/kms",
+    "loadBalancerUrl" : "${kms_load_balancer}"
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| roleName | Name of the role that provides the KMS interface. | Usually. Can omit if your CSD always configures a load balancer. |
+| insecureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer. |
+| secureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer, or if it never supports SSL. |
+| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see [topology](#topology)), then this must be present. |
+
+In addition, if roleName is provided and the matching role defines a configGenerator for “core-site.xml”, then core-site.xml will automatically get everything in the core-site.xml from HDFS client configuration. If parameters registered with this configGenerator have keys that conflict with contents in HDFS core-site.xml, the values from HDFS will be overridden.
+
+Note that SSL enablement is determined by [sslServer](#sslServer) for the relevant role.
+
+The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS that HDFS can use for encryption.
+
 ***
 
 ## Roles
@@ -535,16 +564,18 @@ Specifies an external link that shows up in the status page of the role. This is
   "externalLink" : {
     "name" : "webserver_web_ui",
     "label" : "Web Server Web UI",
-    "url" : "http://${host}:${webserver_webui_port}"
+    "url" : "http://${host}:${webserver_webui_port}",
+    "secureUrl" : "https://${host}:${webserver_webui_ssl_port}"
   }
 }
 ```
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name    | The internal identifier for the link. | yes |
-| label   |  The user facing name. Show up on the Status Page.  |   yes  |
-| url     | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes  |
+| name      | The internal identifier for the link. | yes |
+| label     |  The user facing name. Show up on the Status Page.  |   yes  |
+| url       | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes  |
+| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by [sslServer](sslServer). | no |
 
 ### additionalExternalLinks
 
@@ -558,7 +589,8 @@ Specifies additional external links. These links will show up alongside the [ext
       {
         "name" : "webserver_web_ui2",
         "label" : "Web Server WebUI2",
-        "url" : "http://${host}:${webserver_webui_port}/ui2"
+        "url" : "http://${host}:${webserver_webui_port}/ui2",
+        "secureUrl" : "https://${host}:${webserver_webui_ssl_port}"
        }
     ]
 }
@@ -566,10 +598,10 @@ Specifies additional external links. These links will show up alongside the [ext
 
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name    | The internal identifier for the link. | yes |
-| label   |  The user facing name.  |   yes  |
-| url     | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes | 
-
+| name      | The internal identifier for the link. | yes |
+| label     |  The user facing name.  |   yes  |
+| url       | The url to the status page.  This can have standard [substitutions](#substitutions).   | yes | 
+| secureUrl | The url to the status page when SSL is enabled. This can have standard [substitutions](#substitutions). If secureUrl is not specified, then url is used instead. SSL enablement is determined by [sslServer](sslServer). | no |
 ### topology
 
 Provides restrictions on the number of instance of this role type should exist on the cluster. For example, a singleton type role like a master can have `minInstaces = 1` and `maxInstances = 1`. 
@@ -688,6 +720,16 @@ parameters that are specified in the service.
   "parameters" : "..."
 }
 ```
+
+### sslServer
+If this role acts as an SSL Server, use sslServer.
+
+**Required?**: No
+
+### sslClient
+If this role acts as an SSL Client of some SSL Server, use sslClient
+
+**Required?**: No
 
 ### cgroup
 Describes if and how cgroup parameters belonging to roles of this type should be automatically configured during static service pool configuration. In general, this section is only relevant to roles that:
