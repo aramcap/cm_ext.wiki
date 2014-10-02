@@ -1125,6 +1125,7 @@ Both the service and roles have parameters defined. These parameters show up in 
 | required | True if this parameter is required to be set. By default is false. | no |
 | default | The default value of the parameter. | no |
 | configurableInWizard | True if the configuration option should be configurable in the wizard before the service is started. This should be used sparingly: only for parameters whose values cannot be known a priori and are very difficult to change after the fact. By default is false. | no |
+| sensitive | True if this parameter holds sensitive information. By default is false. | no |
 | type | The type of the parameter. See [parameter types](#parameterTypes). | yes |
 
 ### <a name="parameterTypes" /> type
@@ -1184,6 +1185,14 @@ Some types may require additional keys in the parameter structure.
 | valid_values      | An array of valid strings.  | yes |
 
 **string**
+
+| Type          | Description     | Required? |
+| ------------- |-----------------| ------------------|
+| conformRegex  | A regular expression the string needs to conform to. By default, all strings are valid.  | no |
+
+**password**
+
+A string type used for passwords so that they are masked in the Cloudera Manager UI. This type is considered sensitive by default.
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
@@ -1297,4 +1306,4 @@ When the previous and current generation numbers don't match, the CSD author is 
 
 ### cdhVersion
 
-`cdhVersion` is used to restrict the installation of a CSD to a specific version of CDH. When the CSD is installed, the cluster CDH version is checked and if does not fall within the CSD's compatibility range the service type is not available for the cluster. 
+`cdhVersion` is used to restrict the installation of a CSD to a specific version of CDH. When the CSD is installed, the cluster CDH version is checked and if does not fall within the CSD's compatibility range the service type is not available for the cluster.
