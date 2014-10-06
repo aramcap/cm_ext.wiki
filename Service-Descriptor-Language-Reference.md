@@ -1063,6 +1063,39 @@ A ConfigEntry describes custom entries in a config file. Both key and value supp
 }
 ```
 
+## <a name="kerberosPrincipalConfigEntry" /> Kerberos Principal Config Entry
+Kerberos principal config entry describes an entry in config file referencing a kerberos principal.
+
+```json
+{
+  "external" : "false",
+  "peerRoleType" : "PEER_ROLE_TYPE",
+  "principalName" : "kerberos_principal_name",
+  "propertyName" : "kerberos.principal.property.name",
+  "instanceWildcard" : "_HOST"
+}
+```
+
+**external**
+
+Should be set to true if the principal refers to an [externalPrincipal](#externalPrincpal) of the service.
+
+**peerRoleType**
+
+If the principal belongs to a peer role type, then this field should be used to specify that role type. If this is set, principal from an arbitrary role of that role type is used. If both external and peerRoleType are specified, external takes precedence. 
+
+**principalName**
+
+Name of the principal (as specified in [principalName] (#principalName)) to be emitted in config file.
+
+**propertyName**
+
+Property name to be used while emitting the principal in config file.
+
+**instanceWildcard**
+
+Optional wildcard string that will be used to replace the instance part of the principal while emitting it in a config file. E.g. `hdfs/${host}@REALM` will be emitted as `hdfs/_HOST@REALM` if instance wildcard is `_HOST`.
+
 ## <a name="parameterOptionality" /> Parameter Optionality
 Determines whether a particular parameter should be exposed and / or required
 * NOT_EXPOSED - do not expose this parameter
@@ -1319,7 +1352,7 @@ Kerberos principals are used by services for enabling security using kerberos au
  "instance" : "principal_instance"
 }
 ```
-**name**
+<a name="principalName"/>**name**
 
 The name of the principal. This name can be used to refer to the kerberos principal in configuration files or process environment for roles.
 
