@@ -66,6 +66,7 @@ In addition the the environment variables provided by the script runner, the Clo
 | CONF_DIR      | The current agent process directory. | /var/run/cloudera-scm-agent/process/121-echo-ECHO_WEBSERVER/ |
 | JAVA_HOME | The location of the Java binaries. | /usr/java/jdk1.7.0_25-cloudera |
 | CDH_VERSION | The version of CDH used in the cluster. | 5 |
+| COMMON_SCRIPT | Script containing functions that are useful while running commands or starting processes. | /usr/lib64/cmf/service/common/cloudera-config.sh |
 
 
 ## Interaction with Parcels
