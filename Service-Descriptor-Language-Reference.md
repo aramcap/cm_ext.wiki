@@ -655,7 +655,7 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
 | configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
 | loggingType   | Enum of "log4j" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
-| kerberoPrincipals | List of [Kerberos Principal Config Entries](#kerberosPrincipalConfigEntry) to add to config file. | no |
+| kerberosPrincipals | List of [Kerberos Principal Config Entries](#kerberosPrincipalConfigEntry) to add to config file. | no |
 
 #### <a name="loggingType" /> loggingType
 
