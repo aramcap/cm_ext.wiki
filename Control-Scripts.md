@@ -137,5 +137,19 @@ The following steps occur when the control script is executed by the agent:
  * The `CDH_SPARK_HOME` might not be set if we are using the spark packages instead of parcels. In that case `SPARK_HOME` is set to the default package location of `/usr/lib/spark`.
 1. The control script then uses `SPARK_HOME` to exec the spark-class binary.
 
+## Getting kerberos tickets
 
+On clusters using kerberos for authentication, it is necessary to acquire kerberos ticket before running any commands that require interaction with a secure server. If a role specifies kerberos principals in its description, then those principals are added to the role's keytab file and added to the configuration directory. Also, every principal is added to the role's environment where key is the name of the kerberos principal and value is the principal itself. In order to use these principals, you need to source `$COMMON_SCRIPT` in your script and call the function `acquire_kerberos_tgt`. Below is an example for this:
+
+```bash
+# Source the common script to use acquire_kerberos_tgt
+. $COMMON_SCRIPT
+
+# acquire_kerberos_tgt expects that the principal to be kinited is referred to by 
+# SCM_KERBEROS_PRINCIPAL environment variable
+export SCM_KERBEROS_PRINCIPAL=$MY_KERBEROS_PRINCIPAL
+
+# acquire_kerberos_tgt expects that the argument passed to it refers to the keytab file
+acquire_kerberos_tgt myservice.keytab
+```
 
