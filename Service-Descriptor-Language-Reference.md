@@ -1307,3 +1307,26 @@ When the previous and current generation numbers don't match, the CSD author is 
 ### cdhVersion
 
 `cdhVersion` is used to restrict the installation of a CSD to a specific version of CDH. When the CSD is installed, the cluster CDH version is checked and if does not fall within the CSD's compatibility range the service type is not available for the cluster.
+
+## <a name="kerberosPrincipals"/> Kerberos Principals
+
+Kerberos principals are used by services for enabling security using kerberos authentication. A kerberos principal is of the form `primary/instance@REALM`. It can be described as below :
+
+```json
+{
+ "name" : "kerberos_principal_name",
+ "primary" : "principal_primary",
+ "instance" : "principal_instance"
+}
+```
+**name**
+
+The name of the principal. This name can be used to refer to the kerberos principal in configuration files or process environment for roles.
+
+**primary**
+
+First part of the principal. This is a required field.
+
+**instance**
+
+Optional second part of the principal. If omitted, then the principal will just be `primary@REALM`. This can refer to a parameter, and in case of a role, to its host. If this is a URI, Cloudera Manager will extract the host name and use that as the instance name. 
