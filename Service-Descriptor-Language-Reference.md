@@ -406,6 +406,16 @@ A list of parameters used to configure the service. See [Parameters](#parameters
   "parameters" : "..."
 }
 ```
+#### <a name="externalKerberosPrincipals" /> externalKerberosPrincipals
+
+List of external [kerberos principals](#kerberosPrincipals) used by the service. Cloudera Manager will not manage these principals, but this can be used to refer to any external principals in configuration.
+
+### kerberos
+
+Whether kerberos authentication is used. A service will require kerberos authentication if any of the following is true:
+
+* Any dependency of the service requires kerberos authentication
+* This field returns a value of "true" or "kerberos" (case-insensitive)
 
 ### providesKms
 HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms.
@@ -1079,7 +1089,7 @@ Kerberos principal config entry describes an entry in config file referencing a 
 
 **external**
 
-Should be set to true if the principal refers to an [externalPrincipal](#externalPrincpal) of the service.
+Should be set to true if the principal refers to an [external principal](#externalKerberosPrincipals) of the service.
 
 **peerRoleType**
 
