@@ -788,6 +788,14 @@ Automatically generated parameters can be used like any other role parameters, c
 | ssl_client_truststore_location | path | Path to the client truststore file used for SSL. Used when this role is acting as an SSL client. Truststore must be in JKS format. |
 | ssl_client_truststore_password | password | Password for the JKS truststore file used when {0} is acting as an SSL client. |
 
+### uniqueIdParameters
+
+Can be used to indicate which String parameters are unique identifiers for the role. If specified, Cloudera Manager will initialize the parameters to a unique value at role creation.
+
+### kerberosPrincipals
+
+List of [kerberos principals](#kerberosPrincipals) used by the role. If this is specified, a keytab file containing all the principals will be added to role's configuration whenever the role is started or when a command is run on the role. The name of the keytab file is `serviceType.toLowerCase() + ".keytab"`. Kerberos principals are also added to the environment of the processes of the role, where variable name is the name of the kerberos principal and value is the principal itself.
+
 ### cgroup
 Describes if and how cgroup parameters belonging to roles of this type should be automatically configured during static service pool configuration. In general, this section is only relevant to roles that:
 
