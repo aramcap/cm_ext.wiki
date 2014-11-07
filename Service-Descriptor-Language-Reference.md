@@ -460,6 +460,7 @@ A service can have list of role types. These role of a specific role type is ass
    "name" : "ECHO_WEBSERVER",
    "label" : "Web Server",
    "pluralLabel" : "Web Servers",
+   "JVMBased" : true,
    "startRunner" : {
      "program" : "scripts/control.sh",
      "args" : [ "start" ],
