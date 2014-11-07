@@ -546,6 +546,17 @@ The plural name that is user facing. Shows up in the home screen.
 }
 ```
 
+### JVMBased
+Defines if this role is Java based. By default it is set to false.
+
+**Required?**: No
+
+```json
+{  
+  "JVMBased" : true
+}
+```
+
 ### <a name="roleStartRunner" /> startRunner
 The script to run that starts this role.
 
