@@ -553,7 +553,7 @@ Defines if this role is Java based. By default it is set to false.
 
 ```json
 {  
-  "JVMBased" : true
+  "JVMBased" : false
 }
 ```
 
