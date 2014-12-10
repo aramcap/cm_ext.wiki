@@ -117,7 +117,7 @@ If the tag list is empty or a '*' entry is provided, then the parcel will affect
 
 Currently, there is only one script that can be specified and used by Cloudera Manager, although that may change in the future.
 
-* **defines**: This script is sourced into the environment of each process that the parcel affects (based on the tags)
+* **defines**: This script is sourced into the environment of each process that the parcel affects (based on the tags). Even if a parcel doesn't require any environment variables to be defined, this script must be provided (the script itself can be empty).
 
 The 'defines' script does the real work to make a parcel's contents accessible to processes. This is a substantial topic, discussed [here](The Parcel Defines Script).
 
