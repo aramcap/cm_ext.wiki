@@ -244,6 +244,8 @@ the cluster before a service of this CSD can be added. Declaring a dependency on
 | name          | The service type. | yes |
 | required      | Whether an error should surface if dependency is not met. Defaults to false.   |   no  |
 
+**Note:** If you add a dependency to ZooKeeper service, then any process in that service (e.g. role daemon process, command process, client config deployment process) will get the ZooKeeper quorum in ZK_QUORUM environment variable. This can be used in the control script to add configuration properties for the ZooKeeper quorum.
+
 ### serviceInit
 
 In the wizard, when the service is added, it might be necessary to run some service commands before starting the service and right after starting the service. For example, creating a directory in HDFS.
