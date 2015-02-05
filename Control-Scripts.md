@@ -17,7 +17,7 @@ The configuration data will contain:
 The agent at this point will execute the script and capture the stderr and stdout inside two log files:
 `logs/stderr.log` and `logs/stdout.log` respectively. 
 
-**It is very important that the last line of the control script be a call to _exec_**. This is needed because the agent uses [supervisord](http://supervisord.org/) to control its processes and the service binary needs to be rooted under supervisord's process tree.
+**It is very important that the last line of the control script be a call to _exec_ and that the process does not run in the background**. This is because the agent uses [supervisord](http://supervisord.org/) to control its processes and the service binary needs to be rooted under supervisord's process tree. The process also cannot be a daemon process - fork and run in the background. The process should stay in the foreground so supervisord can manage it.
 
 ### An Example: Echo Webserver
 
@@ -152,4 +152,3 @@ export SCM_KERBEROS_PRINCIPAL=$MY_KERBEROS_PRINCIPAL
 # acquire_kerberos_tgt expects that the argument passed to it refers to the keytab file
 acquire_kerberos_tgt myservice.keytab
 ```
-
