@@ -652,6 +652,7 @@ Provides restrictions on the number of instance of this role type should exist o
 Instructs Cloudera Manager where to look for the role log file. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
 
 _Since: Cloudera Manager 5.4.0_
+
 It is also possible specify `logback` as the loggingType. By default, a logback.xml file is generated from user provided configuration when this logging type is chosen, with support for appending XML snippets into the generated logback configuration file.
 
 
