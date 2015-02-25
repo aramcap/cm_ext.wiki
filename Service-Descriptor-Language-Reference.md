@@ -651,7 +651,12 @@ Provides restrictions on the number of instance of this role type should exist o
 
 Instructs Cloudera Manager where to look for the role log file. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
 
+Similarly, you can also specify `logback` as the loggingType. By default, a logback.xml file is generated from user provided configuration when this logging type is chosen, with support for appending XML snippets into the generated logback configuration file.
+
+
 **Required?**: No
+
+Log4j example
 
 ```json
 {
@@ -671,14 +676,34 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
 }
 ```
 
+Logback example
+```json
+{
+  "logging" : {
+    "dir" : "/var/log/echo",
+    "filename" : "webserver.log",
+    "isModifiable" : true,
+    "configName" : "log.dir",
+    "loggingType" : "logback",
+    "additionalConfigs" : [
+      {
+        "key" : "extraLoggerConfig",
+        "value" : "<logger name=\"org.apache.commons.beanutils\" level=\"ERROR\"/>"
+      }
+    ]
+  }
+}
+```
+
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | dir   | The location on disk where the logs are written. This directory gets created automatically by the CM agent. | yes |
 | filename   | The log file name. This can have standard [substitutions](#substitutions). |  yes  |
+| configFilename   | The name of the configuration file. Defaults to log4j.properties (log4j) or logback.xml (logback) |  no  |
 | isModifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
 | configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
-| loggingType   | Enum of "log4j" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
-| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
+| loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
+| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML.  | no |
 | kerberosPrincipals | List of [Kerberos Principal Config Entries](#kerberosPrincipalConfigEntry) to add to config file. | no |
 
 #### <a name="loggingType" /> loggingType
@@ -691,6 +716,15 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
  * Max backup index size
  * Log4j safety valve
 * A log4j.properties file is generated and deployed to the process directory. 
+
+**logback**
+
+* Cloudera Manager auto-generates the following parameters for the role:
+ * Log Threshold
+ * Max file size
+ * Max backup index size
+ * Logback XML override
+* A logback.xml file is generated and deployed to the process directory. 
 
 **other** 
 * Cloudera Manager doesn't do anything special for this logging type.
@@ -871,7 +905,8 @@ The gateway structure is used to describe the client configuration of the servic
     "args" : ["deploy"]
   },
   "parameters" : "....",
-  "configWriter" : "...."
+  "configWriter" : "....",
+  "logging" : "..."
  }
 }
 ```
@@ -936,6 +971,73 @@ A list of parameters used to configure the client configuration. See [Parameters
   "parameters" : "..."
 }
 ```
+
+### logging
+
+Instructs Cloudera Manager where to look for the gateway role log file. Similar effects of generating log4j properties file or logback XML configuration file take place if configured for a gateways as they do for regular roles.
+
+Generated gateway logging configuration files currently are limited to logging to console, but this behavior can be overridden using the supported Log4J safety valve or the Logback XML override configuration.
+
+**Required?**: No
+
+Log4j example
+
+```json
+{
+  "logging" : {
+    "configFilename" : "log4j-1.properties",
+    "loggingType" : "log4j",
+    "additionalConfigs" : [
+      {
+        "key" : "additional.log.key",
+        "value" : "additional.log.value"
+      }
+    ]
+  }
+}
+```
+
+Logback example
+```json
+{
+  "logging" : {
+    "configFilename" : "logback-test.xml",
+    "loggingType" : "logback",
+    "additionalConfigs" : [
+      {
+        "key" : "extraLoggerConfig",
+        "value" : "<logger name=\"org.apache.commons.beanutils\" level=\"ERROR\"/>"
+      }
+    ]
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| configFilename   | The name of the configuration file. Defaults to log4j.properties (log4j) or logback.xml (logback)  |  no  |
+| loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
+| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML.  | no |
+
+#### <a name="loggingType" /> loggingType
+
+**log4j**
+
+* Cloudera Manager auto-generates the following parameters for the role:
+ * Log Threshold
+ * Log4j safety valve
+* A log4j.properties file is generated and deployed to the process directory. 
+
+**logback**
+
+* Cloudera Manager auto-generates the following parameters for the role:
+ * Log Threshold
+ * Logback XML override
+* A logback.xml file is generated and deployed to the process directory. 
+
+**other** 
+* Cloudera Manager doesn't do anything special for this logging type.
+
 
 ***
 
