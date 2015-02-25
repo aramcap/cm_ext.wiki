@@ -976,7 +976,7 @@ A list of parameters used to configure the client configuration. See [Parameters
 ```
 
 ### logging 
-_Since Cloudera Manager 5.4.0_
+_Since: Cloudera Manager 5.4.0_
 
 Instructs Cloudera Manager where to look for the gateway role log file. Similar effects of generating log4j properties file or logback XML configuration file take place if configured for a gateways as they do for regular roles.
 
