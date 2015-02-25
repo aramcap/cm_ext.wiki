@@ -651,9 +651,7 @@ Provides restrictions on the number of instance of this role type should exist o
 
 Instructs Cloudera Manager where to look for the role log file. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
 
-####logback support (_Since: Cloudera Manager 5.4.0_)
-
-It is also possible specify `logback` as the loggingType. By default, a logback.xml file is generated from user provided configuration when this logging type is chosen, with support for appending XML snippets into the generated logback configuration file.
+_Since: Cloudera Manager 5.4.0_, it is also possible specify `logback` as the loggingType. By default, a logback.xml file is generated from user provided configuration when this logging type is chosen, with support for appending XML snippets into the generated logback configuration file.
 
 
 **Required?**: No
@@ -1018,10 +1016,10 @@ Logback example
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | configFilename   | The name of the configuration file. Defaults to log4j.properties (log4j) or logback.xml (logback)  |  no  |
-| loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
+| loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingTypeGateway). |  no  |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML.  | no |
 
-#### <a name="loggingType" /> loggingType
+#### <a name="loggingTypeGateway" /> loggingType
 
 **log4j**
 
