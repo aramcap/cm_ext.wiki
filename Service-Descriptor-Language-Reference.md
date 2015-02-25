@@ -651,7 +651,7 @@ Provides restrictions on the number of instance of this role type should exist o
 
 Instructs Cloudera Manager where to look for the role log file. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
 
-_Since: Cloudera Manager 5.4.0_
+####logback support (_Since: Cloudera Manager 5.4.0_)
 
 It is also possible specify `logback` as the loggingType. By default, a logback.xml file is generated from user provided configuration when this logging type is chosen, with support for appending XML snippets into the generated logback configuration file.
 
@@ -719,8 +719,7 @@ Logback example
  * Log4j safety valve
 * A log4j.properties file is generated and deployed to the process directory. 
 
-**logback**
-_Since: Cloudera Manager 5.4.0_
+**logback** (_Since: Cloudera Manager 5.4.0_)
 
 * Cloudera Manager auto-generates the following parameters for the role:
  * Log Threshold
@@ -975,8 +974,7 @@ A list of parameters used to configure the client configuration. See [Parameters
 }
 ```
 
-### logging 
-_Since: Cloudera Manager 5.4.0_
+### logging (_Since: Cloudera Manager 5.4.0_)
 
 Instructs Cloudera Manager where to look for the gateway role log file. Similar effects of generating log4j properties file or logback XML configuration file take place if configured for a gateways as they do for regular roles.
 
