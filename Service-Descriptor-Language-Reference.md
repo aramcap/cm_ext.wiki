@@ -489,7 +489,7 @@ A service can have list of role types. These role of a specific role type is ass
     "logging" : {
       "dir" : "/var/log/echo",
       "filename" : "webserver.log",
-      "isModifiable" : true,
+      "modifiable" : true,
       "configName" : "log.dir",
       "loggingType" : "log4j"
     },
@@ -663,7 +663,7 @@ Log4j example
   "logging" : {
     "dir" : "/var/log/echo",
     "filename" : "webserver.log",
-    "isModifiable" : true,
+    "modifiable" : true,
     "configName" : "log.dir",
     "loggingType" : "log4j",
     "additionalConfigs" : [
@@ -682,7 +682,7 @@ Logback example
   "logging" : {
     "dir" : "/var/log/echo",
     "filename" : "webserver.log",
-    "isModifiable" : true,
+    "modifiable" : true,
     "configName" : "log.dir",
     "loggingType" : "logback",
     "additionalConfigs" : [
@@ -700,7 +700,7 @@ Logback example
 | dir   | The location on disk where the logs are written. This directory gets created automatically by the CM agent. | yes |
 | filename   | The log file name. This can have standard [substitutions](#substitutions). |  yes  |
 | configFilename   | The name of the configuration file. Defaults to log4j.properties (log4j) or logback.xml (logback) |  no  |
-| isModifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
+| modifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
 | configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
 | loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML.  | no |
