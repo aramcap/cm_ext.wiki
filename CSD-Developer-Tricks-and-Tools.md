@@ -54,7 +54,8 @@ When Cloudera Manager loads the CSDs from disk, directories take precedence over
         "internalRootPath": "/usr/share/cmf/csd",
         "availableCsds": [
             {
-                "csdName": "ECHO",
+                "csdName": "ECHO-1.0",
+                "serviceType": "ECHO",
                 "source": "/opt/cloudera/csd/ECHO-1.0",
                 "isInstalled": true,
                 "hasPlaceholder": false
@@ -62,13 +63,13 @@ When Cloudera Manager loads the CSDs from disk, directories take precedence over
         ],
         "shadowedCsds": [
             {
-                "csdName": "ECHO",
+                "csdName": "ECHO-1.0.jar",
+                "serviceType": "ECHO",
                 "source": "/opt/cloudera/csd/ECHO-1.0.jar",
                 "isInstalled": true,
                 "hasPlaceholder": false
             }
         ],
-        "placeholderHandlers": [],
         "invalidCsds": {},
         "repoEnabled": true
     }
@@ -100,20 +101,21 @@ GET /cmf/csd/list
         "internalRootPath": "/usr/share/cmf/csd",
         "availableCsds": [
             {
-                "csdName": "SPARK",
+                "csdName": "SPARK-1.0-20140220.014146-19.jar",
+                "serviceType": "SPARK",
                 "source": "/usr/share/cmf/csd/SPARK-1.0-20140220.014146-19.jar",
                 "isInstalled": true,
                 "hasPlaceholder": false
             },
             {
-                "csdName": "ECHO",
+                "csdName": "ECHO-1.0.jar",
+                "serviceType": "ECHO",
                 "source": "/opt/cloudera/csd/ECHO-1.0.jar",
                 "isInstalled": true,
                 "hasPlaceholder": false
             }
         ],
         "shadowedCsds": [],
-        "placeholderHandlers": [],
         "invalidCsds": {},
         "repoEnabled": true
     }
@@ -126,7 +128,6 @@ GET /cmf/csd/list
 | internalRootPath    | Cloudera Manager has an internal repository for CSDs that come bundled by default. This is the path to that repository. This repository is internal and should not modified. |
 | availableCsds    | The list of valid and loaded CSDs. Additional information is specified for each CSD such as: the name, where it is located, if it is installed, or has a placeholder. |
 | shadowedCsds    | If any CSDs are being shadowed by others. This can happen if a directory is being used - see [Using a directory](#using-directory). Or if an external CSD conflicts with an internal CSD. |
-| placeholderHandlers    | If there are placeholders being used. See [Placeholders](Administration-of-CSDs#placeholder-service-handlers). |
 | invalidCsds    | Lists all the invalid CSDs and their validation errors.  |
 | repoEnabled    | True if the repo is enabled. |
 
@@ -198,6 +199,21 @@ Reinstalls all the installed CSDs - available CSDs that are not installed won't 
 **Request:**
 ```
 GET /cmf/csd/reinstall
+```
+
+**Response:**
+```json
+{
+    "message": "OK",
+    "data": null
+}
+```
+
+You may also reinstall a specific CSD:
+
+**Request:**
+```
+GET /cmf/csd/reinstall?csdName=<name>
 ```
 
 **Response:**
