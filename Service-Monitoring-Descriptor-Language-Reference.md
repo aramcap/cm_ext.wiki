@@ -197,6 +197,7 @@ This is the top level section that describes the service as a whole.
 }
 ```
 ### name
+
 This is the logical name of the service. This must match the name in the service.sdl.
 
 **Required?**: Yes
@@ -221,6 +222,7 @@ The version of the CSD. This must match the name in the service.sdl.
 
 
 ### compatibility
+
 Describes compatibility requirements for this CSD. This must match the compatibility section in the service.sdl.
 
 **Required?**: No, by default compatibility checks are not enforced.
@@ -308,5 +310,116 @@ A list of metric entity attribute definititions that can be used in the metric e
 | valueCaseSensitive | Whether to treat attribute values as case-sensitive. | yes |
 
 ## metric entity type definitions
+
+A list of additional metric entity types to define in addition to the implicitly defined service and role types. A metric entity type defines the properties of a class of entities to which metrics can be associated.
+
+**Required?**: No
+
+```json
+{
+  "metricEntityTypeDefinitions" : [
+    {
+      "name" : "ECHO_ENTITY_TYPE_ONE",
+      "nameForCrossEntityAggregateMetrics" : "echo_entity_type_ones",
+      "entityNameFormat" :  [
+         "serviceName",
+         "echoServiceAttributeOne"
+      ],
+      "label" : "Echo Service Entity Type One",
+      "labelPlural" : "Echo Service Entity Type Ones",
+      "description" : "The Echo Service's First Entity Type",
+      "immutableAttributeNames" : [
+         "serviceName",
+         "echoServiceAttributeOne"
+      ],
+      "mutableAttributeNames" : [
+        "echoServiceAttributeTwo"
+      ],
+      "parentMetricEntityTypeNames" : [
+         "ECHO"
+      ],
+      "metricDefinitions" : [
+        {
+          "name" : "echo_entity_type_one_metric_one",
+          "label" : "Echo Service Entity Type One Metric One",
+          "description" : "This is the Echo Service's Entity Type One's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+        },
+        {
+          "name" : "echo_entity_type_one_metric_two",
+          "label" : "Echo Service Entity Type One Metric Two",
+          "description" : "This is the Echo Service's Entity Type Two's first metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+        },
+        {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+        }
+      ]
+    },
+    {
+      "name" : "ECHO_ENTITY_TYPE_TWO",
+      "nameForCrossEntityAggregateMetrics" : "echo_entity_type_twos",
+      "entityNameFormat" :  [
+         "roleName",
+         "echoServiceAttributeOne"
+      ],
+      "label" : "Echo Service Entity Type Two",
+      "labelPlural" : "Echo Service Entity Type Twos",
+      "description" : "The Echo Service's Second Entity Type",
+      "immutableAttributeNames" : [
+         "roleName",
+         "echoServiceAttributeOne"
+      ],
+      "parentMetricEntityTypeNames" : [
+         "ECHO-ECHO_WEBSERVER",
+         "ECHO_ENTITY_TYPE_ONE"
+      ],
+      "metricDefinitions" : [
+        {
+          "name" : "echo_entity_type_two_metric_one",
+          "label" : "Echo Service Entity Type Two Metric One",
+          "description" : "This is the Echo Service's Entity Type Two's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+        },
+        {
+          "name" : "echo_entity_type_two_metric_two",
+          "label" : "Echo Service Entity Type Two Metric Two",
+          "description" : "This is the Echo Service's Entity Type Two's second metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+        },
+        {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+        }
+      ]
+    }
+  ]
+}
+```
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name |  | yes |
+| nameForCrossEntityAggregateMetrics |  | yes |
+| nameForCrossEntityAggregateMetrics |  | no |
+| label |  | yes |
+| labelPlural |  | yes |
+| description |  | yes |
+| immutableAttributeNames |  | yes |
+| mutableAttributeNames |  | yes |
+| entityNameFormat |  | yes |
+| entityLabelFormat |  | yes |
+| parentMetricEntityTypeNames |  | yes |
+| metricDefinitions |  | no |
 
 ## roles
