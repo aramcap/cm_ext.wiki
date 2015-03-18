@@ -5,6 +5,7 @@ A CSD is packaged and distributed as a jar file. The jar is self-contained and e
 The following files and directories are treated specially when read by the CSD framework:
 
 * `descriptor/service.sdl`
+* `descriptor/service.mdl`
 * `scripts/`
 * `aux/`
 
@@ -19,6 +20,15 @@ At the heart of the CSD is the service descriptor language (SDL) file: `descript
 * configuration file generators
 
 The `service.sdl` file must be located in the `descriptor` directory. See the [[Service Descriptor Language Reference]] for more details.
+
+### descriptor/service.mdl
+
+Service monitoring behavior may be specified in an optional service monitoring descriptor language (MDL) file: `descriptor/service.mdl`. This is a json file that describes how Cloudera Manager should behave when monitoring a service type with the same name as the CSD. This file includes:
+
+* new monitored entity types
+* new metrics for the service, roles and monitored entity types. 
+
+The `service.mdl` file is an optional part of a CSD, but it must be located in the `descriptor` directory if one is specified. See the [[Service Monitoring Descriptor Language Reference]] for more details.
 
 ### scripts
 
