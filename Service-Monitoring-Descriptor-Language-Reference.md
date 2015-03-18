@@ -483,5 +483,5 @@ A list of metrics that will be registered for the service, role or entity type.
 | numeratorUnit | The numerator unit for the metric. | yes |
 | denominatorUnit | The denominator unit for the metric. | no |
 | counter | Whether the metric is a counter. Counter-based metrics are treated specially within Cloudera Manager. They are in general converted to and exposed as rates. | no |
-| weightingMetricName | | no |
-| context | | no |
+| weightingMetricName | The name of the "weighting metric", if any, associated with this metric. A "weighting metric" is one metric in a metric pair used to track both the count of something as well as an average of values associated with those counted somethings. For example, one metric might count the number of file upload operations processed while a second metric counts the average time taken by those operations. In this case, the average time would have the operation counter as the weighting metric. The weighting metric is used by Cloudera Manager when aggregating a metric over time or across metric. | no |
+| context | An opaque context for the metric. This context will be available for the metric in the metric schema.| no |
