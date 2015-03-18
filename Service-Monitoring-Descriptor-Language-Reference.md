@@ -415,18 +415,17 @@ A list of additional metric entity types to define in addition to the implicitly
 ```
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
-| name |  | yes |
-| nameForCrossEntityAggregateMetrics |  | yes |
-| nameForCrossEntityAggregateMetrics |  | no |
-| label |  | yes |
-| labelPlural |  | yes |
-| description |  | yes |
-| immutableAttributeNames |  | yes |
-| mutableAttributeNames |  | yes |
-| entityNameFormat |  | yes |
-| entityLabelFormat |  | yes |
-| parentMetricEntityTypeNames |  | yes |
-| metricDefinitions |  | no |
+| name | The name of the entity type. This name uniquely identifies this entity type and is used to reference the type in the Cloudera Manager API and charting features. | yes |
+| nameForCrossEntityAggregateMetrics | The string to use to pluralize the name of the entity type for cross entity aggregate metrics. See [nameForCrossEntityAggregateMetrics](#nameForCrossEntityAggregateMetricsSection). | no |
+| label | The display name of the entity type. | yes |
+| labelPlural | The pluralized display name of the entity type. | yes |
+| description | The description of the entity type. | yes |
+| immutableAttributeNames | The list immutable attributes for this entity type. Immutable attributes values for an entity may not change over its lifetime. | yes |
+| mutableAttributeNames | The list mutable attributes for this entity type. Mutable attributes for an entity may change over its lifetime. | yes |
+| entityNameFormat | The list of attribute names that will be used to construct entity names for entities of this type. The attributes named here must be immutable attributes of this type or a parent type. | yes |
+| entityLabelFormat | A format string that will be used to construct the display name of entities of this type. If this returns null the entity name would be used as the display name. The entity attribute values are used to replace $attribute name portions of this format string. For example, an entity with roleType "DATANODE" and hostname "foo.com" will have a display name "DATANODE (foo.com)" if the format is "$roleType ($hostname)". | no |
+| parentMetricEntityTypeNames | A list of metric entity type names which are parents of this metric entity type. A metric entity type inherits the attributes of its ancestors. For example a role metric entity type has its service as a parent. A service metric entity type has a cluster as a parent. The role type inherits its cluster name attribute through its service parent. Only parent ancestors should be returned here. In the example given, only the service metric entity type should be specified in the parent list. | yes |
+| metricDefinitions | A list of metrics for the entity type. See [Metrics](#metricsSection). | no |
 
 ## roles
 
