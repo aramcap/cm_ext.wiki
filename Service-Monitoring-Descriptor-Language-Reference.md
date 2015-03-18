@@ -427,9 +427,9 @@ A list of additional metric entity types to define in addition to the implicitly
 | parentMetricEntityTypeNames | A list of metric entity type names which are parents of this metric entity type. A metric entity type inherits the attributes of its ancestors. For example a role metric entity type has its service as a parent. A service metric entity type has a cluster as a parent. The role type inherits its cluster name attribute through its service parent. Only parent ancestors should be returned here. In the example given, only the service metric entity type should be specified in the parent list. | yes |
 | metricDefinitions | A list of metrics for the entity type. See [Metrics](#metricsSection). | no |
 
-## roles
+## Roles
 
-## <a name="nameForCrossEntityAggregateMetricsSection"/> nameForCrossEntityAggregateMetrics
+## <a name="nameForCrossEntityAggregateMetricsSection"/> Name For Cross Entity Aggregate Metrics
 
 The string to use to pluralize the name of the service, role or entity for cross entity aggregate metrics. For example, for a service named "DUCKY" this should be "duckies". Cross entity aggregate metric names will be composed using this to generate metrics named like 'alerts_across_duckies'. The string must be prefixed with the service name and be unique within this descriptor. If this is not specified the name will be constructed from the servicename and an "s".
 
@@ -442,4 +442,4 @@ The string to use to pluralize the name of the service, role or entity for cross
 ```
 
 
-## <a name="metricsSection"/> metrics
+## <a name="metricsSection"/> Metrics
