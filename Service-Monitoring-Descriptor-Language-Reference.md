@@ -193,7 +193,7 @@ This is the top level section that describes the service as a whole.
 }
 ```
 ### name
-This is the logical name of the service. In CM it is the service type. Cloudera Manager validates that this name is globally unique.
+This is the logical name of the service. This must match the name in the service.sdl.
 
 **Required?**: Yes
 
@@ -202,33 +202,10 @@ This is the logical name of the service. In CM it is the service type. Cloudera 
   "name" : "ECHO"
 }
 ```
-**Note: must be uppercase and only contain letters, numbers and underscores**
-
-### label
-The text that is user facing. e.g. in the "Add Service" wizard. 
-
-**Required?**: Yes
-
-```json
-{  
-  "label" : "Echo"
-}
-```
-
-### description
-The description of the service - shown in the wizards.
-
-**Required?**: Yes
-
-```json
-{  
-  "description" : "The echo service"
-}
-```
 
 
 ### version
-The version of the CSD.
+The version of the CSD. This must match the name in the service.sdl.
 
 **Required?**: Yes
 
@@ -238,46 +215,9 @@ The version of the CSD.
 }
 ```
 
-### runAs
-The default user and group to run all commands as. If the user/group does not exist, the script will fail to run. The user/group should have been created by Cloudera Manager, the system packages or parcels. The CSD system will not create users and groups. The runAs can be overridden by a CM administrator in the configuration page.
-
-**Required?**: Yes
-
-```json
-{  
-  "runAs" : {
-    "user" : "echoservice",
-    "group" : "echoservice"
-   }
-}
-```
-
-### maxInstances
-The number of service instances this service type can have. For example, CM only allows one instance of HDFS to exist per cluster.
-
-**Required?**: No, defaults to no limit
-
-```json
-{
-  "maxInstances" : 1
-}
-```
-
-
-### icon
-The path and file name to the icon that shows up beside the service. 
-The icon must be a 16x16 PNG image.
-
-**Required?**: No, a default service icon exists in Cloudera Manager
-
-```json
-{
- "icon" : "images/icon.png"
-}
-```
 
 ### compatibility
-Describes compatibility requirements for this CSD. It is further discussed in detail [here](#compatibility).
+Describes compatibility requirements for this CSD. This must match the compatibility section in the service.sdl.
 
 **Required?**: No, by default compatibility checks are not enforced.
  
@@ -298,262 +238,6 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 | generation    | An integer used to communicate compatibility between different CSDs of the same name. Compatibility is intentionally independent of CSD versions. | yes |
 | cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions.   |   no |
 
-
-### parcel 
-
-A structure that describes the interaction of the CSD with parcels.
-
-**Required?**: No
-
-```json
-{
- "parcel" : {
-    "repoUrl" : "http://mywebsite.com",
-    "requiredTags" : [ "echo" ],
-    "optionalTags" : [ "echo-plugin" ]
- }
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| repoUrl    | Automatically adds the parcel repository url to the list in Cloudera Manager. This makes deploying the associated parcel easier since the user doesn't have to manually add a parcel url. | no |
-| requiredTags      | The tags that must exist in the active parcels on the cluster.   |   no  |
-| optionalTags      | Any parcel that has this optional tag will get their environment scripts sourced when commands are run.   |   no  |
-
-For more info see [The Parcel provides tags](The%20parcel.json%20file#providing-tags) and [interaction with Parcels](Control-Scripts#interaction-with-parcels).
-
-### serviceDependencies
-
-A list of service types that this CSD depends on. An instance of each of these services needs to exist on
-the cluster before a service of this CSD can be added. Declaring a dependency on a service, means that the client configs for all dependencies will also get deployed to the process directory.
-
-**Required?**: No
-
-```json
-{
-  "serviceDependencies" : [
-    {
-     "name" : "ZOOKEEPER"
-    }, 
-    {
-      "name" : "HDFS", 
-      "required" : "true"
-    }
-  ]
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| name          | The service type. | yes |
-| required      | Whether an error should surface if dependency is not met. Defaults to false.   |   no  |
-
-**Note:** If you add a dependency to ZooKeeper service, then any process in that service (e.g. role daemon process, command process, client config deployment process) will get the ZooKeeper quorum in ZK_QUORUM environment variable. This can be used in the control script to add configuration properties for the ZooKeeper quorum.
-
-### serviceInit
-
-In the wizard, when the service is added, it might be necessary to run some service commands before starting the service and right after starting the service. For example, creating a directory in HDFS.
-
-**Required?**: No, only the start service commands are run
-
-```json
-{
- "serviceInit" : {
-   "preStartSteps" : [
-     { 
-       "commandName" : "CreateHomeDirCommand"
-     }
-   ],
-   "postStartSteps" : [
-     { 
-       "commandName" : "SomeCommand", 
-       "failureAllowed" : true
-     }
-   ]
- }
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| preStartSteps    | A list of service commands to execute before the service starts. | no |
-| postStartSteps   |  A list of service commands to execute after the service starts.   |   no  |
-| failureAllowed      | For each service command in preStartSteps or postStartSteps, indicates if it is ok if the commands fail. Defaults to no.   |   no  |
-
-
-### stopRunner
-
-Defines a custom runner to gracefully bring down the service. After the runner completes, the remaining standing roles will be abruptly stopped. We use something similar for Hbase and Accumulo that notifies the
-master to shutdown the service - ensuring that the worker roles shutdown cleanly. 
-
-**Required?**: No, when the service is stopped, each role gets a SIGTERM
-
-```json
-{
- "stopRunner" : {
-  "relevantRoleTypes" : ["ECHO_WEBSERVER"],
-  "runner" : {
-   "program" : "scripts/control.sh",
-   "args" : ["admin", "stopAll"]
-  }, 
-  "timeout" : 180000,
-  "masterRole" : "ECHO_MASTER"
- }
-} 
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| relevantRoleTypes    |  The types of roles to be stopped by the runner. These roles are set as stopped after the runner runs. If not specified, all roles are expected to be stopped. | no |
-| masterRole   |  The master role name. This is used to determine when the stop runner is completed. When one of the master roles is stopped then the runner is considered done. If defined, the runner will only expect the script to bring down one running master, among possibly multiple masters.  |  no  |
-| runner      | The script to gracefully bring down the roles. See [Script Runner](#script-runner).   |  yes  |
-| timeout      | The duration to wait for the runner to complete. If the runner does not complete by then, the runner will be aborted and the processes will be exited abruptly. Default is no timeout.  |   no  |
-
-
-### inExpressWizard
-
-Set to true if this service should show up in the Express and Add Cluster wizards. Only services that can be fully configured from inside the wizards should be added. Otherwise the initial cluster setup will fail. 
-
-**Required?**: No, defaults to false
-
-```json
-{
-  "inExpressWizard" : true
-}
-```
-
-### <a name="rolesWithExternalLinks"/> rolesWithExternalLinks
-Specifies a list of roles that have external links that should be shown on the service main page.
-
-**Required?**: No
-
-```json
-{
-  "rolesWithExternalLinks" : ["ECHO_MASTER_SERVER"],
-}
-```
-
-### hdfsDirs
-A common requirement of services is that directories exist in HDFS with specific permissions. In order for these directories to exist, the user running the command needs to have elevated HDFS privileges. To aid with this, Cloudera Manager can create the needed directories and set the proper permissions. 
-
-**Required?**: No
-
-```json
-{
-  "hdfsDirs" : [ 
-     {   
-       "name" : "CreateUserHomeDirCommand",
-       "label" : "Create Echo User Home Dir",
-       "description" : "Creates the Echo user directory in HDFS",
-       "directoryDescription" : "Echo HDFS user directory",
-       "path" : "/user/${user}",
-       "permissions" : "0750"
-     }
-  ] 
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| name    | The name of the command. | yes |
-| label   |  The user facing name in the "Actions" dropdown list.   |   yes  |
-| description      | The help string for the command.    |   yes  |
-| directoryDescription      | The description for this directory.    |   yes  |
-| path      | The path in HDFS. This can have standard [substitutions](#substitutions).   |   yes  |
-| permission  | Permission for the directory.  |   yes  |
-
-
-### <a name="serviceCommands" /> commands
-A list of service commands. A command needs to execute on a host. Since a service is an abstract entity made up of roles it does not live on a specific host. The way service commands work is they point to a [role command](#roleCommands) on a specific role type.  `runMode` can be used to specify how this command should be run. 
-
-**Required?**: No
-
-```json
-{
- "commands" : [
-  {
-   "name" : "service_cmd1",
-   "label" : "Service Cmd1 Label",
-   "description" : "Service Cmd1 Help",
-   "roleCommand" : "role_cmd1",
-   "roleName" : "ECHO_WEBSERVER",
-   "runMode" : "all"
-  }
- ]
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| name    | The name of the command. | yes |
-| label   |  The user facing name in the "Actions" dropdown list.   |   yes  |
-| description      | The help string for the command.    |   yes  |
-| roleCommand      | The role command the service command will execute.   |   yes  |
-| roleName      | The role type the role command lives on.    |   yes  |
-| runMode      | Enum of "all" or "single". See [runMode](#commandRunMode).   |   yes  |
-
-#### <a name="commandRunMode" /> runMode
-
-**all**
-* The service command will run on all the roles in the service with the required role state (specified in the role command description). The command will wait until all the roles have completed before completing the service command.
-
-**single** 
-
-* The service command will pick a single random role that is in the required role state (specified in the role command description) to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
-
-
-### parameters
-A list of parameters used to configure the service. See [Parameters](#parameters).
-
-**Required?**: No
-
-```json
-{
-  "parameters" : "..."
-}
-```
-#### <a name="externalKerberosPrincipals" /> externalKerberosPrincipals
-
-List of external [kerberos principals](#kerberosPrincipals) used by the service. Cloudera Manager will not manage these principals, but this can be used to refer to any external principals in configuration.
-
-### kerberos
-
-Whether kerberos authentication is used. A service will require kerberos authentication if any of the following is true:
-
-* Any dependency of the service requires kerberos authentication
-* This field returns a value of "true" or "kerberos" (case-insensitive)
-
-### providesKms
-HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms.
-
-**Required?**: No
-
-```json
-{
-  "providesKms" : {
-    "roleName" : "MY_KMS_ROLE",
-    "insecureUrl" : "http://${host}:${kms_port}/kms",
-    "secureUrl" : "https://${host}:${kms_ssl_port}/kms",
-    "loadBalancerUrl" : "${kms_load_balancer}"
-  }
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| roleName | Name of the role that provides the KMS interface. | Usually. Can omit if your CSD always configures a load balancer. |
-| insecureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer. |
-| secureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer, or if it never supports SSL. |
-| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see [topology](#topology)), then this must be present. |
-
-In addition, if roleName is provided and the matching role defines a configGenerator for “core-site.xml”, then core-site.xml will automatically get everything in the core-site.xml from HDFS client configuration. If parameters registered with this configGenerator have keys that conflict with contents in HDFS core-site.xml, the values from HDFS will be overridden.
-
-Note that SSL enablement is determined by [sslServer](#sslServer) for the relevant role.
-
-The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS that HDFS can use for encryption.
-
-***
 
 ## Roles
 
