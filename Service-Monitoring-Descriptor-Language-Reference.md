@@ -244,6 +244,37 @@ Describes compatibility requirements for this CSD. This must match the compatibi
 
 ## metric definitions
 
+A list of metrics for the service. See [Metrics](#metrics).
+
+**Required?**: No
+
+```json
+{
+  "metricDefinitions" : [
+    {
+      "name" : "echo_service_metric_one",
+      "label" : "Echo Service Metric One",
+      "description" : "This is the Echo Service's first metric.",
+      "numeratorUnit" : "bytes",
+      "counter" : false
+    },
+    {
+      "name" : "echo_service_metric_two",
+      "label" : "Echo Service Metric Two",
+      "description" : "This is the Echo Service's second metric.",
+      "numeratorUnit" : "echos",
+      "counter" : true
+    },
+    {
+      "name" : "echo_common_metric",
+      "label" : "Echo Service Common Metric",
+      "description" : "This is the Echo Service's common metric.",
+      "numeratorUnit" : "seconds",
+      "counter" : false
+    }
+  ]
+}
+```
 ## metric entity attribute definitions
 
 ## metric entity type definitions
