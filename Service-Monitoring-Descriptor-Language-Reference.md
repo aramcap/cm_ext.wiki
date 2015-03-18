@@ -10,81 +10,186 @@ This is the top level section that describes the service as a whole.
 ```json
 {
   "name" : "ECHO",
-  "label" : "Echo",
-  "description" : "The echo service",
   "version" : 1,
-  "runAs" : {
-    "user" : "echoservice",
-    "group" : "echoservice"
-   },
-  "maxInstances" : 1,
-  "icon" : "images/icon.png",
-  "compatibility" : {
-    "generation" : 2,
-    "cdhVersion" : {
-      "min" : 4,
-      "max" : 5
-    }
-  },
-  "parcel" : {
-    "repoUrl" : "http://mywebsite.com",
-    "requiredTags" : [ "echo" ],
-    "optionalTags" : [ "echo-plugin" ]
-  },
-  "serviceDependencies" : [
+  "metricDefinitions" : [
     {
-     "name" : "ZOOKEEPER"
-    }, 
+      "name" : "echo_service_metric_one",
+      "label" : "Echo Service Metric One",
+      "description" : "This is the Echo Service's first metric.",
+      "numeratorUnit" : "bytes",
+      "counter" : false
+    },
     {
-      "name" : "HDFS", 
-      "required" : "true"
+      "name" : "echo_service_metric_two",
+      "label" : "Echo Service Metric Two",
+      "description" : "This is the Echo Service's second metric.",
+      "numeratorUnit" : "echos",
+      "counter" : true
+    },
+    {
+      "name" : "echo_common_metric",
+      "label" : "Echo Service Common Metric",
+      "description" : "This is the Echo Service's common metric.",
+      "numeratorUnit" : "seconds",
+      "counter" : false
     }
   ],
-  "serviceInit" : {
-    "preStartSteps" : [
-      { 
-        "commandName" : "CreateHomeDirCommand"
-      }
-    ],
-    "postStartSteps" : [
-      { 
-        "commandName" : "CreateParamDirCommand", 
-        "failureAllowed" : true
-      }
-    ]
-  },
-  "stopRunner" : {
-    "relevantRoleTypes" : ["ECHO_WEBSERVER"],
-    "runner" : {
-      "program" : "scripts/control.sh",
-      "args" : ["admin", "stopAll"]
-    }, 
-    "timeout" : 180000,
-    "masterRole" : "ECHO_MASTER"
-  }, 
-  "inExpressWizard" : true,
-  "rolesWithExternalLinks" : ["ECHO_MASTER_SERVER"],
-  "hdfsDirs" : [ 
-     {   
-       "name" : "CreateUserHomeDirCommand",
-       "label" : "Create Echo User Home Dir",
-       "description" : "Creates the Echo user directory in HDFS",
-       "directoryDescription" : "Echo HDFS user directory",
-       "path" : "/user/${user}",
-       "permissions" : "0750"
-     }
-  ],
-  "commands" : [
+  "metricEntityAttributeDefinitions" : [
     {
-      "name" : "service_cmd1",
-      "label" : "Service Cmd1 Label",
-      "description" : "Service Cmd1 Help",
-      "roleName" : "ECHO_WEBSERVER",
-      "roleCommand" : "role_cmd1",
-      "runMode" : "all"
+      "name" : "echoServiceAttributeOne",
+      "label" : "Echo Service Attribute One",
+      "description" : "The Echo Service's First Entity Attribute",
+      "valueCaseSensitive": false
+    },
+    {
+      "name" : "echoServiceAttributeTwo",
+      "label" : "Echo Service Attribute Two",
+      "description" : "The Echo Service's Second Entity Attribute",
+      "valueCaseSensitive": true
     }
   ],
-  "parameters" : "..."
+  "metricEntityTypeDefinitions" : [
+    {
+      "name" : "ECHO_ENTITY_TYPE_ONE",
+      "nameForCrossEntityAggregateMetrics" : "echo_entity_type_ones",
+      "entityNameFormat" :  [
+         "serviceName",
+         "echoServiceAttributeOne"
+      ],
+      "label" : "Echo Service Entity Type One",
+      "labelPlural" : "Echo Service Entity Type Ones",
+      "description" : "The Echo Service's First Entity Type",
+      "immutableAttributeNames" : [
+         "serviceName",
+         "echoServiceAttributeOne"
+      ],
+      "mutableAttributeNames" : [
+        "echoServiceAttributeTwo"
+      ],
+      "parentMetricEntityTypeNames" : [
+         "ECHO"
+      ],
+      "metricDefinitions" : [
+        {
+          "name" : "echo_entity_type_one_metric_one",
+          "label" : "Echo Service Entity Type One Metric One",
+          "description" : "This is the Echo Service's Entity Type One's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+        },
+        {
+          "name" : "echo_entity_type_one_metric_two",
+          "label" : "Echo Service Entity Type One Metric Two",
+          "description" : "This is the Echo Service's Entity Type Two's first metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+        },
+        {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+        }
+      ]
+    },
+    {
+      "name" : "ECHO_ENTITY_TYPE_TWO",
+      "nameForCrossEntityAggregateMetrics" : "echo_entity_type_twos",
+      "entityNameFormat" :  [
+         "roleName",
+         "echoServiceAttributeOne"
+      ],
+      "label" : "Echo Service Entity Type Two",
+      "labelPlural" : "Echo Service Entity Type Twos",
+      "description" : "The Echo Service's Second Entity Type",
+      "immutableAttributeNames" : [
+         "roleName",
+         "echoServiceAttributeOne"
+      ],
+      "parentMetricEntityTypeNames" : [
+         "ECHO-ECHO_WEBSERVER",
+         "ECHO_ENTITY_TYPE_ONE"
+      ],
+      "metricDefinitions" : [
+        {
+          "name" : "echo_entity_type_two_metric_one",
+          "label" : "Echo Service Entity Type Two Metric One",
+          "description" : "This is the Echo Service's Entity Type Two's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+        },
+        {
+          "name" : "echo_entity_type_two_metric_two",
+          "label" : "Echo Service Entity Type Two Metric Two",
+          "description" : "This is the Echo Service's Entity Type Two's second metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+        },
+        {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+        }
+      ]
+    }
+  ],
+  "roles" : [
+   {
+      "name" : "ECHO_MASTER_SERVER",
+       "metricDefinitions" : [
+         {
+          "name" : "echo_master_server_metric_one",
+          "label" : "Echo Master Server Metric One",
+          "description" : "This is the Echo Service's Master Server's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+         },
+         {
+          "name" : "echo_master_server_metric_two",
+          "label" : "Echo Master Server Metric Two",
+          "description" : "This is the Echo Service's Master Server's second metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+         },
+         {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+         }
+       ]
+    },
+    {
+       "name" : "ECHO_WEBSERVER",
+       "metricDefinitions" : [
+         {
+          "name" : "echo_web_server_metric_one",
+          "label" : "Echo Web Server Metric One",
+          "description" : "This is the Echo Service's Web Server's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+         },
+         {
+          "name" : "echo_web_server_metric_two",
+          "label" : "Echo Web Server Metric Two",
+          "description" : "This is the Echo Service's Web Server's second metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+         },
+         {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+         }
+       ]
+    }
+  ]
 }
 ```
 ### name
