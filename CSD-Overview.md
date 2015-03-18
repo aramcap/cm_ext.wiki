@@ -7,7 +7,7 @@ Cloudera Manager (CM) 4.5 introduced parcels - a mechanism to distribute softwar
 ## Guiding Principles
 
 * Can be written by non-programmers using documentation and developer tooling.
-* The service descriptor language (SDL) should be declarative and not require a specialized programming language.
+* The service descriptor language (SDL) and service monitoring descriptor language (MDL) should be declarative and not require a specialized programming language.
 * In Cloudera Manager, a service backed by a CSD should look and feel like a first-party service. e.g. HDFS.
  * A baseline of functionality is provided to a CSDs for free. e.g. process level monitoring.
 * CSDs should work well with parcels but not require them.
