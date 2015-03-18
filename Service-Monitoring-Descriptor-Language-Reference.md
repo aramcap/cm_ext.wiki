@@ -2,6 +2,8 @@ The Service Monitoring Definition Descriptor Language (MDL) is used in the `serv
 
 Below is a description of each section of the MDL in more detail. There are some structures that are shared between sections. For example, the metrics under service are the same structures as the metrics under roles. Those structures will be described at the end.
 
+**Note that that the structure described here is evolving and has been annotated as @Unstable. There is no guarantee that there will be backwards support for them. This caveat will be removed in a future release.** 
+
 ##Service
 
 This is the top level section that describes the service as a whole.
