@@ -429,6 +429,74 @@ A list of additional metric entity types to define in addition to the implicitly
 
 ## Roles
 
+Monitoring definitions for the services roles. It is not required that all the service's roles be in this list.
+
+**Required?**: No
+
+```json
+{
+  "roles" : [
+   {
+      "name" : "ECHO_MASTER_SERVER",
+       "metricDefinitions" : [
+         {
+          "name" : "echo_master_server_metric_one",
+          "label" : "Echo Master Server Metric One",
+          "description" : "This is the Echo Service's Master Server's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+         },
+         {
+          "name" : "echo_master_server_metric_two",
+          "label" : "Echo Master Server Metric Two",
+          "description" : "This is the Echo Service's Master Server's second metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+         },
+         {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+         }
+       ]
+    },
+    {
+       "name" : "ECHO_WEBSERVER",
+       "metricDefinitions" : [
+         {
+          "name" : "echo_web_server_metric_one",
+          "label" : "Echo Web Server Metric One",
+          "description" : "This is the Echo Service's Web Server's first metric.",
+          "numeratorUnit" : "bytes",
+          "counter" : false
+         },
+         {
+          "name" : "echo_web_server_metric_two",
+          "label" : "Echo Web Server Metric Two",
+          "description" : "This is the Echo Service's Web Server's second metric.",
+          "numeratorUnit" : "echos",
+          "counter" : true
+         },
+         {
+          "name" : "echo_common_metric",
+          "label" : "Echo Service Common Metric",
+          "description" : "This is the Echo Service's common metric.",
+          "numeratorUnit" : "seconds",
+          "counter" : false
+         }
+       ]
+    }
+  ]
+}
+```
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name | The role name. This must match a role name in the service.sdl. | yes |
+| nameForCrossEntityAggregateMetrics | The string to use to pluralize the name of the role for cross entity aggregate metrics. See [nameForCrossEntityAggregateMetrics](#nameForCrossEntityAggregateMetricsSection). | no |
+| metricDefinitions | A list of metrics for the role. See [Metrics](#metricsSection). | no |
+
 ## <a name="nameForCrossEntityAggregateMetricsSection"/> Name For Cross Entity Aggregates
 
 The string to use to pluralize the name of the service, role or entity for cross entity aggregate metrics. For example, for a service named "DUCKY" this should be "duckies". Cross entity aggregate metric names will be composed using this to generate metrics named like 'alerts_across_duckies'. The string must be prefixed with the service name and be unique within this descriptor. If this is not specified the name will be constructed from the servicename and an "s".
