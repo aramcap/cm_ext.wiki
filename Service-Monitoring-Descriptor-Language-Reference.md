@@ -238,5 +238,10 @@ Describes compatibility requirements for this CSD. This must match the compatibi
 | generation    | An integer used to communicate compatibility between different CSDs of the same name. Compatibility is intentionally independent of CSD versions. | yes |
 | cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions.   |   no |
 
+## metric definitions
 
-## Roles
+## metric entity attribute definitions
+
+## metric entity type definitions
+
+## roles
