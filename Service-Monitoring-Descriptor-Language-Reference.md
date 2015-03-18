@@ -299,13 +299,13 @@ A list of metric entity attribute definititions that can be used in the metric e
     }
   ]
 }
+```
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | name | The name of the attribute. This name uniquely identifies this attribute and is used to reference the metric in the Cloudera Manager API and charting features. | yes |
 | label | The display name of the attribute. | yes |
 | description | The description of the attribute. | yes |
 | valueCaseSensitive | Whether to treat attribute values as case-sensitive. | yes |
-```
 
 ## metric entity type definitions
 
