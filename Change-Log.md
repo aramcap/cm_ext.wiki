@@ -4,4 +4,5 @@
 
 * [Added support for logging to gateways](Service-Descriptor-Language-Reference#logging)
 * [Added support for logback as a first-class logging type](Service-Descriptor-Language-Reference#-loggingtype)
+* [Added support for registering metrics](Service-Descriptor-Language-Reference#-metrics)
 * [Fixed documentation for "modifiable" parameter in logging descriptor](Service-Descriptor-Language-Reference#logging)
