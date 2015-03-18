@@ -443,3 +443,45 @@ The string to use to pluralize the name of the service, role or entity for cross
 
 
 ## <a name="metricsSection"/> Metrics
+
+A list of metrics that will be registered for the service, role or entity type.
+
+**Required?**: No
+
+```json
+{
+  "metricDefinitions" : [
+    {
+      "name" : "echo_service_metric_one",
+      "label" : "Echo Service Metric One",
+      "description" : "This is the Echo Service's first metric.",
+      "numeratorUnit" : "bytes",
+      "counter" : false
+    },
+    {
+      "name" : "echo_service_metric_two",
+      "label" : "Echo Service Metric Two",
+      "description" : "This is the Echo Service's second metric.",
+      "numeratorUnit" : "echos",
+      "counter" : true
+    },
+    {
+      "name" : "echo_common_metric",
+      "label" : "Echo Service Common Metric",
+      "description" : "This is the Echo Service's common metric.",
+      "numeratorUnit" : "seconds",
+      "counter" : false
+    }
+  ]
+}
+```
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name | The name of the metric. This name uniquely identifies this metric and is used to reference the metric in the Cloudera Manager API and charting features. | yes |
+| label | The display name of the metric. | yes |
+| description | The description of the metric. | yes |
+| numeratorUnit | The numerator unit for the metric. | yes |
+| denominatorUnit | The denominator unit for the metric. | no |
+| counter | Whether the metric is a counter. Counter-based metrics are treated specially within Cloudera Manager. They are in general converted to and exposed as rates. | no |
+| weightingMetricName | | no |
+| context | | no |
