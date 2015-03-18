@@ -275,7 +275,37 @@ A list of metrics for the service. See [Metrics](#metrics).
   ]
 }
 ```
+
 ## metric entity attribute definitions
+
+A list of metric entity attribute definititions that can be used in the metric entity type definitions in addition to the built in metric entity attributes.
+
+**Required?**: No
+
+```json
+{
+  "metricEntityAttributeDefinitions" : [
+    {
+      "name" : "echoServiceAttributeOne",
+      "label" : "Echo Service Attribute One",
+      "description" : "The Echo Service's First Entity Attribute",
+      "valueCaseSensitive": false
+    },
+    {
+      "name" : "echoServiceAttributeTwo",
+      "label" : "Echo Service Attribute Two",
+      "description" : "The Echo Service's Second Entity Attribute",
+      "valueCaseSensitive": true
+    }
+  ]
+}
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| name | The name of the attribute. This name uniquely identifies this attribute and is used to reference the metric in the Cloudera Manager API and charting features. | yes |
+| label | The display name of the attribute. | yes |
+| description | The description of the attribute. | yes |
+| valueCaseSensitive | Whether to treat attribute values as case-sensitive. | yes |
+```
 
 ## metric entity type definitions
 
