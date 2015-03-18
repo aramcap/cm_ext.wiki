@@ -2,9 +2,9 @@ The Service Monitoring Definition Descriptor Language (MDL) is used in the `serv
 
 Below is a description of each section of the MDL in more detail. There are some structures that are shared between sections. For example, the metrics under service are the same structures as the metrics under roles. Those structures will be described at the end.
 
-**Note that that the structure described here is evolving. There is no guarantee that there will be backwards support for them. This caveat will be removed in a future release.
+**Note that that the structure described here is evolving. There is no guarantee that there will be backwards support for them. This caveat will be removed in a future release.**
 
-Also note that this feature is not yet useful for third-party CSD developers. While it is now possible to define metrics in a CSD, it is not yet possible to publish metrics to Cloudera Manager. This functionality will be included in a future release.** 
+**Also note that this feature is not yet useful for third-party CSD developers. While it is now possible to define metrics in a CSD, it is not yet possible to publish metrics to Cloudera Manager. This functionality will be included in a future release.** 
 
 ##Service
 
