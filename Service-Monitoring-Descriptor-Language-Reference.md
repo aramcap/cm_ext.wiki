@@ -14,6 +14,7 @@ This is the top level section that describes the service as a whole.
 ```json
 {
   "name" : "ECHO",
+  "nameForCrossEntityAggregateMetrics" : "echos",
   "version" : 1,
   "metricDefinitions" : [
     {
@@ -208,6 +209,18 @@ This is the logical name of the service. This must match the name in the service
 }
 ```
 
+
+### nameForCrossEntityAggregateMetrics
+
+The string to use to pluralize the name of the service for cross entity aggregate metrics. For example, for a service named "DUCKY" this should be "duckies". Cross entity aggregate metric names will be composed using this to generate metrics named like 'alerts_across_duckies'. The string must be prefixed with the service name and be unique within this descriptor. If this is not specified the name will be constructed from the servicename and an "s".
+
+**Required?**: No
+
+```json
+{
+  "nameForCrossEntityAggregateMetrics" : "echos"
+}
+```
 
 ### version
 The version of the CSD. This must match the name in the service.sdl.
