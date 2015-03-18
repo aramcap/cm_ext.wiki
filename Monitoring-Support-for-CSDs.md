@@ -1,4 +1,7 @@
-Currently the only type of monitoring that is available to CSD services is what Cloudera Manager refers to as Baseline Monitoring.
+All CSD services automatically get what Cloudera Manager refers to as Baseline Monitoring. Additional monitoring capabilities are available [through the Service Monitoring Descriptor](Service-Monitoring-Descriptor-Language-Reference#-metrics).
+
+
+
 
 ## Baseline Monitoring
 
