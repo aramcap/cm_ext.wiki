@@ -76,7 +76,7 @@ When Cloudera Manager loads the CSDs from disk, directories take precedence over
 }
 ```
 
-* Changed in Cloudera Manager 5.4.0, added 'serviceType' and changed 'csdName' to be file/jar name
+* _Changed in Cloudera Manager 5.4.0, added 'serviceType' and changed 'csdName' to be file/jar name_
 
 ## Partial Installation (Development Mode Only)
 
