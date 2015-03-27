@@ -76,6 +76,8 @@ When Cloudera Manager loads the CSDs from disk, directories take precedence over
 }
 ```
 
+* Changed in Cloudera Manager 5.4.0, added 'serviceType' and changed 'csdName' to be file/jar name
+
 ## Partial Installation (Development Mode Only)
 
 **WARNING WARNING, DANGER DANGER: These APIs only exist to aid development of CSDs and could disappear with the next release. There is no guarantee that there will be backwards support for them. Use at own risk.** 
