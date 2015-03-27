@@ -181,8 +181,8 @@ Describes compatibility requirements for this CSD. It is further discussed in de
   "compatibility" : {
     "generation" : 2,
     "cdhVersion" : {
-      "min" : 4,
-      "max" : 5
+      "min" : "4",
+      "max" : "5"
     }
   }
 }
@@ -191,8 +191,9 @@ Describes compatibility requirements for this CSD. It is further discussed in de
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | generation    | An integer used to communicate compatibility between different CSDs of the same name. Compatibility is intentionally independent of CSD versions. | yes |
-| cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions.   |   no |
+| cdhVersion      | The range of CDH cluster versions compatible with this CSD. Defaults to all versions. min is inclusive, but max is exclusive. If only the major version is specified for max, it is interpreted as everything up to but not including the next major version. Therefore the example above means everything starting from 4.0.0 inclusive, up to but not including 6.0.0.   |   no |
 
+* _Changed in Cloudera Manager 5.4.0, support "major.minor.micro" syntax, e.g. "min" : "5.3.0"_
 
 ### parcel 
 
