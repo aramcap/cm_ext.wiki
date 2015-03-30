@@ -17,3 +17,4 @@
 * [Changed semantic of csdName](CSD-Developer-Tricks-and-Tools#using-a-csd-directory)
 * [Added CDH compatibility minor version support](Service-Descriptor-Language-Reference#compatibility)
 * [Added initType to string parameter](Service-Descriptor-Language-Reference#parameters)
+* [Added "principal" substitution variable and updated "user" substitution variable to evaluate properly in single user mode](Service-Descriptor-Language-Reference#substitutions)
