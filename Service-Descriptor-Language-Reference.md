@@ -1450,9 +1450,10 @@ The units can be one of:
 For some strings in the `service.sdl` it is necessary to add substitutions. For example, script runner arguments and environment variables are more useful if instead of passing hardcoded values we can pass in the materialized values of parameters or the host the role is running on. To facilitate this, the SDL supports ant style placeholders: `${<variable_name>}`. Possible variable names are:
 
 * any parameter available - role parameters and inherited service parameters. This is used in the form: `${<parameter_name>}` where the parameter_name is the name (not the configName) of the parameter.
-* the user - `${user}`
+* the user - `${user}`. Note that in single user mode, this evaluates to the user running all the processes in the cluster.
 * the group - `${group}`
-* the host - `${host}` if available.  
+* the host - `${host}` if available.
+* the kerberos principal - `${principal}`. This evaluates to the kerberos principal of the role in a secure cluster, otherwise has the same value as `${user}`.
 
 The value of the placeholder is generated after CM has processed the configuration hierarchy for the role and has produced a flat map of configuration keys and values. Because of this, we do not require scoping for role parameters to account for overrides or config groups. This is also a reason why we need unique parameter names throughout the SDL file.
 
