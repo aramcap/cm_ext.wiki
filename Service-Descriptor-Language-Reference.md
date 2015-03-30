@@ -819,7 +819,7 @@ Automatically generated parameters can be used like any other role parameters, c
 
 * _New in Cloudera Manager 5.2.0_
 
-### sslClient
+### <a name="sslClient" /> sslClient
 If this role acts as an SSL Client of some SSL Server, use sslClient. This will automatically generate role parameters related to SSL client configuration. Currently only the JKS format is supported.
 
 **Required?**: No
