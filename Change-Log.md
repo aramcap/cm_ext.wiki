@@ -6,7 +6,7 @@
 
 # Cloudera Manager 5.3.0
 
-* [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueIdParameters)
+* [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueidparameters)
 
 # Cloudera Manager 5.4.0
 
