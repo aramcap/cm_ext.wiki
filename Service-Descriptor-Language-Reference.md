@@ -817,6 +817,8 @@ Automatically generated parameters can be used like any other role parameters, c
 | ssl_server_keystore_password | password | Password for the JKS keystore used when this role is acting as an SSL server. | 
 | ssl_server_keystore_keypassword | password | Password that protects the private key contained in the JKS keystore used when this role is acting as an SSL server. |
 
+* _New in Cloudera Manager 5.2.0_
+
 ### sslClient
 If this role acts as an SSL Client of some SSL Server, use sslClient. This will automatically generate role parameters related to SSL client configuration. Currently only the JKS format is supported.
 
@@ -837,9 +839,13 @@ Automatically generated parameters can be used like any other role parameters, c
 | ssl_client_truststore_location | path | Path to the client truststore file used for SSL. Used when this role is acting as an SSL client. Truststore must be in JKS format. |
 | ssl_client_truststore_password | password | Password for the JKS truststore file used when {0} is acting as an SSL client. |
 
+* _New in Cloudera Manager 5.2.0_
+
 ### uniqueIdParameters
 
 Can be used to indicate which String parameters are unique identifiers for the role. If specified, Cloudera Manager will initialize the parameters to a unique value at role creation.
+
+* _New in Cloudera Manager 5.3.0_
 
 ### kerberosPrincipals
 
@@ -1105,6 +1111,8 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | includedParams | A list of all the parameters, by name, to include in the configuration file. By default all parameters are included. | no |
 | excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
+
+* _New in Cloudera Manager 5.2.0, added additionalConfigs_
 
 #### <a name="configWriterFormat" /> configFormat
 
