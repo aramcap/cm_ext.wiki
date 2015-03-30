@@ -1,3 +1,13 @@
+# Cloudera Manager 5.2.0
+
+* [Added additionalConfigs to generators](Service-Descriptor-Language-Reference#generators)
+* [Added ssl server](Service-Descriptor-Language-Reference#sslServer)
+* [Added ssl client](Service-Descriptor-Language-Reference#sslClient)
+
+# Cloudera Manager 5.3.0
+
+* [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueIdParameters)
+
 # Cloudera Manager 5.4.0
 
 * [Added support for logging to gateways](Service-Descriptor-Language-Reference#logging)
