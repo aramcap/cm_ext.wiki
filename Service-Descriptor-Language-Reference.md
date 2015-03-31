@@ -704,8 +704,10 @@ Logback example
 | modifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
 | configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
 | loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
-| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML.  | no |
+| additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML. (Not allowed for Gateway roles until CM 5.3.2) | no |
 | kerberosPrincipals | List of [Kerberos Principal Config Entries](#kerberosPrincipalConfigEntry) to add to config file. | no |
+
+* _New in Cloudera Manager 5.2.0, added additionalConfigs for any non-gateway role. Gateway support added in 5.3.2_
 
 #### <a name="loggingType" /> loggingType
 
@@ -1112,7 +1114,7 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
 
-* _New in Cloudera Manager 5.2.0, added additionalConfigs_
+* _New in Cloudera Manager 5.2.0, added additionalConfigs for any non-gateway role. Gateway support added in 5.3.2_
 
 #### <a name="configWriterFormat" /> configFormat
 
