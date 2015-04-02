@@ -12,6 +12,10 @@
 * [Added support for emitting kerberos principals in configuration files](Service-Descriptor-Language-Reference#kerberosPrincipalConfigEntry)
 * [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueidparameters)
 
+# Cloudera Manager 5.3.0
+
+* [Added ability to mark roles as JVM Based](Service-Descriptor-Language-Reference#jvmbased)
+
 # Cloudera Manager 5.4.0
 
 * [Added support for logging to gateways](Service-Descriptor-Language-Reference#logging)
