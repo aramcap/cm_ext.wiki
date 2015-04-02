@@ -1,3 +1,8 @@
+# Cloudera Manager 5.1.0
+
+* [Added password parameters](Service-Descriptor-Language-Reference#parameterTypes)
+* [Added support for sensitive parameters](Service-Descriptor-Language-Reference#parameters)
+
 # Cloudera Manager 5.2.0
 
 * [Added additionalConfigs to generators](Service-Descriptor-Language-Reference#generators)
