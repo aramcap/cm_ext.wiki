@@ -8,9 +8,8 @@
 * [Added additionalConfigs to generators](Service-Descriptor-Language-Reference#generators)
 * [Added ssl server](Service-Descriptor-Language-Reference#sslServer)
 * [Added ssl client](Service-Descriptor-Language-Reference#sslClient)
-
-# Cloudera Manager 5.3.0
-
+* [Added support for kerberos principals for roles](Service-Descriptor-Language-Reference#kerberosPrincipals)
+* [Added support for emitting kerberos principals in configuration files](Service-Descriptor-Language-Reference#kerberos-principal-config-entry)
 * [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueidparameters)
 
 # Cloudera Manager 5.4.0
