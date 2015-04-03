@@ -1304,7 +1304,7 @@ Both the service and roles have parameters defined. These parameters show up in 
 | required | True if this parameter is required to be set. By default is false. | no |
 | default | The default value of the parameter. | no |
 | configurableInWizard | True if the configuration option should be configurable in the wizard before the service is started. This should be used sparingly: only for parameters whose values cannot be known a priori and are very difficult to change after the fact. By default is false. | no |
-| sensitive | True if this parameter holds sensitive information. By default is false. | no |
+| sensitive | True if this parameter holds sensitive information. By default is false. (_New in Cloudera Manager 5.1.0_) | no |
 | type | The type of the parameter. See [parameter types](#parameterTypes). | yes |
 
 ### <a name="parameterTypes" /> type
@@ -1379,6 +1379,8 @@ A string type used for passwords so that they are masked in the Cloudera Manager
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the string needs to conform to. By default, all strings are valid.  | no |
+
+* _New in Cloudera Manager 5.1.0_
 
 **string_array**
 
