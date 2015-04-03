@@ -420,7 +420,7 @@ Whether kerberos authentication is used. A service will require kerberos authent
 * Any dependency of the service requires kerberos authentication
 * This field returns a value of "true" or "kerberos" (case-insensitive)
 
-### providesKms
+### providesKms (_Since: Cloudera Manager 5.2.0_)
 HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms.
 
 **Required?**: No
