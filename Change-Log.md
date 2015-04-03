@@ -11,6 +11,7 @@
 * [Added support for kerberos principals for roles](Service-Descriptor-Language-Reference#kerberosPrincipals)
 * [Added support for emitting kerberos principals in configuration files](Service-Descriptor-Language-Reference#kerberosPrincipalConfigEntry)
 * [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueidparameters)
+* [Added providesKms](http://github.mtv.cloudera.com/Starship/cm_ext/wiki/Service-Descriptor-Language-Reference#provideskms)
 
 # Cloudera Manager 5.3.0
 
