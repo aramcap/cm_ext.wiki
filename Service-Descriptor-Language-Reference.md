@@ -847,7 +847,7 @@ Automatically generated parameters can be used like any other role parameters, c
 
 Can be used to indicate which String parameters are unique identifiers for the role. If specified, Cloudera Manager will initialize the parameters to a unique value at role creation.
 
-* _New in Cloudera Manager 5.3.0_
+* _New in Cloudera Manager 5.2.0_
 
 ### kerberosPrincipals
 
