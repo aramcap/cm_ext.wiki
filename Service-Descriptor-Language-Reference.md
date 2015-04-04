@@ -1307,7 +1307,7 @@ Both the service and roles have parameters defined. These parameters show up in 
 | sensitive | True if this parameter holds sensitive information. By default is false. | no |
 | type | The type of the parameter. See [parameter types](#parameterTypes). | yes |
 
-* _New in Cloudera Manager 5.1.0 - added "sensitive" field_
+* _New in Cloudera Manager 5.1.0, added "sensitive" field_
 
 ### <a name="parameterTypes" /> type
 
