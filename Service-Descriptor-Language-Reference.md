@@ -1467,6 +1467,8 @@ For some strings in the `service.sdl` it is necessary to add substitutions. For 
 
 The value of the placeholder is generated after CM has processed the configuration hierarchy for the role and has produced a flat map of configuration keys and values. Because of this, we do not require scoping for role parameters to account for overrides or config groups. This is also a reason why we need unique parameter names throughout the SDL file.
 
+* _New in Cloudera Manager 5.4.0, added ${principal} placeholder_
+
 ## <a name="compatibility"/> Versioning and Compatibility
 
 It is important to separate the concept of a CSD's version and its compatibility.
