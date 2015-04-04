@@ -1242,6 +1242,8 @@ Property name to be used while emitting the principal in config file.
 
 Optional wildcard string that will be used to replace the instance part of the principal while emitting it in a config file. E.g. `hdfs/${host}@REALM` will be emitted as `hdfs/_HOST@REALM` if instance wildcard is `_HOST`.
 
+* _New in Cloudera Manager 5.2.0_
+
 ## <a name="parameterOptionality" /> Parameter Optionality
 Determines whether a particular parameter should be exposed and / or required
 * NOT_EXPOSED - do not expose this parameter
@@ -1517,3 +1519,5 @@ First part of the principal. This is a required field.
 **instance**
 
 Optional second part of the principal. If omitted, then the principal will just be `primary@REALM`. This can refer to a parameter, and in case of a role, to its host. If this is a URI, Cloudera Manager will extract the host name and use that as the instance name. 
+
+* _New in Cloudera Manager 5.2.0_
