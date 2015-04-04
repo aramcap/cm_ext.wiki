@@ -560,6 +560,8 @@ Defines if this role is Java based. By default it is set to false.
 }
 ```
 
+* _New in Cloudera Manager 5.2.0_
+
 ### <a name="roleStartRunner" /> startRunner
 The script to run that starts this role.
 
