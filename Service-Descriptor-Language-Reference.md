@@ -1273,7 +1273,7 @@ The script runner structure provides all the information needed to run a script.
 | ------------- |-----------------| ----------|
 | program   | The path to the script to run relevant to the process directory home. | yes |
 | args | A list of arguments to pass to the agent. These can have standard [substitutions](#substitutions). | no |
-| roleName | A map of environment variables set before the script is run. These can have standard [substitutions](#substitutions). | no |
+| environmentVariables | A map of environment variables set before the script is run. These can have standard [substitutions](#substitutions). | no |
 
 ### <a name="scripts-vs-binaries"/> Scripts vs. Binaries
 
