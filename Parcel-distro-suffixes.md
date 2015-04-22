@@ -11,8 +11,9 @@ If your parcel does not require any distro specific differences, you still need 
 * **sles11**: SuSE Linux Enterprise Server 11.x
 * **lucid**: Ubuntu Linux 10.04 LTS (No CDH 5.x parcel provided)
 * **precise**: Ubuntu Linux 12.04 LTS
+* **trusty**: Ubuntu Linux 14.04 LTS (Newly supported in CM 5.2. No CDH 4.x parcel provided)
 * **squeeze**: Debian 6.x (No CDH 5.x parcel provided))
-* **wheezy**: Debian 7.x (Newly supported in CM 5. No CDH 4.x parcel provided)
+* **wheezy**: Debian 7.x (Newly supported in CM 5.0. No CDH 4.x parcel provided)
 
 ## Examples:
 
