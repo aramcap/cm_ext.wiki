@@ -1367,7 +1367,7 @@ Some types may require additional keys in the parameter structure.
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
-| valid_values      | An array of valid strings.  | yes |
+| validValues      | An array of valid strings.  | yes |
 
 **string**
 
