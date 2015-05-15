@@ -1088,7 +1088,7 @@ There are three types of `configWriters`: generators, peerConfigGenerators, auxC
 
 ### Generators
 
-A generator allows the CSD author to write out all or a subset of the parameters in a file automatically. The advantage is that when a new parameter is added to the service descriptor, it will automatically be written out in the format specified. The disadvantage is that there is a limited number of supported formats: hadoop_xml and java properties format. Generated configuration might also be useful for passing a large number of parameters to the command scripts. In addition, every generator will have a safety valve that shows up in the CM configuration UI.
+A generator allows the CSD author to write out all or a subset of the parameters in a file automatically. The advantage is that when a new parameter is added to the service descriptor, it will automatically be written out in the format specified. The disadvantage is that there is a limited number of supported formats: hadoop_xml, java properties, and gflags. Generated configuration might also be useful for passing a large number of parameters to the command scripts. In addition, every generator will have a safety valve that shows up in the CM configuration UI.
 
 ```json
 {
@@ -1112,7 +1112,7 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | filename   | The configuration filename. | yes |
-| configFormat | The format of the configuration file. Enum of "hadoop_xml" or "properties". See [configFormat](#configWriterFormat). | yes |
+| configFormat | The format of the configuration file. Enum of "hadoop_xml", "properties", or "gflags". See [configFormat](#configWriterFormat). | yes |
 | includedParams | A list of all the parameters, by name, to include in the configuration file. By default all parameters are included. | no |
 | excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
@@ -1142,6 +1142,14 @@ Below are examples of the format.  If a service needs to do some complex munging
 ```properties
 fs.default.name=hdfs://nightly-1.ent.cloudera.com:8020
 hadoop.security.authentication=simple
+```
+
+**gflags**
+
+```gflags
+--enable_foo
+--num_roles=3
+--service_name=my_service
 ```
 
 ### Peer Configuration Generators
