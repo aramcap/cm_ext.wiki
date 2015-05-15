@@ -1118,6 +1118,7 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
 
 * _New in Cloudera Manager 5.2.0, added additionalConfigs for any non-gateway role. Gateway support added in 5.3.2_
+* _New in Cloudera Manager 5.5.0, added support for gflags configFormat_
 
 #### <a name="configWriterFormat" /> configFormat
 
