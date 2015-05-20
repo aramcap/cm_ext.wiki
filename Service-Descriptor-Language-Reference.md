@@ -657,6 +657,7 @@ Instructs Cloudera Manager where to look for the role log file. By specifying th
 
 _Since: Cloudera Manager 5.4.0_, it is also possible specify `logback` as the loggingType. By default, a logback.xml file is generated from user provided configuration when this logging type is chosen, with support for appending XML snippets into the generated logback configuration file.
 
+_Since: Cloudera Manager 5.5.0_, it possible to specify `glog` as the loggingType. This is intended for services that use [glog](https://github.com/google/glog) for logging. Environment variables for glog (prefixed with "GLOG\_") will be emitted into the role's environment.
 
 **Required?**: No
 
@@ -699,6 +700,18 @@ Logback example
 }
 ```
 
+glog example
+```json
+{
+  "logging" : {
+    "dir" : "/var/log/echo",
+    "filename" : "webserver.INFO",
+    "modifiable" : true,
+    "loggingType" : "glog"
+  }
+}
+```
+
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | dir   | The location on disk where the logs are written. This directory gets created automatically by the CM agent. | yes |
@@ -706,7 +719,7 @@ Logback example
 | configFilename   | The name of the configuration file. Defaults to log4j.properties (log4j) or logback.xml (logback) |  no  |
 | modifiable   | Whether the directory should be exposed in CM configuration UI for modification. Default is false.   |  no  |
 | configName   | The name of the configuration key to output when being written to a config file. Default is "log_dir".  |  no  |
-| loggingType   | Enum of "log4j", "logback" or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
+| loggingType   | Enum of "log4j", "logback", "glog", or "other". Defaults to "other". See [loggingType](#loggingType). |  no  |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j or logback files. In the case of log4j, these additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. In the case of logback, the "value" field of each of the additional configs will be added to the generated configuration XML. (Not allowed for Gateway roles until CM 5.3.2) | no |
 | kerberosPrincipals | List of [Kerberos Principal Config Entries](#kerberosPrincipalConfigEntry) to add to config file. | no |
 
@@ -731,6 +744,18 @@ Logback example
  * Max backup index size
  * Logback XML override
 * A logback.xml file is generated and deployed to the process directory. 
+
+**glog** (_Since: Cloudera Manager 5.5.0_)
+
+* Cloudera Manager auto-generates some parameters for a role. Each one will
+automatically be emitted into the environment. The parameters are listed below
+with their corresponding environment variable names in parentheses:
+ * Log directory (GLOG_log_dir)
+ * Minimum log level (GLOG_minloglevel)
+ * Maximum log level to buffer (GLOG_logbuflevel)
+ * Minimum log verbosity (GLOG_v)
+ * Maximum log size (GLOG_max_log_size)
+* When using glog-based logging, the filename field must end in ".INFO".
 
 **other** 
 * Cloudera Manager doesn't do anything special for this logging type.
