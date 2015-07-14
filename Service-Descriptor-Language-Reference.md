@@ -559,6 +559,7 @@ Defines if this role is Java based. By default it is set to false.
   "jvmBased" : false
 }
 ```
+If this is set to true, the role will automatically have configuration parameters for controlling heap dump and stacks collection.
 
 * _New in Cloudera Manager 5.3.0_
 
