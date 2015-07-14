@@ -463,7 +463,7 @@ A service can have list of role types. These role of a specific role type is ass
    "name" : "ECHO_WEBSERVER",
    "label" : "Web Server",
    "pluralLabel" : "Web Servers",
-   "JVMBased" : true,
+   "jvmBased" : true,
    "startRunner" : {
      "program" : "scripts/control.sh",
      "args" : [ "start" ],
@@ -549,14 +549,14 @@ The plural name that is user facing. Shows up in the home screen.
 }
 ```
 
-### JVMBased
+### jvmBased
 Defines if this role is Java based. By default it is set to false.
 
 **Required?**: No
 
 ```json
 {  
-  "JVMBased" : false
+  "jvmBased" : false
 }
 ```
 
