@@ -463,7 +463,6 @@ A service can have list of role types. These role of a specific role type is ass
    "name" : "ECHO_WEBSERVER",
    "label" : "Web Server",
    "pluralLabel" : "Web Servers",
-   "jvmBased" : true,
    "startRunner" : {
      "program" : "scripts/control.sh",
      "args" : [ "start" ],
@@ -548,18 +547,6 @@ The plural name that is user facing. Shows up in the home screen.
   "pluralLabel" : "Web Servers"
 }
 ```
-
-### jvmBased
-Defines if this role is Java based. By default it is set to false.
-
-**Required?**: No
-
-```json
-{  
-  "jvmBased" : false
-}
-```
-If this is set to true, the role will automatically have configuration parameters for controlling heap dump and stacks collection.
 
 * _New in Cloudera Manager 5.3.0_
 
