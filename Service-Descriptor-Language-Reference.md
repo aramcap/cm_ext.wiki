@@ -1407,6 +1407,8 @@ A string type used for passwords so that they are masked in the Cloudera Manager
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the string needs to conform to. By default, all strings are valid.  | no |
+| credentialProviderCompatible | Whether this parameter can use the Credential Provider, a Hadoop mechanism that allows for the encrypting of sensitive items in an encrypted store. This is mutually exclusive with alternateScriptParameterName. | no |
+| alternateScriptParameterName | If specified, the following things happen: 1) The "configName" of this parameter is no longer emitted 2) In its place, a parameter with the name specified by the "alternateScriptParameterName" is emitted. This parameter contains the full path to a script, and that script will echo the value of the desired password to stdout. For this functionality to be useful, your code must accept the parameter specified in "alternateScriptParameterName" as a parameter that replaces the "configName" and is known to point to the full path of a script that will print the desired password to stdout. This is mutually exclusive with credentialProviderCompatible. | no |
 
 * _New in Cloudera Manager 5.1.0_
 
