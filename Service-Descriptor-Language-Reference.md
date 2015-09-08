@@ -628,7 +628,8 @@ Provides restrictions on the number of instance of this role type should exist o
 {
   "topology" : {
     "minInstances" : "2",
-    "maxInstances" : "10"
+    "maxInstances" : "10",
+    "placementRules" : [ ]
   }
 }
 ```
@@ -637,6 +638,33 @@ Provides restrictions on the number of instance of this role type should exist o
 | ------------- |-----------------| ----------|
 | minInstances   | The minimum number of instances. Defaults to 1. | no |
 | maxInstances   | The maximum number of instances. Default is no limit.  |   no  |
+| placementRules | List of special [placementRules](#placmentRules) limiting where a role may be placed. Default is no special rules. |
+
+* _New in Cloudera Manager 5.5.0, added placementRules_
+
+### <a name="placementRules" /> placementRules
+
+Placement Rules allow special restrictions for where a role may be placed.
+
+alwaysWith
+```json
+{
+  "type" : "alwaysWith",
+  "roleType" : "PRIMARY_ROLE_NAME"
+}
+```
+When this rule is present, the current role must always be placed on the same host as wherever the role with name "PRIMARY_ROLE_NAME" is placed. The current role will no longer appear in the wizard when adding this service. Instead, one instance of this role will automatically be placed on any host that has the primary role. If the user ever assigns roles in a way that violates this placement rule, the service will have a configuration error and fail to start.
+
+neverWith
+```json
+{
+ "type" : "neverWith",
+ "roleTypes" : [ "INCOMPATIBLE_ROLE_NAME_1", "INCOMPATIBLE_ROLE_NAME_2" ]
+}
+```
+When this rule is present, the current role must never be placed on the same host as wherever the listed incompatible roles are placed. If the user ever assigns roles in a way that violates this placement rule, the service will have a configuration error and fail to start.
+
+* _Placement Rules new in Cloudera Manager 5.5.0_
 
 ### logging
 
