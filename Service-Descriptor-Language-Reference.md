@@ -638,11 +638,11 @@ Provides restrictions on the number of instance of this role type should exist o
 | ------------- |-----------------| ----------|
 | minInstances   | The minimum number of instances. Defaults to 1. | no |
 | maxInstances   | The maximum number of instances. Default is no limit.  |   no  |
-| placementRules | List of special [placementRules](#placmentRules) limiting where a role may be placed. Default is no special rules. |
+| placementRules | List of special [placementRules](#placmentrules) limiting where a role may be placed. Default is no special rules. |
 
 * _New in Cloudera Manager 5.5.0, added placementRules_
 
-### <a name="placementRules" /> placementRules
+### <a name="placementrules" /> placementRules
 
 Placement Rules allow special restrictions for where a role may be placed.
 
