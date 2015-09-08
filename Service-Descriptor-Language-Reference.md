@@ -441,7 +441,7 @@ HDFS Encryption needs to talk to a Key Management Server. If your CSD is impleme
 | roleName | Name of the role that provides the KMS interface. | Usually. Can omit if your CSD always configures a load balancer. |
 | insecureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer. |
 | secureUrl | URL of KMS when SSL is not enabled and the load balancer is not in use. | Usually. Can omit if your CSD always configures a load balancer, or if it never supports SSL. |
-| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in substitutions for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see [topology](#topology)), then this must be present. |
+| loadBalancerUrl | URL of load balancer. Must be specified when there are multiple relevant roles. Note that you can only reference service-level parameters in [substitutions](#substitutions) for loadBalancerUrl. | If your CSD can be configured with multiple roles of the relevant type (see [topology](#topology)), then this must be present. |
 
 In addition, if roleName is provided and the matching role defines a configGenerator for “core-site.xml”, then core-site.xml will automatically get everything in the core-site.xml from HDFS client configuration. If parameters registered with this configGenerator have keys that conflict with contents in HDFS core-site.xml, the values from HDFS will be overridden.
 
@@ -835,25 +835,41 @@ parameters that are specified in the service.
 ```
 
 ### <a name="sslServer" /> sslServer
-Use when this role acts as an SSL Server. This will automatically generate relevant role parameters and help CM know when SSL is relevant, such as when it should use regular or secure urls. Currently only the JKS format is supported.
+Use when this role acts as an SSL Server. This will automatically generate relevant role parameters and help CM know when SSL is relevant, such as when it should use regular or secure urls.
 
 **Required?**: No
 
+Java Keystore Format
 ```json
 {
  "sslServer" : {
    "keyIdentifier" : "echo_master",
-   "keyPasswordOptionality" : "required"
+   "enabledConfigName" : "echo.ssl.enabled",
+   "keystoreLocationConfigName" : "echo.ssl.keystore.location",
+   "keystorePasswordConfigName" : "echo.ssl.keystore.password.script",
+   "scriptBasedKeystorePassword" : true,
+   "keyPasswordOptionality" : "required",
+   "keystoreKeyPasswordConfigName" : "echo.ssl.keystore.key.password.script",
+   "scriptBasedKeystoreKeyPassword" : true
  }
 }
 ```
-
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
+| keystoreFormat | The format of the ssl server, either "jks" or "pem". If not specified, defaults to "jks". The rest of this section assumes the JKS format is configured. | no |
 | keyIdentifier | The alias / identifier for this key in the keystore | yes |
+| enabledConfigName | Config name to emit when ssl_enabled is used in a config file. If null, ssl_enabled will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_enabled}. | no |
+| keystoreLocationConfigName | Config name to emit when ssl_server_keystore_location is used in a config file. If null, ssl_server_keystore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_location}. | no |
+| keystorePasswordConfigName | Config name to emit when ssl_server_keystore_password is used in a config file. If null, ssl_server_keystore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_password}. **You must set this in order to use scriptBasedKeystorePassword.** | no |
+| scriptBasedKeystorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 | keyPasswordOptionality | Whether to expose the ssl_server_keystore_keypassword parameter, and whether it is required or optional. When not specified, no parameter is emitted for ssl_server_keystore_keypassword. See [Parameter Optionality](#parameterOptionality) |  no  |
+| keystoreKeyPasswordConfigName | Config name to emit when ssl_server_keystore_keypassword is used in a config file. If null, ssl_server_keystore_keypassword will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}. **You must set this in order to use scriptBasedKeystoreKeyPassword.** | no |
+| scriptBasedKeystoreKeyPassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystoreKeyPasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 
-Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables.
+* _New in Cloudera Manager 5.2.0, initial SSL Server support_
+* _New in Cloudera Manager 5.5.0, format type, custom config names, and script-based passwords for generated parameters_
+
+Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables. If using script-based passwords, then these parameters are commonly emitted directly into a config file.
 
 | Parameter name | Type | Description |
 | -------------- | ---- |-------------|
@@ -862,20 +878,61 @@ Automatically generated parameters can be used like any other role parameters, c
 | ssl_server_keystore_password | password | Password for the JKS keystore used when this role is acting as an SSL server. | 
 | ssl_server_keystore_keypassword | password | Password that protects the private key contained in the JKS keystore used when this role is acting as an SSL server. |
 
-* _New in Cloudera Manager 5.2.0_
+Pem Certificate Format
+```
+{
+ "sslServer" : {
+   "keystoreFormat" : "pem",
+   "enabledConfigName" : "echo.ssl.enabled",
+   "keystoreLocationConfigName" : "echo.ssl.keystore.location",
+   "keystorePasswordConfigName" : "echo.ssl.keystore.password.script",
+   "scriptBasedKeystorePassword" : true
+ }
+}
+```
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| keystoreFormat | The format of the ssl server, either "jks" or "pem". If not specified, defaults to "jks". The rest of this section assumes this was configured to "pem" | no (yes for PEM format) |
+| enabledConfigName | Config name to emit when ssl_enabled is used in a config file. If null, ssl_enabled will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_enabled}. | no |
+| keystoreLocationConfigName | Config name to emit when ssl_server_keystore_location is used in a config file. If null, ssl_server_keystore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_location}. | no |
+| keystorePasswordConfigName | Config name to emit when ssl_server_keystore_password is used in a config file. If null, ssl_server_keystore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_password}. **You must set this in order to use scriptBasedKeystorePassword.** | no |
+| scriptBasedKeystorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
+
+* _New in Cloudera Manager 5.5.0, PEM format SSL Server support_
+
+Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables. If using script-based passwords, then these parameters are commonly emitted directly into a config file.
+
+| Parameter name | Type | Description |
+| -------------- | ---- |-------------|
+| ssl_enabled | boolean | Enable SSL Requests to this role. |
+| ssl_server_keystore_location | path | Path to the certificate file containing the server certificate and private key used for SSL. Used when this role is acting as an SSL server. Certificate must be in PEM format. |
+| ssl_server_keystore_password | password | Password for the PEM certificate file used when this role is acting as an SSL server. | 
+| ssl_server_keystore_keypassword | password | Password that protects the private key contained in the PEM certificate file used when this role is acting as an SSL server. |
 
 ### <a name="sslClient" /> sslClient
-If this role acts as an SSL Client of some SSL Server, use sslClient. This will automatically generate role parameters related to SSL client configuration. Currently only the JKS format is supported.
+If this role acts as an SSL Client of some SSL Server, use sslClient. This will automatically generate role parameters related to SSL client configuration.
 
 **Required?**: No
 ```json
 
 {
-  "sslClient" : {}
+  "sslClient" : {
+    "truststoreLocationConfigName" : "echo.ssl.truststore.location",
+    "truststorePasswordConfigName" : "echo.ssl.truststore.password.script",
+    "scriptBasedTruststorePassword" : true 
+  }
 }
 ```
 
-sslClient currently has no attributes.
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| truststoreFormat | The format of the ssl truststore, either "jks" or "pem". If not specified, defaults to "jks". | no |
+| truststoreLocationConfigName | Config name to emit when ssl_client_truststore_location is used in a config file. If null, ssl_client_truststore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_client_truststore_location}. | no |
+| truststorePasswordConfigName | Config name to emit when ssl_client_truststore_password is used in a config file. If null, ssl_client_truststore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_client_truststore_password}. **You must set this in order to use scriptBasedTruststorePassword.** | no |
+| scriptBasedTruststorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_client_truststore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires truststorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_client_truststore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
+
+* _New in Cloudera Manager 5.2.0, basic SSL Client support_
+* _New in Cloudera Manager 5.5.0, PEM format SSL Client support, custom config names, and script-based truststore password_
 
 Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables.
 
@@ -883,8 +940,7 @@ Automatically generated parameters can be used like any other role parameters, c
 | -------------- | ---- |-------------|
 | ssl_client_truststore_location | path | Path to the client truststore file used for SSL. Used when this role is acting as an SSL client. Truststore must be in JKS format. |
 | ssl_client_truststore_password | password | Password for the JKS truststore file used when {0} is acting as an SSL client. |
-
-* _New in Cloudera Manager 5.2.0_
+If using PEM format, then the descriptions will mention the PEM format instead of JKS.
 
 ### uniqueIdParameters
 
@@ -1435,10 +1491,11 @@ A string type used for passwords so that they are masked in the Cloudera Manager
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the string needs to conform to. By default, all strings are valid.  | no |
-| credentialProviderCompatible | Whether this parameter can use the Credential Provider, a Hadoop mechanism that allows for the encrypting of sensitive items in an encrypted store. This is mutually exclusive with alternateScriptParameterName. | no |
-| alternateScriptParameterName | If specified, the following things happen: 1) The "configName" of this parameter is no longer emitted 2) In its place, a parameter with the name specified by the "alternateScriptParameterName" is emitted. This parameter contains the full path to a script, and that script will echo the value of the desired password to stdout. For this functionality to be useful, your code must accept the parameter specified in "alternateScriptParameterName" as a parameter that replaces the "configName" and is known to point to the full path of a script that will print the desired password to stdout. This is mutually exclusive with credentialProviderCompatible. | no |
+| credentialProviderCompatible | Whether this parameter can use the Credential Provider, a Hadoop mechanism that allows for the encrypting of sensitive items in an encrypted store. This is mutually exclusive with alternateScriptParameterName. Has no effect on [substitutions](#substitutions) like ${parameter_name}, which will always get the raw password. | no |
+| alternateScriptParameterName | If specified, the following things happen: 1) The "configName" of this parameter is no longer emitted 2) In its place, a parameter with the name specified by the "alternateScriptParameterName" is emitted. This parameter contains the full path to a script, and that script will echo the value of the desired password to stdout. For this functionality to be useful, your code must accept the parameter specified in "alternateScriptParameterName" as a parameter that replaces the "configName" and is known to point to the full path of a script that will print the desired password to stdout. This is mutually exclusive with credentialProviderCompatible. Has no effect on [substitutions](#substitutions) like ${parameter_name}, which will always get the raw password. | no |
 
 * _New in Cloudera Manager 5.1.0_
+* _New in Cloudera Manager 5.5.0, added credentialProviderCompatible and alternateScriptParameterName_
 
 **string_array**
 
