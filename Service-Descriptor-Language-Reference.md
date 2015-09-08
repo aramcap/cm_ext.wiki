@@ -839,7 +839,7 @@ Use when this role acts as an SSL Server. This will automatically generate relev
 
 **Required?**: No
 
-Java Keystore Format
+**Java Keystore Format (JKS)**
 ```json
 {
  "sslServer" : {
@@ -878,7 +878,7 @@ Automatically generated parameters can be used like any other role parameters, c
 | ssl_server_keystore_password | password | Password for the JKS keystore used when this role is acting as an SSL server. | 
 | ssl_server_keystore_keypassword | password | Password that protects the private key contained in the JKS keystore used when this role is acting as an SSL server. |
 
-Pem Certificate Format
+**PEM Certificate Format**
 ```
 {
  "sslServer" : {
@@ -905,16 +905,16 @@ Automatically generated parameters can be used like any other role parameters, c
 | Parameter name | Type | Description |
 | -------------- | ---- |-------------|
 | ssl_enabled | boolean | Enable SSL Requests to this role. |
-| ssl_server_keystore_location | path | Path to the certificate file containing the server certificate and private key used for SSL. Used when this role is acting as an SSL server. Certificate must be in PEM format. |
-| ssl_server_keystore_password | password | Password for the PEM certificate file used when this role is acting as an SSL server. | 
-| ssl_server_keystore_keypassword | password | Password that protects the private key contained in the PEM certificate file used when this role is acting as an SSL server. |
+| ssl_server_keystore_location | path | The path to the TLS/SSL file containing the server certificate and private key used for TLS/SSL. Used when {0} is acting as a TLS/SSL server. The certificate file must be in PEM format. This file can be created by concatenating the certificate.pem file with the private key.pem file. |
+| ssl_server_keystore_password | password | The password for the private key in the {0} TLS/SSL Server Certificate and Private Key file.  If left blank, this indicates that the private key is not protected by a password. |
 
 ### <a name="sslClient" /> sslClient
 If this role acts as an SSL Client of some SSL Server, use sslClient. This will automatically generate role parameters related to SSL client configuration.
 
 **Required?**: No
-```json
 
+**Java Truststore Format (JKS)**
+```json
 {
   "sslClient" : {
     "truststoreLocationConfigName" : "echo.ssl.truststore.location",
@@ -932,15 +932,37 @@ If this role acts as an SSL Client of some SSL Server, use sslClient. This will 
 | scriptBasedTruststorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_client_truststore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires truststorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_client_truststore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 
 * _New in Cloudera Manager 5.2.0, basic SSL Client support_
-* _New in Cloudera Manager 5.5.0, PEM format SSL Client support, custom config names, and script-based truststore password_
+* _New in Cloudera Manager 5.5.0, custom config names and script-based truststore password_
 
-Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables.
+Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables. If using script-based passwords, then these parameters are commonly emitted directly into a config file.
 
 | Parameter name | Type | Description |
 | -------------- | ---- |-------------|
 | ssl_client_truststore_location | path | Path to the client truststore file used for SSL. Used when this role is acting as an SSL client. Truststore must be in JKS format. |
 | ssl_client_truststore_password | password | Password for the JKS truststore file used when {0} is acting as an SSL client. |
-If using PEM format, then the descriptions will mention the PEM format instead of JKS.
+
+**PEM Certificate(s) format**
+```
+{
+  "sslClient" : {
+    "truststoreFormat" : "pem",
+    "truststoreLocationConfigName" : "echo.ssl.truststore.location"
+  }
+}
+```
+
+| Key           | Description     | Required? |
+| ------------- |-----------------| ----------|
+| truststoreFormat | The format of the ssl truststore, either "jks" or "pem". If not specified, defaults to "jks". The rest of this section assumes "pem" was configured. | no (yes for PEM format)|
+| truststoreLocationConfigName | Config name to emit when ssl_client_truststore_location is used in a config file. If null, ssl_client_truststore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_client_truststore_location}. | no |
+
+* _New in Cloudera Manager 5.5.0, PEM format for sslClient_
+
+Automatically generated parameters can be used like any other role parameters, commonly as [substitutions](#substitutions) in config files via additionalConfigs or in environment variables. If using script-based passwords, then these parameters are commonly emitted directly into a config file.
+
+| Parameter name | Type | Description |
+| -------------- | ---- |-------------|
+| ssl_client_truststore_location | path | The location on disk of the trust store, in .pem format, used to confirm the authenticity of TLS/SSL servers that {0} might connect to. This is used when {0} is the client in a TLS/SSL connection. This trust store must contain the certificate(s) used to sign the service(s) being connected to. If this parameter is not provided, the default list of well-known certificate authorities is used instead. |
 
 ### uniqueIdParameters
 
