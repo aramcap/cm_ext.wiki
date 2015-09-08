@@ -30,4 +30,6 @@
 
 # Cloudera Manager 5.5.0
 
+* [Added support for encrypting passwords through Hadoop credentials or alt scripts](Service-Descriptor-Language-Reference#-type)
 * [Added support for placementRules](Service-Descriptor-Language-Reference#placementrules)
+* [Added support for PEM format, custom config names, and script-based passwords to sslServer](Service-Descriptor-Language-Reference#-sslServer) and [sslClient](Service-Descriptor-Language-Reference#-sslClient)
