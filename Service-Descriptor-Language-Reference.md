@@ -642,7 +642,7 @@ Provides restrictions on the number of instance of this role type should exist o
 
 * _New in Cloudera Manager 5.5.0, added placementRules_
 
-### <a name="placementrules" /> placementRules
+### placementRules
 
 Placement Rules allow special restrictions for where a role may be placed.
 
