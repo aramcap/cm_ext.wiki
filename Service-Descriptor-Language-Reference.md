@@ -847,10 +847,10 @@ Use when this role acts as an SSL Server. This will automatically generate relev
    "enabledConfigName" : "echo.ssl.enabled",
    "keystoreLocationConfigName" : "echo.ssl.keystore.location",
    "keystorePasswordConfigName" : "echo.ssl.keystore.password.script",
-   "scriptBasedKeystorePassword" : true,
+   "keystorePasswordScriptBased" : true,
    "keyPasswordOptionality" : "required",
    "keystoreKeyPasswordConfigName" : "echo.ssl.keystore.key.password.script",
-   "scriptBasedKeystoreKeyPassword" : true
+   "keystoreKeyPasswordScriptBased" : true
  }
 }
 ```
@@ -860,11 +860,11 @@ Use when this role acts as an SSL Server. This will automatically generate relev
 | keyIdentifier | The alias / identifier for this key in the keystore | yes |
 | enabledConfigName | Config name to emit when ssl_enabled is used in a config file. If null, ssl_enabled will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_enabled}. | no |
 | keystoreLocationConfigName | Config name to emit when ssl_server_keystore_location is used in a config file. If null, ssl_server_keystore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_location}. | no |
-| keystorePasswordConfigName | Config name to emit when ssl_server_keystore_password is used in a config file. If null, ssl_server_keystore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_password}. **You must set this in order to use scriptBasedKeystorePassword.** | no |
-| scriptBasedKeystorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
+| keystorePasswordConfigName | Config name to emit when ssl_server_keystore_password is used in a config file. If null, ssl_server_keystore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_password}. **You must set this in order to use keystorePasswordScriptBased.** | no |
+| keystorePasswordScriptBased | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 | keyPasswordOptionality | Whether to expose the ssl_server_keystore_keypassword parameter, and whether it is required or optional. When not specified, no parameter is emitted for ssl_server_keystore_keypassword. See [Parameter Optionality](#parameterOptionality) |  no  |
-| keystoreKeyPasswordConfigName | Config name to emit when ssl_server_keystore_keypassword is used in a config file. If null, ssl_server_keystore_keypassword will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}. **You must set this in order to use scriptBasedKeystoreKeyPassword.** | no |
-| scriptBasedKeystoreKeyPassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystoreKeyPasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
+| keystoreKeyPasswordConfigName | Config name to emit when ssl_server_keystore_keypassword is used in a config file. If null, ssl_server_keystore_keypassword will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}. **You must set this in order to use keystoreKeyPasswordScriptBased.** | no |
+| keystoreKeyPasswordScriptBased | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystoreKeyPasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_keypassword}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 
 * _New in Cloudera Manager 5.2.0, initial SSL Server support_
 * _New in Cloudera Manager 5.5.0, format type, custom config names, and script-based passwords for generated parameters_
@@ -886,7 +886,7 @@ Automatically generated parameters can be used like any other role parameters, c
    "enabledConfigName" : "echo.ssl.enabled",
    "keystoreLocationConfigName" : "echo.ssl.keystore.location",
    "keystorePasswordConfigName" : "echo.ssl.keystore.password.script",
-   "scriptBasedKeystorePassword" : true
+   "keystorePasswordScriptBased" : true
  }
 }
 ```
@@ -895,8 +895,8 @@ Automatically generated parameters can be used like any other role parameters, c
 | keystoreFormat | The format of the ssl server, either "jks" or "pem". If not specified, defaults to "jks". The rest of this section assumes this was configured to "pem" | no (yes for PEM format) |
 | enabledConfigName | Config name to emit when ssl_enabled is used in a config file. If null, ssl_enabled will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_enabled}. | no |
 | keystoreLocationConfigName | Config name to emit when ssl_server_keystore_location is used in a config file. If null, ssl_server_keystore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_location}. | no |
-| keystorePasswordConfigName | Config name to emit when ssl_server_keystore_password is used in a config file. If null, ssl_server_keystore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_password}. **You must set this in order to use scriptBasedKeystorePassword.** | no |
-| scriptBasedKeystorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
+| keystorePasswordConfigName | Config name to emit when ssl_server_keystore_password is used in a config file. If null, ssl_server_keystore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_server_keystore_password}. **You must set this in order to use keystorePasswordScriptBased.** | no |
+| keystorePasswordScriptBased | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_server_keystore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires keystorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_server_keystore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 
 * _New in Cloudera Manager 5.5.0, PEM format SSL Server support_
 
@@ -919,7 +919,7 @@ If this role acts as an SSL Client of some SSL Server, use sslClient. This will 
   "sslClient" : {
     "truststoreLocationConfigName" : "echo.ssl.truststore.location",
     "truststorePasswordConfigName" : "echo.ssl.truststore.password.script",
-    "scriptBasedTruststorePassword" : true 
+    "truststorePasswordScriptBased" : true 
   }
 }
 ```
@@ -928,8 +928,8 @@ If this role acts as an SSL Client of some SSL Server, use sslClient. This will 
 | ------------- |-----------------| ----------|
 | truststoreFormat | The format of the ssl truststore, either "jks" or "pem". If not specified, defaults to "jks". | no |
 | truststoreLocationConfigName | Config name to emit when ssl_client_truststore_location is used in a config file. If null, ssl_client_truststore_location will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_client_truststore_location}. | no |
-| truststorePasswordConfigName | Config name to emit when ssl_client_truststore_password is used in a config file. If null, ssl_client_truststore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_client_truststore_password}. **You must set this in order to use scriptBasedTruststorePassword.** | no |
-| scriptBasedTruststorePassword | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_client_truststore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires truststorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_client_truststore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
+| truststorePasswordConfigName | Config name to emit when ssl_client_truststore_password is used in a config file. If null, ssl_client_truststore_password will not be emitted into config files, and can only be used in [substitutions](#substitutions) like ${ssl_client_truststore_password}. **You must set this in order to use truststorePasswordScriptBased.** | no |
+| truststorePasswordScriptBased | Defaults to false. If true, the following things happen when used in a configFile (not through [substitutions](#substitutions) like ${ssl_client_truststore_password}): 1) The regular password for the keystore is no longer emitted. 2) In its place, CM will emit the full path to a script, and that script will echo the value of this desired password to stdout. Requires truststorePasswordConfigName to be set. Has no effect on [substitutions](#substitutions) like ${ssl_client_truststore_password}. For this functionality to be useful, your code must run the script in the parameter to get the real password. | no |
 
 * _New in Cloudera Manager 5.2.0, basic SSL Client support_
 * _New in Cloudera Manager 5.5.0, custom config names and script-based truststore password_
