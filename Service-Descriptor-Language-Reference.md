@@ -1528,7 +1528,7 @@ Some types may require additional keys in the parameter structure.
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the string needs to conform to. By default, all strings are valid.  | no |
-| initType | An Enum of "random_base64". Initializes the parameter on creation of the owning entity. | no |
+| initType | An Enum of "randomBase64". Initializes the parameter on creation of the owning entity. | no |
 
 * _New in Cloudera Manager 5.4.0, added initType_
 
