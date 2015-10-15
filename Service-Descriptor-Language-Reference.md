@@ -1239,6 +1239,7 @@ A generator allows the CSD author to write out all or a subset of the parameters
   "generators" : [
     {
       "filename" : "sample_xml_file.xml",
+      "refreshable" : false,
       "configFormat" : "hadoop_xml",
       "excludedParams" : ["service_var1", "role_var3"],
       "includedParams" : ["service_var1", "role_var3"],
@@ -1256,13 +1257,14 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | filename   | The configuration filename. | yes |
+| refreshable | Whether this file can be "refreshed", which means it can be replaced without stopping the role. No control script is run during this refresh. In order for this to be useful, the underlying role must be able to re-read the file automatically. Defaults to false. | no |
 | configFormat | The format of the configuration file. Enum of "hadoop_xml", "properties", or "gflags". See [configFormat](#configWriterFormat). | yes |
 | includedParams | A list of all the parameters, by name, to include in the configuration file. By default all parameters are included. | no |
 | excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
 
 * _New in Cloudera Manager 5.2.0, added additionalConfigs for any non-gateway role. Gateway support added in 5.3.2_
-* _New in Cloudera Manager 5.5.0, added support for gflags configFormat_
+* _New in Cloudera Manager 5.5.0, added refreshable and support for gflags configFormat_
 
 #### <a name="configWriterFormat" /> configFormat
 
@@ -1307,6 +1309,7 @@ generated is a java properties file of the following format: `<hostname>:<parame
   "peerConfigGenerators" : [
     {
       "filename" : "hostlist.properties",
+      "refreshable" : false,
       "params" : ["dataNodeDataDir", "webPortAddress"],
       "roleName" : "ECHO_MASTER_SERVER"
      }
@@ -1317,8 +1320,11 @@ generated is a java properties file of the following format: `<hostname>:<parame
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | filename   | The configuration filename. | yes |
+| refreshable | Whether this file can be "refreshed", which means it can be replaced without stopping the role. No control script is run during this refresh. In order for this to be useful, the underlying role must be able to re-read the file automatically. Defaults to false. | no |
 | params | A list of parameters to include for each hostname. | yes |
 | roleName | If specified, instead of using current role type, it uses the role type specified by roleName. This allows for example, a Datanode to get parameters from a Namenode. Only role types defined within the service can be used here. For example, the HDFS service cannot reference the Regionserver role type. By default, the current role is used. | no |
+
+* _New in Cloudera Manager 5.5.0, added refreshable_
 
 Example of `hostlist.properties`
 ```properties
