@@ -34,4 +34,4 @@
 * [Added support for placementRules](Service-Descriptor-Language-Reference#placementrules)
 * [Added support for PEM format, custom config names, and script-based passwords to sslServer](Service-Descriptor-Language-Reference#-sslserver) and [sslClient](Service-Descriptor-Language-Reference#-sslclient). All auto-generated SSL parameters are now configurable in an Add Service wizard.
 * [Added support for glog logging](Service-Descriptor-Language-Reference#logging)
-* [Added support for gflags config files](Service-Descriptor-Language-Reference#generators)
+* [Added support for refreshable and gflags config files](Service-Descriptor-Language-Reference#generators)
