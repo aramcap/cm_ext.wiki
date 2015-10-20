@@ -1362,7 +1362,7 @@ The benefit, is that a safety valve will show up in Cloudera Manager for the `co
 
 ***
 ## <a name="csdConfigEntryType"/> CsdConfigEntryType
-The type of [ConfigEntry](#configEntry). The possible values are -
+The type of [ConfigEntry](#configEntry). The possible values are - |
 **simple**
 
 In this case, config value is evaluated using standard [substitutions](#substitutions).
@@ -1370,6 +1370,8 @@ In this case, config value is evaluated using standard [substitutions](#substitu
 **auth_to_local**
 
 In this case, config value is computed by using Auth-to-Local rules configuration properties of the DFS service that is a dependency/dependent of the service. Value field is ignored in this case.
+
+* _New in Cloudera Manager 5.5.0_
 
 ## <a name="configEntry" /> ConfigEntry
 A ConfigEntry describes custom entries in a config file. Both key and value support standard [substitutions](#substitutions).
@@ -1392,6 +1394,7 @@ Value to be emitted in the config file for the given property. This field is ign
 **type**
 
 [Type](#csdConfigEntryType) of the config entry. Default is `simple` if none is specified.
+* _`type` is new in Cloudera Manager 5.5.0_
  
 ## <a name="kerberosPrincipalConfigEntry" /> Kerberos Principal Config Entry
 Kerberos principal config entry describes an entry in config file referencing a kerberos principal.
