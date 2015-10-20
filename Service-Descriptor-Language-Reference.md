@@ -1359,8 +1359,18 @@ The benefit, is that a safety valve will show up in Cloudera Manager for the `co
 | ------------- |-----------------| ----------|
 | filename   | The configuration filename. | yes |
 | sourceFilename | The configuration file to copy over to `filename`. By default, if there is no sourceFilename specified, an empty file is created. The contents of the safety valves will be appended to the configuration file. | no |
+
 ***
 ## <a name="csdConfigEntryType"/> CsdConfigEntryType
+The type of [ConfigEntry](#configEntry). The possible values are -
+**simple**
+
+In this case, config value is evaluated using standard [substitutions](#substitutions).
+
+**auth_to_local**
+
+In this case, config value is computed by using Auth-to-Local rules configuration properties of the DFS service that is a dependency/dependent of the service. Value field is ignored in this case.
+
 ## <a name="configEntry" /> ConfigEntry
 A ConfigEntry describes custom entries in a config file. Both key and value support standard [substitutions](#substitutions).
 
@@ -1377,11 +1387,11 @@ Property name to be used in the config file.
 
 **value**
 
-Value to be emitted in the config file for the given property. 
+Value to be emitted in the config file for the given property. This field is ignored if `type` is `auth_to_local`.
 
 **type**
 
-[Type](#csdConfigEntryType) of the config entry.
+[Type](#csdConfigEntryType) of the config entry. Default is `simple` if none is specified.
  
 ## <a name="kerberosPrincipalConfigEntry" /> Kerberos Principal Config Entry
 Kerberos principal config entry describes an entry in config file referencing a kerberos principal.
