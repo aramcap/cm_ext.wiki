@@ -1360,7 +1360,7 @@ The benefit, is that a safety valve will show up in Cloudera Manager for the `co
 | filename   | The configuration filename. | yes |
 | sourceFilename | The configuration file to copy over to `filename`. By default, if there is no sourceFilename specified, an empty file is created. The contents of the safety valves will be appended to the configuration file. | no |
 ***
-## <a name="configEntryType"/> CsdConfigEntryType
+## <a name="csdConfigEntryType"/> CsdConfigEntryType
 ## <a name="configEntry" /> ConfigEntry
 A ConfigEntry describes custom entries in a config file. Both key and value support standard [substitutions](#substitutions).
 
