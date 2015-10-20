@@ -1362,7 +1362,8 @@ The benefit, is that a safety valve will show up in Cloudera Manager for the `co
 
 ***
 ## <a name="csdConfigEntryType"/> CsdConfigEntryType
-The type of [ConfigEntry](#configEntry). The possible values are - |
+The type of [ConfigEntry](#configEntry). The possible values are -
+
 **simple**
 
 In this case, config value is evaluated using standard [substitutions](#substitutions).
@@ -1394,6 +1395,9 @@ Value to be emitted in the config file for the given property. This field is ign
 **type**
 
 [Type](#csdConfigEntryType) of the config entry. Default is `simple` if none is specified.
+
+*Required?*: No
+
 * _`type` is new in Cloudera Manager 5.5.0_
  
 ## <a name="kerberosPrincipalConfigEntry" /> Kerberos Principal Config Entry
