@@ -449,6 +449,10 @@ Note that SSL enablement is determined by [sslServer](#sslServer) for the releva
 
 The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS that HDFS can use for encryption.
 
+### rollingRestart (_Since: Cloudera Manager 5.5.0_)
+
+If service supports rolling restart, the steps can be specified using this. See [Rolling Restart](#rollingRestart) for more details.
+
 ***
 
 ## Roles
@@ -1717,3 +1721,6 @@ First part of the principal. This is a required field.
 Optional second part of the principal. If omitted, then the principal will just be `primary@REALM`. This can refer to a parameter, and in case of a role, to its host. If this is a URI, Cloudera Manager will extract the host name and use that as the instance name. 
 
 * _New in Cloudera Manager 5.2.0_
+
+## <a name="rollingRestart"/> RollingRestart
+* _New in Cloudera Manager 5.5.0_
