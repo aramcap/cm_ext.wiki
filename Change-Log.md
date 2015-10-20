@@ -11,7 +11,7 @@
 * [Added support for kerberos principals for roles](Service-Descriptor-Language-Reference#kerberosPrincipals)
 * [Added support for emitting kerberos principals in configuration files](Service-Descriptor-Language-Reference#kerberosPrincipalConfigEntry)
 * [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueidparameters)
-* [Added providesKms](http://github.mtv.cloudera.com/Starship/cm_ext/wiki/Service-Descriptor-Language-Reference#provideskms)
+* [Added providesKms](Service-Descriptor-Language-Reference#provideskms)
 
 # Cloudera Manager 5.3.0
 
@@ -35,3 +35,4 @@
 * [Added support for PEM format, custom config names, and script-based passwords to sslServer](Service-Descriptor-Language-Reference#-sslserver) and [sslClient](Service-Descriptor-Language-Reference#-sslclient). All auto-generated SSL parameters are now configurable in an Add Service wizard.
 * [Added support for glog logging](Service-Descriptor-Language-Reference#logging)
 * [Added support for refreshable and gflags config files](Service-Descriptor-Language-Reference#generators)
+* [Added CsdConfigEntryType](Service-Descriptor-Language-Reference#csdConfigEntryType). This can be used to add Kerberos Auth-to-Local Rules.
