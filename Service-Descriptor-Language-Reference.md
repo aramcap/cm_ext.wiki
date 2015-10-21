@@ -1747,8 +1747,16 @@ Both non-worker and worker steps descriptors have the following sections -
 
 **roleName**
 
+Role for which the steps are applied during rolling restart.
+
 **bringDownCommands**
 
+List of commands to run while bringing the role down during rolling restart. If "Stop" is specified as one of the commands, the regular role stop command is called. If this is not provided, role is simply stopped to bring it down.
+
 **bringUpCommands**
+
+List of commands to run while bringing the role up during rolling restart. If "Start" is specified as one of the commands, the regular role start command is called. If this is not provided, role is simply started to bring it up.
+
+*Note:* The commands used for non-worker roles must be role level commands and the commands used for worker roles must be service level commands.
 
 * _New in Cloudera Manager 5.5.0_
