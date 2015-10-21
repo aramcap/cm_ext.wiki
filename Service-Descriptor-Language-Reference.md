@@ -1740,4 +1740,15 @@ Optional second part of the principal. If omitted, then the principal will just 
 * _New in Cloudera Manager 5.2.0_
 
 ## <a name="rollingRestart"/> RollingRestart
+
+Specifies the workflow to rolling restart a service. If a service supports rolling restart, this workflow must restart every daemon role within the service. So all roles of the service must be specified in either worker or non-worker steps. Roles can be restarted either one-by-one if they are non-worker roles, or in batches if they are worker roles.
+
+Both non-worker and worker steps descriptors have the following sections -
+
+**roleName**
+
+**bringDownCommands**
+
+**bringUpCommands**
+
 * _New in Cloudera Manager 5.5.0_
