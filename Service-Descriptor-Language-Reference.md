@@ -459,11 +459,11 @@ If service supports rolling restart, the steps can be specified using this. See 
     "nonWorkerSteps" : [{
       "roleName" : "NON_WORKER_ROLE",
       "bringDownCommands" : [ "Stop" ],
-      "bringUpCommands" : [ "Start", "role_cmd2" ]
+      "bringUpCommands" : [ "Start", "role_cmd" ]
     }],
     "workerSteps" : {
-      "roleName" : "ECHO_WEBSERVER",
-      "bringDownCommands" : [ "service_cmd1", "Stop" ],
+      "roleName" : "WORKER_ROLE",
+      "bringDownCommands" : [ "service_cmd", "Stop" ],
       "bringUpCommands" : [ "Start" ]
     }
   }
