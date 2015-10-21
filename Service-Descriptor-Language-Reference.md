@@ -453,6 +453,23 @@ The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS th
 
 If service supports rolling restart, the steps can be specified using this. See [Rolling Restart](#rollingRestart) for more details.
 
+```json
+{
+  "rollingRestart" : {
+    "nonWorkerSteps" : [{
+      "roleName" : "NON_WORKER_ROLE",
+      "bringDownCommands" : [ "Stop" ],
+      "bringUpCommands" : [ "Start", "role_cmd2" ]
+    }],
+    "workerSteps" : {
+      "roleName" : "ECHO_WEBSERVER",
+      "bringDownCommands" : [ "service_cmd1", "Stop" ],
+      "bringUpCommands" : [ "Start" ]
+    }
+  }
+}
+```
+
 ***
 
 ## Roles
