@@ -1590,7 +1590,7 @@ Some types may require additional keys in the parameter structure.
 
 **password**
 
-A string type used for passwords so that they are masked in the Cloudera Manager UI. This type is considered sensitive by default.
+A string type used for passwords so that they are masked upon entry in the Cloudera Manager UI. This type is considered sensitive by default. Note that this does not prevent the password from being displayed in the "Process" UI, the "Config diff" UI, or on disk on the host where the service is running. In order to encrypt the passwords in those locations, please see "credentialProviderCompatible" or "alternateScriptParameterName" below.
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
