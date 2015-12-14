@@ -113,6 +113,8 @@ See [here](Service-Parcel tags recognised by Cloudera Manager) for the list of t
 
 If the tag list is empty or a '*' entry is provided, then the parcel will affect all processes for all services. Do not do this without good reason, as Cloudera Manager will consider the parcel to be in-use as long as any process is using it, preventing it from being removed from the cluster; this can cause hassles for users if the processes don't really need the parcel.
 
+In the rare event that you have no services or processes contributed by your parcel, its reasonable to use a arbitrary placeholder tag, that seems reasonably titled for your parcel. Please avoid tags from service handlers built into Cloudera Manager, as detailed above.
+
 ### Scripts
 
 Currently, there is only one script that can be specified and used by Cloudera Manager, although that may change in the future.
