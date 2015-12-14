@@ -4,6 +4,10 @@ The parcel defines script is the key component that allows a parcel to affect pr
 
 The essential principle is that the defines script should define and export environment variables which are then available to the process launch scripts when they source the defines script.
 
+## Important ##
+
+Since the defines script gets sourced into the launch environment for the processes offered by the parcel, do not terminate the current process via bash exit commands.
+
 ## An Example: HBase
 
 In this example, we'll consider how CM runs HBase out of the CDH parcel. The following lines are present in the scripts, but most of the scripts have been elided for simplicity. 
