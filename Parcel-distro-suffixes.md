@@ -8,6 +8,7 @@ If your parcel does not require any distro specific differences, you still need 
 
 * **el5**: Redhat Enterprise Linux 5 and clones (CentOS, Scientific Linux, etc)
 * **el6**: Redhat Enterprise Linux 6 and clones (CentOS, Scientific Linux, etc)
+* **el7**: Redhat Enterprise Linux 7 and clones (CentOS, Scientific Linux, etc)
 * **sles11**: SuSE Linux Enterprise Server 11.x
 * **lucid**: Ubuntu Linux 10.04 LTS (No CDH 5.x parcel provided)
 * **precise**: Ubuntu Linux 12.04 LTS
@@ -19,3 +20,4 @@ If your parcel does not require any distro specific differences, you still need 
 
 * CDH-5.0.0-0.cdh5b1.p0.57-squeeze.parcel
 * IMPALA-1.2.3-1.p0.97-el6.parcel
+* GPLEXTRAS-5.5.0-1.cdh5.5.0.p0.7-el7.parcel
