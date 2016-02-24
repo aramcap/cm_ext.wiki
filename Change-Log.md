@@ -37,3 +37,4 @@
 * [Added support for refreshable and gflags config files](Service-Descriptor-Language-Reference#generators)
 * [Added CsdConfigEntryType](Service-Descriptor-Language-Reference#csdConfigEntryType). This can be used to add Kerberos Auth-to-Local Rules.
 * [Added support for Rolling Restart](Service-Descriptor-Language-Reference#rollingRestart)
+* [Added new parcel suffix (for EL7) now supported](Parcel-distro-suffixes#possible-distro-suffixes)
