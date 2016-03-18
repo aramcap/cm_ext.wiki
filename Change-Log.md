@@ -13,10 +13,6 @@
 * [Added uniqueIdParameters](Service-Descriptor-Language-Reference#uniqueidparameters)
 * [Added providesKms](Service-Descriptor-Language-Reference#provideskms)
 
-# Cloudera Manager 5.3.0
-
-* [Added ability to mark roles as JVM Based](Service-Descriptor-Language-Reference#jvmbased)
-
 # Cloudera Manager 5.4.0
 
 * [Added support for logging to gateways](Service-Descriptor-Language-Reference#logging)
@@ -41,4 +37,5 @@
 
 # Cloudera Manager 5.7.0
 
-* [Added support for JVM-based roles](Service-Descriptor-Language-Reference#-jvmbased)
+* [Added ability to mark roles as JVM Based](Service-Descriptor-Language-Reference#-jvmbased)
+* [Added ZK_PRINCIPAL_NAME environment variable](http://github.mtv.cloudera.com/Starship/cm_ext/wiki/Control-Scripts#special-environment-variables)
