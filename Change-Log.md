@@ -38,3 +38,7 @@
 * [Added CsdConfigEntryType](Service-Descriptor-Language-Reference#csdConfigEntryType). This can be used to add Kerberos Auth-to-Local Rules.
 * [Added support for Rolling Restart](Service-Descriptor-Language-Reference#rollingRestart)
 * [Added new parcel suffix (for EL7) now supported](Parcel-distro-suffixes#possible-distro-suffixes)
+
+# Cloudera Manager 5.7.0
+
+* [Added support for JVM-based roles](Service-Descriptor-Language-Reference#-jvmbased)
