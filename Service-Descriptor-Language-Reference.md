@@ -1077,16 +1077,16 @@ Setting `jvmBased` to `true` enables a number of features for the role in Cloude
 
 **Out of memory handling**
 
-This feature allows the user to configure the JVM's behavior when an OutOfMemoryError occurs.
+* This feature allows the user to configure the JVM's behavior when an OutOfMemoryError occurs.
 * When `jvmBased` is `true`, Cloudera Manager auto-generates the following parameters for the role:
  * Dump Heap When Out of Memory
  * Heap Dump Directory
  * Kill When Out of Memory
-* When the _Dump Heap When Out of Memory_ parameter is checked, Cloudera Manager monitors the amount of free space available on the filesystem hosting the heap dump directory, and incorporates this into the health checks performed for the role. 
+* When the _Dump Heap When Out of Memory_ parameter is checked, Cloudera Manager monitors the amount of free space available on the filesystem hosting the heap dump directory, and incorporates this information into the health checks performed for the role. 
 
 **Periodic Stacks collection**
 
-Periodic stacks collection allows you to enable and configure the periodic collection of thread stack traces in Cloudera Manager.
+* Periodic stacks collection allows the user to enable and configure the periodic collection of thread stack traces in Cloudera Manager.
 * When `jvmBased` is `true`, Cloudera Manager auto-generates the following parameters for the role:
  * Stacks Collection Enabled
  * Stacks Collection Directory
@@ -1100,6 +1100,7 @@ Periodic stacks collection allows you to enable and configure the periodic colle
  * Collect Stack Traces (jstack)
  * Heap Dump (jmap)
  * Heap Histogram (jmap -histo)
+* These commands are accessible via the Actions menu on the role instance page, as well as through the Cloudera Manager API.
 
 **Changes required to CSD control script**
 
