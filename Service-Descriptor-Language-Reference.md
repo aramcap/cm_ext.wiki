@@ -1058,6 +1058,61 @@ More information about Linux cgroups, how they're used to implement static servi
 | autoConfigured   | Whether the resource controls of this cgroup subsystem should be automatically configured by CM when setting up static service pools. If false, these controls will be left at their defaults. |  yes  |
 | autoConfiguredMin   | For `memory.limit_in_bytes`, the absolute minimum memory amount (in bytes) that a role can be given. If unset, defaults to 0. |  no  |
 
+### jvmBased
+Indicates whether the process associated with a role is a Java or other JVM-based process.
+
+**Required?**: No. Defaults to `false` if omitted.
+
+```json
+{
+  "roles" : [
+    {
+       "name" : "MY_JAVA_ROLE",
+       "jvmBased" : "true"
+    }
+  ],
+}
+```
+Setting `jvmBased` to `true` enables a number of features for the role in Cloudera Manager:
+
+**Out of memory handling**
+
+This feature allows the user to configure the JVM's behavior when an OutOfMemoryError occurs.
+* When `jvmBased` is `true`, Cloudera Manager auto-generates the following parameters for the role:
+ * Dump Heap When Out of Memory
+ * Heap Dump Directory
+ * Kill When Out of Memory
+* When the _Dump Heap When Out of Memory_ parameter is checked, Cloudera Manager monitors the amount of free space available on the filesystem hosting the heap dump directory, and incorporates this into the health checks performed for the role. 
+
+**Periodic Stacks collection**
+
+Periodic stacks collection allows you to enable and configure the periodic collection of thread stack traces in Cloudera Manager.
+* When `jvmBased` is `true`, Cloudera Manager auto-generates the following parameters for the role:
+ * Stacks Collection Enabled
+ * Stacks Collection Directory
+ * Stacks Collection Frequency
+ * Stacks Collection Data Retention
+ * Stacks Collection Method
+
+**JVM-related role commands**
+
+* Cloudera Manager defines the following commands for the role when `jvmBased` is `true`:
+ * Collect Stack Traces (jstack)
+ * Heap Dump (jmap)
+ * Heap Histogram (jmap -histo)
+
+**Changes required to CSD control script**
+
+When `jvmBased` is `true`, a new environment variable, `CSD_JAVA_OPTS`, is defined in the environment of the role's process. This variable contains options that must be passed when starting up the JVM for the role. In order for the features described above to work, the CSD control script must be modified to include the value of `CSD_JAVA_OPTS` on the command line that launches the JVM.
+
+Typically, you can add `CSD_JAVA_OPTS` to an existing variable that defines JVM options. For example, the Spark CSD control script defines a variable called `SPARK_DAEMON_JAVA_OPTS`. The control script includes the following code to add `CSD_JAVA_OPTS` to these options:
+
+```bash
+  export SPARK_DAEMON_JAVA_OPTS="$CSD_JAVA_OPTS $SPARK_DAEMON_JAVA_OPTS"
+```
+
+* _jvmBased new in Cloudera Manager 5.7.0_
+
 ***
 
 ## Gateway
