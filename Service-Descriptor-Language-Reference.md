@@ -1058,7 +1058,7 @@ More information about Linux cgroups, how they're used to implement static servi
 | autoConfigured   | Whether the resource controls of this cgroup subsystem should be automatically configured by CM when setting up static service pools. If false, these controls will be left at their defaults. |  yes  |
 | autoConfiguredMin   | For `memory.limit_in_bytes`, the absolute minimum memory amount (in bytes) that a role can be given. If unset, defaults to 0. |  no  |
 
-### jvmBased
+### <a name="jvmBased"/> jvmBased
 Indicates whether the process associated with a role is a Java or other JVM-based process.
 
 **Required?**: No. Defaults to `false` if omitted.
