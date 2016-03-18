@@ -67,6 +67,7 @@ In addition the the environment variables provided by the script runner, the Clo
 | JAVA_HOME | The location of the Java binaries. | /usr/java/jdk1.7.0_25-cloudera |
 | CDH_VERSION | The version of CDH used in the cluster. | 5 |
 | COMMON_SCRIPT | Script containing functions that are useful while running commands or starting processes. | /usr/lib64/cmf/service/common/cloudera-config.sh |
+| ZK_PRINCIPAL_NAME | The Kerberos principal name (i.e., short name) for ZooKeeper. Only defined when a non-default principal is configured for ZooKeeper. | zk_custom_principal |
 
 
 ## Interaction with Parcels
