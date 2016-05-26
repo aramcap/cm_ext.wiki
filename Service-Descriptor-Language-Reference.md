@@ -643,7 +643,7 @@ Specifies additional external links. These links will show up alongside the [ext
 
 ### <a name="topology" /> topology
 
-Provides restrictions on the number of instance of this role type should exist on the cluster. For example, a singleton type role like a master can have `minInstaces = 1` and `maxInstances = 1`. 
+Provides restrictions on the number of instance of this role type that should exist on the cluster. For example, a singleton type role like a master can have `minInstaces = 1` and `maxInstances = 1`. 
 
 **Required?**: No
 
