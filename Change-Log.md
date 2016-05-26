@@ -39,3 +39,7 @@
 
 * [Added ability to mark roles as JVM Based](Service-Descriptor-Language-Reference#-jvmbased)
 * [Added ZK_PRINCIPAL_NAME environment variable](http://github.mtv.cloudera.com/Starship/cm_ext/wiki/Control-Scripts#special-environment-variables)
+
+# Cloudera Manager 5.8.0
+
+* [Added soft min/max instances to role topology descriptor](Service-Descriptor-Language-Reference#-topology)
