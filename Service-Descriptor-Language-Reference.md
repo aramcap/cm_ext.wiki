@@ -136,13 +136,16 @@ The version of the CSD.
 ### runAs
 The default user and group to run all commands as. If the user/group does not exist, the script will fail to run. The user/group should have been created by Cloudera Manager, the system packages or parcels. The CSD system will not create users and groups. The runAs can be overridden by a CM administrator in the configuration page.
 
+The optional _principal_ field lets you specify the kerberos user as which daemon and all processes on it run. More precisely this field specifies the default value of a parameter that gets added for configuring the kerberos principal, the value of which is used to replace `${principal}` in configurations. `${principal}` will have the same value as `${user}` on non-secure clusters.
+
 **Required?**: Yes
 
 ```json
 {  
   "runAs" : {
     "user" : "echoservice",
-    "group" : "echoservice"
+    "group" : "echoservice",
+    "principal" : "echoservice" // this is optional
    }
 }
 ```
