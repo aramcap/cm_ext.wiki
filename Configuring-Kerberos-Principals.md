@@ -2,7 +2,7 @@ It is possible to customize the kerberos principals to use in a CSD service.
 For an example see also the CSD descriptor for Accumulo.
 
 + Define the value for `${principal}`; this is done by adding the _principal_ field in _runAs_ (top-level)
-+ Within the _roles_ definitions: add in the role definition _kerberosPrincipals_ ([http://github.mtv.cloudera.com/Starship/cm_ext/wiki/Service-Descriptor-Language-Reference#kerberosprincipals])
++ Within the _roles_ definitions: add in the role definition _kerberosPrincipals_ ([[Kerberos Principals docs|http://github.mtv.cloudera.com/Starship/cm_ext/wiki/Service-Descriptor-Language-Reference#kerberosprincipals]])
 + In a role with kerberos principals, configure in its _configWriter_ the _generators_ by adding _kerberosPrincipal_ as needed: this will generate the desired property containing the principal
 
 This is an extract of the Accumulo CSD showing just the relevant parts mentioned above
