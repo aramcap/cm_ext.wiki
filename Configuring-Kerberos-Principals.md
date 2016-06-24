@@ -6,17 +6,17 @@ For an example see also the CSD descriptor for Accumulo.
 + In a role with kerberos principals, configure in its _configWriter_ the _generators_ by adding _kerberosPrincipal_ as needed: this will generate the desired property containing the principal
 
 This is an extract of the Accumulo CSD showing just the relevant parts mentioned above
-```json
+```
 {
-  "name": "ACCUMULO"
+  "name" : "ACCUMULO"
   ...
-  "runAs": {
+  "runAs" : {
     "user" : "accumulo",
     "group" : "accumulo",
     "principal" : "accumulo"
   }
   ...
-  "roles": [
+  "roles" : [
     {
       "name" : "ACCUMULO_MASTER",
       ...
