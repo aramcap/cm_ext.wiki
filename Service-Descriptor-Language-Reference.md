@@ -403,7 +403,7 @@ A list of service commands. A command needs to execute on a host. Since a servic
 
 
 ### parameters
-A list of parameters used to configure the service. See [Parameters](#parameters).
+A list of parameters used to configure the service. See [Parameters](#-parameters).
 
 **Required?**: No
 
@@ -855,7 +855,7 @@ Specifies what configuration files should be written out to the process director
 The `configWriter` structure is of type [Configuration Writer](#config-writer) 
 
 ### parameters
-A list of parameters used to configure the role. See [Parameters](#parameters). Roles inherit all the
+A list of parameters used to configure the role. See [Parameters](#-parameters). Roles inherit all the
 parameters that are specified in the service.
 
 **Required?**: No
@@ -1206,7 +1206,7 @@ Specifies what configuration files should be written out to the process director
 The `configWriter` structure is of type [Configuration Writer](#config-writer).
 
 ### parameters
-A list of parameters used to configure the client configuration. See [Parameters](#parameters). 
+A list of parameters used to configure the client configuration. See [Parameters](#-parameters). 
 
 **Required?**: No
 
