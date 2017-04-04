@@ -605,7 +605,7 @@ The script to run that starts this role.
 The `startRunner` structure is of type [Script Runner](#script-runner) 
 
 ### <a name="roleStopRunner" />stopRunner
-This section provides two new capabilities: custom stop behavior and graceful role shutdown. When this descriptor is not specified, the standard behavior applies: the process will receive a SIGTERM and will be allowed to complete its shutdown in a certain amount of time (currently hardcoded). If the process cannot terminate in time or report the expected exit code it will be forcefully killed (group SIGKILL).
+This section provides two capabilities: custom stop behavior and graceful role shutdown. When this descriptor is not specified, the standard behavior applies: the process will receive a SIGTERM and will be allowed to complete its shutdown in a certain amount of time (currently hardcoded). If the process cannot terminate in time or report the expected exit code it will be forcefully killed (group SIGKILL).
 
 **Required?**: No
 ```json
@@ -621,8 +621,8 @@ This section provides two new capabilities: custom stop behavior and graceful ro
 }
 ```
 
-1. `timeout`: default timeout in milliseconds. Any positive **non-zero** value will enable the graceful role shutdown feature. This value can be configured by the user in Cloudera Manager, the value here specified will be the default.
-2. When a `runner` is specified (of type [Script Runner](#script-runner), it allows to run a custom script to perform the stop operation for the role. The _pid_ of the process currently running is passed via the Cloudera Manager-provided env. variable `PID_TO_STOP`. When `runner` is not specified, the standard behavior applies but the graceful timeout will be respected.
+1. `timeout`: default timeout in milliseconds. Any positive **non-zero** value will enable the graceful role shutdown feature. This value can be configured by the user in Cloudera Manager, the value here specified will be the default. A value of zero (`0`) means wait forever the process termination.
+2. When a `runner` is specified (of type [Script Runner](#script-runner)), it allows to run a custom script to perform the stop operation for the role. The _pid_ of the process currently running is passed via the Cloudera Manager-provided env. variable `PID_TO_STOP`. When `runner` is not specified, the standard behavior applies but the graceful timeout will be respected before a forced kill.
 
 * _New in Cloudera Manager 5.11.0_
 
