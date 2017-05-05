@@ -625,7 +625,7 @@ This is mutually exclusive with using a stopRunner on the service-level descript
 1. `timeout`: default timeout in milliseconds. Any positive **non-zero** value will enable the graceful role shutdown feature. This value can be configured by the user in Cloudera Manager, the value here specified will be the default. A value of zero (`0`) means wait forever the process termination.
 2. When a `runner` is specified (of type [Script Runner](#script-runner)), it allows to run a custom script to perform the stop operation for the role. The _pid_ of the process currently running is passed via the Cloudera Manager-provided env. variable `PID_TO_STOP`. When `runner` is not specified, the standard behavior applies but the graceful timeout will be respected before a forced kill.
 
-* _New in Cloudera Manager 5.11.0_
+* _New in Cloudera Manager 5.11.1_
 
 ### <a name="externalLink" />externalLink
 
