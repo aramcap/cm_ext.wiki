@@ -43,3 +43,7 @@
 # Cloudera Manager 5.8.0
 
 * [Added soft min/max instances to role topology descriptor](Service-Descriptor-Language-Reference#-topology)
+
+# Cloudera Manager 5.11.1
+
+* [Added graceful role stop](Service-Descriptor-Language-Reference#stoprunner-1)
