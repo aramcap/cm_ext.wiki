@@ -711,7 +711,7 @@ Provides restrictions on the number of instance of this role type that should ex
 
 Placement Rules allow special restrictions for where a role may be placed.
 
-alwaysWith
+**alwaysWith**
 ```json
 {
   "type" : "alwaysWith",
@@ -720,7 +720,18 @@ alwaysWith
 ```
 When this rule is present, the current role must always be placed on the same host as wherever the role with name "PRIMARY_ROLE_NAME" is placed. The current role will no longer appear in the wizard when adding this service. Instead, one instance of this role will automatically be placed on any host that has the primary role. If the user ever assigns roles in a way that violates this placement rule, the service will have a configuration error and fail to start.
 
-neverWith
+**alwaysWithAny**
+```json
+{
+ "type" : "alwaysWithAny",
+ "roleTypes" : [ "PRIMARY_ROLE_NAME_1", "PRIMARY_ROLE_NAME_2"]
+}
+```
+When this rule is present, the current role must always be placed on the same host as wherever the roles with the name "PRIMARY_ROLE_NAME_1", "PRIMARY_ROLE_NAME_2" are placed. The current role will no longer appear in the wizard when adding this service. Instead, one instance of this role will automatically be placed on any host that has at least one of the primary roles. If more than one of the primary roles are themselves placed in the same host, then only one instance of this role will be automatically placed on that host. 
+
+There should be at least two unique primary roles defined in alwaysWithAny rule. And, alwaysWithAny rule is mutually exclusive to alwaysWith placement rule and should not be defined together for the same role. If the user ever assigns roles in a way that violates this placement rule, the service will have a configuration error and fail to start. 
+
+**neverWith**
 ```json
 {
  "type" : "neverWith",
@@ -729,7 +740,10 @@ neverWith
 ```
 When this rule is present, the current role must never be placed on the same host as wherever the listed incompatible roles are placed. If the user ever assigns roles in a way that violates this placement rule, the service will have a configuration error and fail to start.
 
-* _Placement Rules new in Cloudera Manager 5.5.0_
+Starting Cloudera Manager 5.13.0, all the placement rules for a role should be of a unique “type”. That is, a role can have a maximum of one placement rule per type.
+
+* _Placement Rules (alwaysWith and neverWith) new in Cloudera Manager 5.5.0_
+* _Placement Rule (alwaysWithAny) new in Cloudera Manager 5.13.0_
 
 ### logging
 
