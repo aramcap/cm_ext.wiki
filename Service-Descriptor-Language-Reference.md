@@ -745,6 +745,42 @@ Starting Cloudera Manager 5.13.0, all the placement rules for a role should be o
 * _Placement Rules (alwaysWith and neverWith) new in Cloudera Manager 5.5.0_
 * _Placement Rule (alwaysWithAny) new in Cloudera Manager 5.13.0_
 
+### healthAggregation
+
+Health Aggregation allows reporting health of the service based on the health of one or more role(s). A role can define one of the following health aggregation types, depending on the [topology](#topology) of the role, but not both of them.
+
+**singleton**
+
+A type of health aggregation where the service health is reported based the health of the singleton role. The service health has a 1:1 mapping to the health of the singleton role, for example: if the role is "Good" (i.e GREEN), then the service-level health check reports Healthy. A “singleton” health aggregation type should be only used for a singleton role. A role is considered to be a singleton role if its [topology](#topology) has “maxInstances” = 1.
+
+```json
+{
+   "healthAggregation" : { 
+      "type" : "singleton" 
+    }
+}
+```
+
+**nonSingleton**
+
+A type of health aggregation where the service health is reported based on the health of all the roles of this type. A “nonSingleton” health aggregation type should be only used with a non-singleton role. A role is considered to be a non-singleton role if its [topology](#topology) has “maxInstances” > 1.
+
+```json
+{
+  "healthAggregation" : { 
+    "type" : "nonSingleton", 
+    "percentGreenForGreen" : 95.0, 
+    "percentYellowGreenForYellow" : 90.0 
+    }
+}
+```
+
+```percentGreenForGreen```: A double value. The associated service health will report "Good" (i.e GREEN) if the total percentage of "Good" roles are >= this value. If this condition evaluates to true, then "percentYellowGreenForYellow" is not evaluated.
+
+```percentYellowGreenForYellow```: A double value. The associated service health will report "Concerning" (i.e YELLOW) if the total percentage of "Good" and "Concerning" roles are >= this value. If this condition evaluates to false, then service health would report as "Bad" (i.e RED). Note that these rules imply that the health check will never return “Bad” (i.e RED) unless at least one role is “Bad”.
+
+* _Health Aggregation new in Cloudera Manager 5.13.0._
+
 ### logging
 
 Instructs Cloudera Manager where to look for the role log file. By specifying this structure, the CSD can also participate in log collection when a support bundle is requested. In addition, if the loggingType of `log4j` is set, then a log4j.properties file is generated from user provided configuration and sent to the agent's process directory. The start script can then place the log4j.properties file in the appropriate location where the role process can read it.
