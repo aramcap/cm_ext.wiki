@@ -751,7 +751,7 @@ Health Aggregation allows reporting health of the service based on the health of
 
 **singleton**
 
-A type of health aggregation where the service health is reported based the health of the singleton role. The service health has a 1:1 mapping to the health of the singleton role, for example: if the role is "Good" (i.e GREEN), then the service-level health check reports Healthy. A “singleton” health aggregation type should be only used for a singleton role. A role is considered to be a singleton role if its [topology](#topology) has “maxInstances” = 1.
+A type of health aggregation where the service health is reported based the health of the singleton role. The service health has a 1:1 mapping to the health of the singleton role, for example: if the role is "Good" (i.e GREEN), then the service-level health check reports "Good". A “singleton” health aggregation type should be only used for a singleton role. A role is considered to be a singleton role if its [topology](#topology) has “maxInstances” = 1.
 
 ```json
 {
