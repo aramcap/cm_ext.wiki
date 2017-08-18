@@ -25,3 +25,5 @@ In the case of plugins and extensions, parcels are especially compelling, as the
 ## Parcels work well with CSDs
 
 This is probably not a surprising statement, but if you are already intending to provide a CSD to allow CM to manage a service, parcels are the best way to provide the binaries and other files that make up your service. The CSD can specify a parcel repository automatically, and once in place, users can trivially add your service to existing clusters and even create brand new ones with your service included from the get-go. Without parcels, the distribution exercise must take place outside of CM, and out-of-band.
+
+**Note:** It is not required that the Cloudera Manager server host be part of a managed cluster and have an agent installed. Although you initially copy the CSD file to the Cloudera Manager server, the Parcel for the add-on service will not be installed on the Cloudera Manager Server host unless the host is managed by Cloudera Manager.
