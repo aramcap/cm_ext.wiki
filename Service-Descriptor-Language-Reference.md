@@ -775,9 +775,9 @@ A type of health aggregation where the service health is reported based on the h
 }
 ```
 
-```percentGreenForGreen```: A double value. The associated service health will report "Good" (i.e GREEN) if the total percentage of "Good" roles are >= this value. If this condition evaluates to true, then "percentYellowGreenForYellow" is not evaluated.
+```percentGreenForGreen```: A double value. The associated service health will report "Good" (i.e GREEN) if the total percentage of "Good" roles is greater than this value. If this condition evaluates to true, then "percentYellowGreenForYellow" is not evaluated.
 
-```percentYellowGreenForYellow```: A double value. The associated service health will report "Concerning" (i.e YELLOW) if the total percentage of "Good" and "Concerning" roles are >= this value. If this condition evaluates to false, then service health would report as "Bad" (i.e RED). Note that these rules imply that the health check will never return “Bad” (i.e RED) unless at least one role is “Bad”.
+```percentYellowGreenForYellow```: A double value. The associated service health will report "Concerning" (i.e YELLOW) if the total percentage of "Good" and "Concerning" roles is greater than this value. If this condition evaluates to false, then service health would report as "Bad" (i.e RED). Note that these rules imply that the health check will never return “Bad” (i.e RED) unless at least one role is “Bad”.
 
 * _Health Aggregation new in Cloudera Manager 5.13.0._
 
