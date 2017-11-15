@@ -2,17 +2,17 @@ The Service Descriptor Language (SDL) is used in the `service.sdl` file to descr
 
 Below is a description of each section of the SDL in more detail. There are some structures that are shared between sections. For example, the parameters under service are the same structures as the parameters under roles. Those structures will be described at the end. 
 
-##Service
+## Service
 
 This is the top level section that describes the service as a whole.
 
-###Example
+### Example
 ```json
 {
   "name" : "ECHO",
   "label" : "Echo",
   "description" : "The echo service",
-  "version" : 1,
+  "version" : "1",
   "runAs" : {
     "user" : "echoservice",
     "group" : "echoservice"
@@ -129,7 +129,7 @@ The version of the CSD.
 
 ```json
 {  
-  "version" : 1
+  "version" : "1"
 }
 ```
 
