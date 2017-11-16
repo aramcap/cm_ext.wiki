@@ -6,11 +6,11 @@ Below is a description of each section of the MDL in more detail. There are some
 
 **Also note that this feature is not yet useful for third-party CSD developers. While it is now possible to define metrics in a CSD, it is not yet possible to publish metrics to Cloudera Manager. This functionality will be included in a future release.** 
 
-##Service
+## Service
 
 This is the top level section that describes the service as a whole.
 
-###Example
+### Example
 ```json
 {
   "name" : "ECHO",
