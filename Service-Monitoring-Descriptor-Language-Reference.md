@@ -22,14 +22,14 @@ This is the top level section that describes the service as a whole.
       "label" : "Echo Service Metric One",
       "description" : "This is the Echo Service's first metric.",
       "numeratorUnit" : "bytes",
-      "type" : "counter"
+      "type" : "gauge"
     },
     {
       "name" : "echo_service_metric_two",
       "label" : "Echo Service Metric Two",
       "description" : "This is the Echo Service's second metric.",
       "numeratorUnit" : "echos",
-      "counter" : true
+      "type" : "counter"
     },
     {
       "name" : "echo_common_metric",
@@ -264,7 +264,7 @@ A list of metrics for the service. See [Metrics](#metricsSection).
       "label" : "Echo Service Metric One",
       "description" : "This is the Echo Service's first metric.",
       "numeratorUnit" : "bytes",
-      "counter" : false
+      "type" : "gauge"
     },
     {
       "name" : "echo_service_metric_two",
