@@ -22,7 +22,7 @@ This is the top level section that describes the service as a whole.
       "label" : "Echo Service Metric One",
       "description" : "This is the Echo Service's first metric.",
       "numeratorUnit" : "bytes",
-      "counter" : false
+      "type" : "counter"
     },
     {
       "name" : "echo_service_metric_two",
@@ -36,7 +36,7 @@ This is the top level section that describes the service as a whole.
       "label" : "Echo Service Common Metric",
       "description" : "This is the Echo Service's common metric.",
       "numeratorUnit" : "seconds",
-      "counter" : false
+      "type" : "gauge"
     }
   ],
   "metricEntityAttributeDefinitions" : [
@@ -80,21 +80,21 @@ This is the top level section that describes the service as a whole.
           "label" : "Echo Service Entity Type One Metric One",
           "description" : "This is the Echo Service's Entity Type One's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
         },
         {
           "name" : "echo_entity_type_one_metric_two",
           "label" : "Echo Service Entity Type One Metric Two",
           "description" : "This is the Echo Service's Entity Type Two's first metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
         },
         {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
         }
       ]
     },
@@ -122,21 +122,21 @@ This is the top level section that describes the service as a whole.
           "label" : "Echo Service Entity Type Two Metric One",
           "description" : "This is the Echo Service's Entity Type Two's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
         },
         {
           "name" : "echo_entity_type_two_metric_two",
           "label" : "Echo Service Entity Type Two Metric Two",
           "description" : "This is the Echo Service's Entity Type Two's second metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
         },
         {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
         }
       ]
     }
@@ -150,21 +150,21 @@ This is the top level section that describes the service as a whole.
           "label" : "Echo Master Server Metric One",
           "description" : "This is the Echo Service's Master Server's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
          },
          {
           "name" : "echo_master_server_metric_two",
           "label" : "Echo Master Server Metric Two",
           "description" : "This is the Echo Service's Master Server's second metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
          },
          {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
          }
        ]
     },
@@ -176,21 +176,21 @@ This is the top level section that describes the service as a whole.
           "label" : "Echo Web Server Metric One",
           "description" : "This is the Echo Service's Web Server's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
          },
          {
           "name" : "echo_web_server_metric_two",
           "label" : "Echo Web Server Metric Two",
           "description" : "This is the Echo Service's Web Server's second metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
          },
          {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
          }
        ]
     }
@@ -271,14 +271,14 @@ A list of metrics for the service. See [Metrics](#metricsSection).
       "label" : "Echo Service Metric Two",
       "description" : "This is the Echo Service's second metric.",
       "numeratorUnit" : "echos",
-      "counter" : true
+      "type" : "counter"
     },
     {
       "name" : "echo_common_metric",
       "label" : "Echo Service Common Metric",
       "description" : "This is the Echo Service's common metric.",
       "numeratorUnit" : "seconds",
-      "counter" : false
+      "type" : "gauge"
     }
   ]
 }
@@ -350,21 +350,21 @@ A list of additional metric entity types to define in addition to the implicitly
           "label" : "Echo Service Entity Type One Metric One",
           "description" : "This is the Echo Service's Entity Type One's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
         },
         {
           "name" : "echo_entity_type_one_metric_two",
           "label" : "Echo Service Entity Type One Metric Two",
           "description" : "This is the Echo Service's Entity Type Two's first metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
         },
         {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
         }
       ]
     },
@@ -392,21 +392,21 @@ A list of additional metric entity types to define in addition to the implicitly
           "label" : "Echo Service Entity Type Two Metric One",
           "description" : "This is the Echo Service's Entity Type Two's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
         },
         {
           "name" : "echo_entity_type_two_metric_two",
           "label" : "Echo Service Entity Type Two Metric Two",
           "description" : "This is the Echo Service's Entity Type Two's second metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
         },
         {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
         }
       ]
     }
@@ -444,21 +444,21 @@ Monitoring definitions for the services roles. It is not required that all the s
           "label" : "Echo Master Server Metric One",
           "description" : "This is the Echo Service's Master Server's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
          },
          {
           "name" : "echo_master_server_metric_two",
           "label" : "Echo Master Server Metric Two",
           "description" : "This is the Echo Service's Master Server's second metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
          },
          {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
          }
        ]
     },
@@ -470,21 +470,21 @@ Monitoring definitions for the services roles. It is not required that all the s
           "label" : "Echo Web Server Metric One",
           "description" : "This is the Echo Service's Web Server's first metric.",
           "numeratorUnit" : "bytes",
-          "counter" : false
+          "type" : "gauge"
          },
          {
           "name" : "echo_web_server_metric_two",
           "label" : "Echo Web Server Metric Two",
           "description" : "This is the Echo Service's Web Server's second metric.",
           "numeratorUnit" : "echos",
-          "counter" : true
+          "type" : "counter"
          },
          {
           "name" : "echo_common_metric",
           "label" : "Echo Service Common Metric",
           "description" : "This is the Echo Service's common metric.",
           "numeratorUnit" : "seconds",
-          "counter" : false
+          "type" : "gauge"
          }
        ]
     }
@@ -524,21 +524,21 @@ A list of metrics that will be registered for the service, role or entity type.
       "label" : "Echo Service Metric One",
       "description" : "This is the Echo Service's first metric.",
       "numeratorUnit" : "bytes",
-      "counter" : false
+      "type" : "gauge"
     },
     {
       "name" : "echo_service_metric_two",
       "label" : "Echo Service Metric Two",
       "description" : "This is the Echo Service's second metric.",
       "numeratorUnit" : "echos",
-      "counter" : true
+      "type" : "counter"
     },
     {
       "name" : "echo_common_metric",
       "label" : "Echo Service Common Metric",
       "description" : "This is the Echo Service's common metric.",
       "numeratorUnit" : "seconds",
-      "counter" : false
+      "type" : "gauge"
     }
   ]
 }
@@ -548,8 +548,8 @@ A list of metrics that will be registered for the service, role or entity type.
 | name | The name of the metric. This name uniquely identifies this metric and is used to reference the metric in the Cloudera Manager API and charting features. | yes |
 | label | The display name of the metric. | yes |
 | description | The description of the metric. | yes |
-| numeratorUnit | The numerator unit for the metric. | yes |
+| numeratorUnit | The numerator unit for the metric. | no |
 | denominatorUnit | The denominator unit for the metric. | no |
-| counter | Whether the metric is a counter. Counter-based metrics are treated specially within Cloudera Manager. They are in general converted to and exposed as rates. | no |
+| type | Type of the the metric. Valid values are "gauge", "counter", or "status". Counter-based metrics are treated specially within Cloudera Manager. They are in general converted to and exposed as rates. Status metrics are non-numeric, and can be one of the following OK/WARNING/FAILURE/UNKNOWN. They are useful for modeling canary type of health tests. | yes |
 | weightingMetricName | The name of the "weighting metric", if any, associated with this metric. A "weighting metric" is one metric in a metric pair used to track both the count of something as well as an average of values associated with those counted somethings. For example, one metric might count the number of file upload operations processed while a second metric counts the average time taken by those operations. In this case, the average time would have the operation counter as the weighting metric. The weighting metric is used by Cloudera Manager when aggregating a metric over time or across metric. | no |
 | context | An opaque context for the metric. This context will be available for the metric in the metric schema.| no |
