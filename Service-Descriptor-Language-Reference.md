@@ -1882,10 +1882,10 @@ For this type of metric, the criteria is essentially a numerical evaluation. The
 | comparisonOperator | How to compare actual value against the threshold. See [comparison operator](#comparisonOperators). | yes |
 | aggregationFunction | How to aggregate all values within the time window into one value. See [aggregation function](#aggregationFunctions). | yes |
 | redThreshold | Threshold to trigger bad health. | no |
-| redMessage | Message for bad health. | no |
+| redMessage | Message for bad health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
 | yellowThreshold | Threshold to trigger concerning health. | no |
-| yellowMessage | Message for concerning health.. | no |
-| greenMessage | Message when the health is good, i.e. neither red nor yellow threshold met. | yes |
+| yellowMessage | Message for concerning health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
+| greenMessage | Message when the health is good, i.e. neither red nor yellow threshold met. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | yes |
 
 **status**
 
@@ -1896,10 +1896,10 @@ Status based tests are useful for modeling canaries. Each status is the result o
 | status | The metric this test acts on. The type must be status. | yes |
 | timeWindowSec | Time window in seconds to look back. | yes |
 | failureThreshold | The minimum number of FAILURE status to consider health bad. Must be at least 1 and at most 10. | no |
-| redMessage | Message for bad health. | no |
+| redMessage | Message for bad health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
 | warningThreshold | The minimum number of WARNING status to consider health concerning. Must be at least 1 and at most 10. | no |
-| yellowMessage | Message for concerning health.. | no |
-| greenMessage | Message when the health is good, i.e. neither red nor yellow threshold met. | yes |
+| yellowMessage | Message for concerning health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
+| greenMessage | Message when the health is good, i.e. neither red nor yellow threshold met. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | yes |
 | unavailableMessage | Message when all status are UNKNOWN. | no |
 
 #### <a name="comparisonOperators" /> comparison operator
@@ -1925,13 +1925,34 @@ The function can be one of:
 
 ## <a name="substitutions"/> Substitutions
 
-For some strings in the `service.sdl` it is necessary to add substitutions. For example, script runner arguments and environment variables are more useful if instead of passing hardcoded values we can pass in the materialized values of parameters or the host the role is running on. To facilitate this, the SDL supports ant style placeholders: `${<variable_name>}`. Possible variable names are:
+For some strings in the `service.sdl` it is necessary to add substitutions. For example, script runner arguments and environment variables are more useful if instead of passing hardcoded values we can pass in the materialized values of parameters or the host the role is running on. To facilitate this, the SDL supports ant style placeholders: `${<variable_name>}`. There are various types of substitutions, each supporting a specific set of variables:
 
-* any parameter available - role parameters and inherited service parameters. This is used in the form: `${<parameter_name>}` where the parameter_name is the name (not the configName) of the parameter.
-* the user - `${user}`. Note that in single user mode, this evaluates to the user running all the processes in the cluster.
-* the group - `${group}`
-* the host - `${host}` if available.
-* the kerberos principal - `${principal}`. This evaluates to the kerberos principal of the role in a secure cluster, otherwise has the same value as `${user}`.
+### <a name="parameterSubstitution" /> parameter
+
+Any parameter available to the context -- role parameters if applicable and inherited service parameters. This is used in the form: `${<parameter_name>}` where the parameter_name is the name (not the configName) of the parameter.
+
+### <a name="userSubstitution" /> user
+
+The user - `${user}`. Note that in single user mode, this evaluates to the user running all the processes in the cluster.
+
+### <a name="groupSubstitution" /> group
+
+The group - `${group}`
+
+### <a name="hostSubstitution" /> host
+
+The host - `${host}` if available.
+
+### <a name="principalSubstitution" /> principal
+
+The kerberos principal - `${principal}`. This evaluates to the kerberos principal of the role in a secure cluster, otherwise has the same value as `${user}`.
+
+### <a name="healthSubstitution" /> health
+
+The following health related variables are supported:
+* `${status.count}` for the number of status evaluated
+* `${status.message}` for the message associated with the last status
+* `${metric.value}` for the actual evaluated metric value
 
 The value of the placeholder is generated after CM has processed the configuration hierarchy for the role and has produced a flat map of configuration keys and values. Because of this, we do not require scoping for role parameters to account for overrides or config groups. This is also a reason why we need unique parameter names throughout the SDL file.
 
