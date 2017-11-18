@@ -84,7 +84,8 @@ This is the top level section that describes the service as a whole.
       "runMode" : "all"
     }
   ],
-  "parameters" : "..."
+  "parameters" : "...",
+  "healthTests" : "..."
 }
 ```
 ### name
@@ -1235,8 +1236,9 @@ The gateway structure is used to describe the client configuration of the servic
     "program" : "scripts/cc.sh",
     "args" : ["deploy"]
   },
-  "parameters" : "....",
-  "configWriter" : "....",
+  "parameters" : "...",
+  "healthTests" : "...",
+  "configWriter" : "...",
   "logging" : "..."
  }
 }
@@ -1870,7 +1872,7 @@ Some types may require additional keys in the parameter structure.
 
 **metric**
 
-For this type of metric, the criteria is essentially a numerical evaluation. The criteria is met when <actual value> compared to <threshold> evaluates to true. Expanding further, the evaluation is comparisonOperation(aggregationFunction(metric values within <timeWindowSec>), <threshold>).
+For this type of metric, the criteria is essentially a numerical evaluation. The criteria is met when \<actual value\> compared to \<threshold\> evaluates to true. Expanding further, the evaluation is comparisonOperation(aggregationFunction(metric values within \<timeWindowSec\>), \<threshold\>).
 
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
