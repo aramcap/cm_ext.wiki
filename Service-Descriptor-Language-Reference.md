@@ -521,7 +521,8 @@ A service can have list of role types. These role of a specific role type is ass
       "minInstances" : "2",
       "maxInstances" : "10",
       "softMinInstances" : "3",
-      "softMaxInstances" : "6"
+      "softMaxInstances" : "6",
+      "requiresOddNumberOfInstances" : "false"
     },
     "logging" : {
       "dir" : "/var/log/echo",
@@ -691,6 +692,7 @@ Provides restrictions on the number of instance of this role type that should ex
     "maxInstances" : "10",
     "softMinInstances" : "3",
     "softMaxInstances" : "6",
+    "requiresOddNumberOfInstances" : "false",
     "placementRules" : [ ]
   }
 }
@@ -702,11 +704,12 @@ Provides restrictions on the number of instance of this role type that should ex
 | maxInstances   | The maximum number of instances. Default is no limit.  |   no  |
 | softMinInstances   | The recommended minimum number of instances. A warning will be displayed on the service's Instances page in Cloudera Manager when fewer than this number of roles are configured. By default, there is no recommended minimum.  |   no  |
 | softMaxInstances   | The recommended maximum number of instances. A warning will be displayed on the service's Instances page in Cloudera Manager when more than this number of roles are configured. By default, there is no recommended maximum.  |   no  |
-| placementRules | List of special [placementRules](#placementrules) limiting where a role may be placed. Default is no special rules. |
+| requiresOddNumberOfInstances | This should be set to true in cases where only an odd number of instances is allowed for the role type. This might be important for some HA architectures. Defaults to false. | no |
+| placementRules | List of special [placementRules](#placementrules) limiting where a role may be placed. Default is no special rules. |  no |
 
 * _New in Cloudera Manager 5.5.0, added placementRules_
 * _New in Cloudera Manager 5.8.0, added softMinInstances and softMaxInstances_
-
+* _New in Cloudera Manager 5.14.0, added requiresOddNumberOfInstances_
 
 ### placementRules
 
