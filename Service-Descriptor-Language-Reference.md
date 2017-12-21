@@ -124,7 +124,9 @@ The description of the service - shown in the wizards.
 
 
 ### version
-The version of the CSD.
+The version of the CSD. 
+* _Updated in Cloudera Manager 5.14_ CSD versioning logic improved. The version of a CSD is now checked at CSD load time (during Cloudera Manager startup): only the latest version for a CSD service type is loaded, while earlier CSD versions are not. The version number has precedence over the CDH compatibility range: note that a newer CSD version might not be compatible with an older cluster, even if an older version CSD which is compatible is still present in the CSD repository.
+Version numbers are recommended to be in the format "major.minor.micro".
 
 **Required?**: Yes
 
