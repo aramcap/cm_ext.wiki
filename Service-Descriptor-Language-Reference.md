@@ -1701,6 +1701,9 @@ Some types may require additional keys in the parameter structure.
 | min      | Absolute minimum double value. By default there is no minimum. | no |
 | max      | Absolute maximum double value. By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **long**
 
@@ -1711,6 +1714,9 @@ Some types may require additional keys in the parameter structure.
 | min      | Absolute minimum long value. By default there is no minimum. | no |
 | max      | Absolute maximum long value. By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **memory**
 
@@ -1723,6 +1729,9 @@ Some types may require additional keys in the parameter structure.
 | unit        | Unit of the value. See [units](#parameterUnits). Must be a byte quantity. | yes |
 | scaleFactor | Factor used in memory consumption calculation to account for any inherent overhead in the memory quantity. Defaults to 1.0. <p>See [[resource management|Resource-management-support-for-csds#cooperative-memory-limits]] for more details. | no |
 | autoConfigShare | Dictates the percentage of the role's overall memory allotment that should be set aside for this memory quantity during autoconfiguration for resource management. If unset, parameter is not autoconfigured for RM. <p>See [[resource management|Resource-management-support-for-csds#cooperative-memory-limits]] for more details. | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **port**
 
@@ -1735,6 +1744,9 @@ Some types may require additional keys in the parameter structure.
 | outbound      | True if the port is outbound. By default is false.  | no |
 | zeroAllowed      | True if 0 can be specified. By default is false.  | no |
 | negativeOneAllowed      | True if -1 can be specified. By default is false.  | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **string_enum**
 
