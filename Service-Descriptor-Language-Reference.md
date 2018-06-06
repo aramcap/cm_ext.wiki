@@ -1667,6 +1667,7 @@ Both the service and roles have parameters defined. These parameters show up in 
   "required" : true,
   "configurableInWizard" : true,
   "default" : 20,
+  "invalidValues": [0],
   "type" : "long", 
   "unit" : "seconds"
 }
