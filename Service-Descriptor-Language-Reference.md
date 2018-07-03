@@ -84,8 +84,7 @@ This is the top level section that describes the service as a whole.
       "runMode" : "all"
     }
   ],
-  "parameters" : "...",
-  "healthTests" : "..."
+  "parameters" : "..."
 }
 ```
 ### name
@@ -1244,7 +1243,6 @@ The gateway structure is used to describe the client configuration of the servic
     "args" : ["deploy"]
   },
   "parameters" : "...",
-  "healthTests" : "...",
   "configWriter" : "...",
   "logging" : "..."
  }
@@ -1843,106 +1841,6 @@ The units can be one of:
 
 ***
 
-
-## <a name="healthTests"/> Health Tests
-
-Both services and roles can have health tests defined. Health tests periodically act on metrics, as defined in MDL, that have been collected, and raise health alerts when the criteria defined by the test is satisfied. Note that health tests depend on the presence of the metrics, and not responsible for the collection of it. Each health test is typed and depending on the type there might be more required fields to be set. See [health test types](#healthTestTypes).
-
-If a health test is defined at service level, it acts on metric values belonging to the service. Similarly if defined at role level, it acts on metric values for the role.
-
-* _New in Cloudera Manager 5.14.0. Note that the feature is experimental and is subject to incompatible changes._
-
-```json
-{
-  "type" : "metric",
-  "name" : "PENDING_JOBS",
-  "label" : "Pending Jobs",
-  "description" : "Some Useful Description",
-  "metric" : "pending_jobs",
-  "timeWindowSec" : 60,
-  "comparisonOperator" : "gt",
-  "aggregationFunction" : "avg",
-  "greenMessage" : "There have been a reasonable number of jobs pending : ${metric.value}",
-  "yellowThreshold" : 10,
-  "yellowMessage" : "There have been ${metric.value} jobs pending.",
-  "redThreshold" : 20,
-  "redMessage" : "There have been ${metric.value} jobs pending. Bad!"
-}
-```
-
-| Key           | Description     | Required? |
-| ------------- |-----------------| ----------|
-| name   | The unique identifier for the health test within this CSD. This name may be persisted as a reference so changing it equates to changing health test identity. The convention is to only use upper case letter separated by underscores. | yes |
-| label | The short user friendly name. | yes |
-| description | The description for the health test itself. | yes |
-| advice | Optional struct that provides detailed advice on how to deal with health issue. Highly recommended. | no |
-| type | The type of the health test. See [health test types](#healthTestTypes). | yes |
-
-**advice**
-
-| Type          | Description     | Required? |
-| ------------- |-----------------| ------------------|
-| message | Descriptive message on how to address health problem raised by this test. | yes |
-| parameters | Relevant parameters for addressing health alert or tuning this test. | no |
-| commands | Relevant commands that may help with addressing alerts by this test. | no |
-
-### <a name="healthTestTypes" /> health test type
-
-Some types may require additional keys in the parameter structure.
-
-**metric**
-
-For this type of metric, the criteria is essentially a numerical evaluation. The criteria is met when \<actual value\> compared to \<threshold\> evaluates to true. Expanding further, the evaluation is comparisonOperation(aggregationFunction(metric values within \<timeWindowSec\>), \<threshold\>).
-
-| Type          | Description     | Required? |
-| ------------- |-----------------| ------------------|
-| metric | The metric this test acts on. Must be either gauge or counter metric. | yes |
-| divisorMetric | Optional metric serving as denominator while the main metric is numerator. | no |
-| timeWindowSec | Time window in seconds to look back. | yes |
-| comparisonOperator | How to compare actual value against the threshold. See [comparison operator](#comparisonOperators). | yes |
-| aggregationFunction | How to aggregate all values within the time window into one value. See [aggregation function](#aggregationFunctions). | yes |
-| redThreshold | Threshold to trigger bad health. | no |
-| redMessage | Message for bad health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
-| yellowThreshold | Threshold to trigger concerning health. | no |
-| yellowMessage | Message for concerning health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
-| greenMessage | Message when the health is good, i.e. neither red nor yellow threshold met. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | yes |
-
-**status**
-
-Status based tests are useful for modeling canaries. Each status is the result of a mini test, e.g. canary. The possible values are OK, WARNING, FAILURE, and UNKNOWN. In the simplest case, a status health test can map one WARNING to concerning health, or one FAILURE to bad health. Or it can require e.g. 2 FAILURE before considering health as bad. The ideal criteria depends on the nature of the canary producing the status.
-
-| Type          | Description     | Required? |
-| ------------- |-----------------| ------------------|
-| status | The metric this test acts on. The type must be status. | yes |
-| timeWindowSec | Time window in seconds to look back. | yes |
-| failureThreshold | The minimum number of FAILURE status to consider health bad. Must be at least 1 and at most 10. | no |
-| redMessage | Message for bad health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
-| warningThreshold | The minimum number of WARNING status to consider health concerning. Must be at least 1 and at most 10. | no |
-| yellowMessage | Message for concerning health. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | no |
-| greenMessage | Message when the health is good, i.e. neither red nor yellow threshold met. Substitutions for [health variables](#healthSubstitution) and [parameters](#parameterSubstitution) supported. | yes |
-| unavailableMessage | Message when all status are UNKNOWN. | no |
-
-#### <a name="comparisonOperators" /> comparison operator
-The operator can be one of:
-
-* "lt" for <
-* "lte" for <=
-* "gt" for >
-* "gte" for >=
-* "eq" for ==
-* "neq" for !=
-
-#### <a name="aggregationFunctions" /> aggregation function
-The function can be one of:
-
-* "avg" for the average of all values
-* "sum" for the sum of all values
-* "max" for the maximum value
-* "min" for the minimum value
-* "last" for the latest value based on the timestamp associated with each value
-
-***
-
 ## <a name="substitutions"/> Substitutions
 
 For some strings in the `service.sdl` it is necessary to add substitutions. For example, script runner arguments and environment variables are more useful if instead of passing hardcoded values we can pass in the materialized values of parameters or the host the role is running on. To facilitate this, the SDL supports ant style placeholders: `${<variable_name>}`. There are various types of substitutions, each supporting a specific set of variables:
@@ -1966,13 +1864,6 @@ The host - `${host}` if available.
 ### <a name="principalSubstitution" /> principal
 
 The kerberos principal - `${principal}`. This evaluates to the kerberos principal of the role in a secure cluster, otherwise has the same value as `${user}`.
-
-### <a name="healthSubstitution" /> health
-
-The following health related variables are supported:
-* `${status.count}` for the number of status evaluated
-* `${status.message}` for the message associated with the last status
-* `${metric.value}` for the actual evaluated metric value
 
 The value of the placeholder is generated after CM has processed the configuration hierarchy for the role and has produced a flat map of configuration keys and values. Because of this, we do not require scoping for role parameters to account for overrides or config groups. This is also a reason why we need unique parameter names throughout the SDL file.
 
