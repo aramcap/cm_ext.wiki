@@ -47,3 +47,13 @@
 # Cloudera Manager 5.11.1
 
 * [Added graceful role stop](Service-Descriptor-Language-Reference#stoprunner-1)
+
+# Cloudera Manager 5.13.0
+
+* [Placement Rules must be unique, new rule alwaysWithAny](Service-Descriptor-Language-Reference#placementrules)
+
+# Cloudera Manager 5.14.0
+
+* [Only newest version of CSD will be considered](Service-Descriptor-Language-Reference#version)
+* [New parcel field additionalRepoUrls](Service-Descriptor-Language-Reference#additionalRepoUrls)
+* [New topology field requiresOddNumberOfInstances](Service-Descriptor-Language-Reference#-topology)
