@@ -210,6 +210,7 @@ A structure that describes the interaction of the CSD with parcels.
 {
  "parcel" : {
     "repoUrl" : "http://mywebsite.com",
+    "additionalRepoUrls": [ "http://anotherparcelsource.com" ],
     "requiredTags" : [ "echo" ],
     "optionalTags" : [ "echo-plugin" ]
  }
@@ -219,6 +220,7 @@ A structure that describes the interaction of the CSD with parcels.
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | repoUrl    | Automatically adds the parcel repository url to the list in Cloudera Manager. This makes deploying the associated parcel easier since the user doesn't have to manually add a parcel url. | no |
+| additionalRepoUrls | A list of URLs, can be used to automatically add in Cloudera Manager multiple parcel repositories when needed. (_Since: Cloudera Manager 6.0.0_) | no |
 | requiredTags      | The tags that must exist in the active parcels on the cluster.   |   no  |
 | optionalTags      | Any parcel that has this optional tag will get their environment scripts sourced when commands are run.   |   no  |
 
@@ -1698,6 +1700,9 @@ Some types may require additional keys in the parameter structure.
 | min      | Absolute minimum double value. By default there is no minimum. | no |
 | max      | Absolute maximum double value. By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **long**
 
@@ -1708,6 +1713,9 @@ Some types may require additional keys in the parameter structure.
 | min      | Absolute minimum long value. By default there is no minimum. | no |
 | max      | Absolute maximum long value. By default there is no maximum. | no |
 | unit          | Unit of the value. See [units](#parameterUnits). | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **memory**
 
@@ -1720,6 +1728,9 @@ Some types may require additional keys in the parameter structure.
 | unit        | Unit of the value. See [units](#parameterUnits). Must be a byte quantity. | yes |
 | scaleFactor | Factor used in memory consumption calculation to account for any inherent overhead in the memory quantity. Defaults to 1.0. <p>See [[resource management|Resource-management-support-for-csds#cooperative-memory-limits]] for more details. | no |
 | autoConfigShare | Dictates the percentage of the role's overall memory allotment that should be set aside for this memory quantity during autoconfiguration for resource management. If unset, parameter is not autoconfigured for RM. <p>See [[resource management|Resource-management-support-for-csds#cooperative-memory-limits]] for more details. | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **port**
 
@@ -1732,6 +1743,9 @@ Some types may require additional keys in the parameter structure.
 | outbound      | True if the port is outbound. By default is false.  | no |
 | zeroAllowed      | True if 0 can be specified. By default is false.  | no |
 | negativeOneAllowed      | True if -1 can be specified. By default is false.  | no |
+| invalidValues | Used to black-list a subset of values. | no |
+
+* _New in Cloudera Manager 6.0.0, added "invalidValues" field_
 
 **string_enum**
 
