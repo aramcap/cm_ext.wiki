@@ -56,3 +56,8 @@
 
 * [Only newest version of CSD will be considered](Service-Descriptor-Language-Reference#version)
 * [New topology field requiresOddNumberOfInstances](Service-Descriptor-Language-Reference#-topology)
+
+# Cloudera Manager 6.0.0
+
+* [New parcel field additionalRepoUrls](Service-Descriptor-Language-Reference#parcel)
+* [New parameter field invalidValues](Service-Descriptor-Language-Reference#-parameters)
