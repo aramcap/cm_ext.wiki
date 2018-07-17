@@ -1818,7 +1818,6 @@ A string type used for passwords so that they are masked upon entry in the Cloud
 | separator  | When the array is serialized to a string, what separator should be used. By default comma is used.  | no |
 | minLength  | The minimum length the array can be. By default there is no lower bound.  | no |
 | maxLength  | The maximum length the array can be. By default there is no upper bound.  | no |
-| conformRegex  | A regular expression the uri needs to conform to. By default, all paths are valid.  | no |
 | conformRegex  | A regular expression the uri needs to conform to. By default, all uris are valid.  | no |
 | opaque | True if the uri is opaque or not. By default it is false | no |
 | allowedSchemas | A list of allowed schemas for this uri. By default all schemas are allowed. | no |
