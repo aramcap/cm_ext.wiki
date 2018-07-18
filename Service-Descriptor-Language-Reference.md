@@ -220,7 +220,7 @@ A structure that describes the interaction of the CSD with parcels.
 | Key           | Description     | Required? |
 | ------------- |-----------------| ----------|
 | repoUrl    | Automatically adds the parcel repository url to the list in Cloudera Manager. This makes deploying the associated parcel easier since the user doesn't have to manually add a parcel url. | no |
-| additionalRepoUrls | A list of URLs, can be used to automatically add in Cloudera Manager multiple parcel repositories when needed. This can be used in union with 'repoUrl': the resulting set of URLs will contain all the unique URL strings. (_Since: Cloudera Manager 6.0.0_) | no |
+| additionalRepoUrls | A list of URLs which is added to the parcel repository list in Cloudera Manager, the same as 'repoUrl'. This is combined with 'repoUrl', and all unique URL strings will be added to the repository list. (_Since: Cloudera Manager 6.0.0_) | no |
 | requiredTags      | The tags that must exist in the active parcels on the cluster.   |   no  |
 | optionalTags      | Any parcel that has this optional tag will get their environment scripts sourced when commands are run.   |   no  |
 
