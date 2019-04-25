@@ -1769,10 +1769,12 @@ A string type used for passwords so that they are masked upon entry in the Cloud
 | Type          | Description     | Required? |
 | ------------- |-----------------| ------------------|
 | conformRegex  | A regular expression the string needs to conform to. By default, all strings are valid.  | no |
+| initType | An Enum of "randomBase64". Initializes the parameter on creation of the owning entity. | no |
 | credentialProviderCompatible | Whether this parameter can use the Credential Provider, a Hadoop mechanism that allows for the encrypting of sensitive items in an encrypted store. This is mutually exclusive with alternateScriptParameterName. Has no effect on [substitutions](#substitutions) like ${parameter_name}, which will always get the raw password. | no |
 | alternateScriptParameterName | If specified, the following things happen: 1) The "configName" of this parameter is no longer emitted 2) In its place, a parameter with the name specified by the "alternateScriptParameterName" is emitted. This parameter contains the full path to a script, and that script will echo the value of the desired password to stdout. For this functionality to be useful, your code must accept the parameter specified in "alternateScriptParameterName" as a parameter that replaces the "configName" and is known to point to the full path of a script that will print the desired password to stdout. This is mutually exclusive with credentialProviderCompatible. Has no effect on [substitutions](#substitutions) like ${parameter_name}, which will always get the raw password. | no |
 
 * _New in Cloudera Manager 5.1.0_
+* _New in Cloudera Manager 5.4.0, added initType_
 * _New in Cloudera Manager 5.5.0, added credentialProviderCompatible and alternateScriptParameterName_
 
 **string_array**
